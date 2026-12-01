@@ -2,3 +2,47 @@
 AggregateError [ECONNREFUSED]: 
     at internalConnectMultiple (node:net:1142:49)
     at afterConnectMultiple (node:net:1723:7)
+[2m20:26:55[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m20:27:55[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m20:28:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m20:28:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m20:28:54[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m20:29:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m20:29:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m20:29:54[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m20:30:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m20:30:20[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m20:32:54[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /message/unread_count/admin[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
