@@ -23,7 +23,7 @@ export const ACTIONS = [
 ]
 
 export function listByUserType(userType: string) {
-  return http.get<unknown, ApiResult<AuthorityRow[]>>('/authority/query_by_user_type/' + userType)
+  return http.get<AuthorityRow[]>('/authority/query_by_user_type/' + userType)
 }
 
 export function createAuthority(dto: Partial<AuthorityRow>) {

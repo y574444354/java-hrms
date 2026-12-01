@@ -13,11 +13,11 @@ export interface NotificationRow {
 export const NOTICE_TYPES = ['新闻通知', '培训通知', '公司通知', '紧急通知']
 
 export function listNotifications(page: number, limit: number) {
-  return http.get<unknown, ApiResult<NotificationRow[]>>('/notification/query/all', { params: { page, limit } })
+  return http.get<NotificationRow[]>('/notification/query/all', { params: { page, limit } })
 }
 
 export function searchNotifications(title: string, page: number, limit: number) {
-  return http.get<unknown, ApiResult<NotificationRow[]>>(
+  return http.get<NotificationRow[]>(
     '/notification/query/' + encodeURIComponent(title),
     { params: { page, limit } },
   )

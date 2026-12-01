@@ -23,11 +23,11 @@ export const STATUS_LABEL: Record<number, string> = {
 }
 
 export function listCandidates(page: number, limit: number) {
-  return http.get<unknown, ApiResult<CandidateRow[]>>('/candidate/query_by_name/all', { params: { page, limit } })
+  return http.get<CandidateRow[]>('/candidate/query_by_name/all', { params: { page, limit } })
 }
 
 export function searchCandidates(name: string, page: number, limit: number) {
-  return http.get<unknown, ApiResult<CandidateRow[]>>(
+  return http.get<CandidateRow[]>(
     '/candidate/query_by_name/' + encodeURIComponent(name),
     { params: { page, limit } },
   )

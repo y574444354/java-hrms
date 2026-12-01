@@ -11,11 +11,11 @@ export interface ExampleRow {
 }
 
 export function listExamples(page: number, limit: number) {
-  return http.get<unknown, ApiResult<ExampleRow[]>>('/example/query/all', { params: { page, limit } })
+  return http.get<ExampleRow[]>('/example/query/all', { params: { page, limit } })
 }
 
 export function searchExamples(name: string, page: number, limit: number) {
-  return http.get<unknown, ApiResult<ExampleRow[]>>('/example/query/' + encodeURIComponent(name), {
+  return http.get<ExampleRow[]>('/example/query/' + encodeURIComponent(name), {
     params: { page, limit },
   })
 }

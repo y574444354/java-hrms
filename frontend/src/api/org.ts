@@ -29,7 +29,7 @@ async function asList<T>(request: Promise<ApiResult<T[]>>): Promise<ApiResult<T[
 }
 
 export function listDepartments() {
-  return asList(http.get<unknown, ApiResult<DepartmentRow[]>>('/depart/query/all'))
+  return asList(http.get<DepartmentRow[]>('/depart/query/all'))
 }
 
 export function createDepartment(dto: Partial<DepartmentRow>) {
@@ -45,7 +45,7 @@ export function deleteDepartment(depId: string) {
 }
 
 export function listRanks() {
-  return asList(http.get<unknown, ApiResult<RankRow[]>>('/rank/query/all'))
+  return asList(http.get<RankRow[]>('/rank/query/all'))
 }
 
 export function createRank(dto: Partial<RankRow>) {

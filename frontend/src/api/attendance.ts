@@ -25,11 +25,11 @@ export interface AttendanceRow {
 }
 
 export function listAttendance(page: number, limit: number) {
-  return http.get<unknown, ApiResult<AttendanceRow[]>>('/attendance_record/query/all', { params: { page, limit } })
+  return http.get<AttendanceRow[]>('/attendance_record/query/all', { params: { page, limit } })
 }
 
 export function listAttendanceByName(name: string, page: number, limit: number) {
-  return http.get<unknown, ApiResult<AttendanceRow[]>>(
+  return http.get<AttendanceRow[]>(
     '/attendance_record/query_history_by_name/' + encodeURIComponent(name),
     { params: { page, limit } },
   )
@@ -48,7 +48,7 @@ export function deleteAttendance(attendanceId: string) {
 }
 
 export function queryPending(leaderStaffId: string) {
-  return http.get<unknown, ApiResult<PendingRow[]>>(
+  return http.get<PendingRow[]>(
     '/attendance_record/approve/query/' + encodeURIComponent(leaderStaffId),
   )
 }

@@ -37,11 +37,11 @@ export interface SalaryRecordRow {
 }
 
 export function listSalaries(page: number, limit: number) {
-  return http.get<unknown, ApiResult<SalaryRow[]>>('/salary/query/all', { params: { page, limit } })
+  return http.get<SalaryRow[]>('/salary/query/all', { params: { page, limit } })
 }
 
 export function querySalaryByStaff(staffId: string, page: number, limit: number) {
-  return http.get<unknown, ApiResult<SalaryRow[]>>('/salary/query/' + encodeURIComponent(staffId), {
+  return http.get<SalaryRow[]>('/salary/query/' + encodeURIComponent(staffId), {
     params: { page, limit },
   })
 }
@@ -61,7 +61,7 @@ export function deleteSalary(salaryId: string) {
 /** paid=true 只看已发放（query_history），false 看全部 */
 export function listSalaryRecords(paid: boolean, page: number, limit: number) {
   const url = paid ? '/salary_record/query_history/all' : '/salary_record/query/all'
-  return http.get<unknown, ApiResult<SalaryRecordRow[]>>(url, { params: { page, limit } })
+  return http.get<SalaryRecordRow[]>(url, { params: { page, limit } })
 }
 
 export function paySalaryRecord(id: number) {

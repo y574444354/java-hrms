@@ -14,11 +14,11 @@ export interface RecruitmentRow {
 }
 
 export function listRecruitments(page: number, limit: number) {
-  return http.get<unknown, ApiResult<RecruitmentRow[]>>('/recruitment/query/all', { params: { page, limit } })
+  return http.get<RecruitmentRow[]>('/recruitment/query/all', { params: { page, limit } })
 }
 
 export function searchRecruitments(jobName: string, page: number, limit: number) {
-  return http.get<unknown, ApiResult<RecruitmentRow[]>>(
+  return http.get<RecruitmentRow[]>(
     '/recruitment/query/' + encodeURIComponent(jobName),
     { params: { page, limit } },
   )

@@ -38,19 +38,19 @@ async function asList(request: Promise<ApiResult<StaffRow[]>>): Promise<ApiResul
 }
 
 export function queryStaff(page: number, limit: number) {
-  return asList(http.get<unknown, ApiResult<StaffRow[]>>('/staff/query/all', { params: { page, limit } }))
+  return asList(http.get<StaffRow[]>('/staff/query/all', { params: { page, limit } }))
 }
 
 export function queryStaffByName(name: string, page: number, limit: number) {
   return asList(
-    http.get<unknown, ApiResult<StaffRow[]>>('/staff/query_by_name/' + encodeURIComponent(name), {
+    http.get<StaffRow[]>('/staff/query_by_name/' + encodeURIComponent(name), {
       params: { page, limit },
     }),
   )
 }
 
 export function createStaff(dto: Record<string, unknown>) {
-  return http.post<unknown, ApiResult<StaffRow>>('/staff/create', dto)
+  return http.post<StaffRow>('/staff/create', dto)
 }
 
 export function updateStaff(dto: Record<string, unknown>) {

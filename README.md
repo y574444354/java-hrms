@@ -26,9 +26,8 @@ npm run dev          # http://localhost:5173，/api 代理到 8888
 ## 验证
 
 ```bash
-cd backend  && pwsh scripts/check.ps1   # 编译 + 7 项护栏
-cd backend  && pwsh scripts/e2e.ps1     # 16 个真 HTTP 用例
-cd frontend && npm run build            # 前端构建
+pwsh scripts/verify.ps1          # 后端 7 项 + 前端 4 项，秒级
+pwsh scripts/verify.ps1 -E2E     # 再加 17 个真 HTTP 用例
 ```
 
 ## 规则

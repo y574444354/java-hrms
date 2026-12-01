@@ -30,3 +30,13 @@ cd frontend && npm run build              # 改前端时
 - `backend/docs/port-ledger.json` —— 后端 13 个模块的对齐台账
 - `backend/docs/views-audit.md` —— go 版 64 个页面的接口/权限审计
 - `frontend/docs/page-ledger.json` —— 64 个页面的移植进度（当前 3 个）
+
+## 踩坑记录（/learn 沉淀）
+
+- PowerShell 5.1 读**无 BOM** 的 UTF-8 脚本会按 GBK 解码，中文能把换行吞掉导致解析失败；本仓库所有 `.ps1` 一律带 BOM 写入。
+- 起服务验证前先杀端口占用，否则请求打到上一个进程，表现为「改了没生效」。
+- go 版把**空列表**返回成 2001；前端在 `src/api` 层统一归一成空数组，页面不判断 2001。
+- 招聘等后端 DTO 是全字段必填；表单必须给可用默认值（面议 / 不限 / 暂无描述），否则只填名称就 5001。
+- `mvn` 输出走管道时 `$LASTEXITCODE` 不可靠；先重定向到文件再判断。
+- Vite 开发服务器默认只监听 `localhost`；curl 用 `localhost`，不要用 `127.0.0.1`。
+- 前端类型必须诚实：`http` 返回 `ApiResult<T>`，不要用 `http.get<unknown, ApiResult<T>>` 糊过去（vue-tsc 会拦）。
