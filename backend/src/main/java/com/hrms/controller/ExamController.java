@@ -3,7 +3,9 @@ package com.hrms.controller;
 import java.util.List;
 import java.util.Map;
 
+import com.hrms.auth.AccessGuard;
 import com.hrms.common.ApiResult;
+import com.hrms.common.ForbiddenException;
 import com.hrms.dto.ExampleItem;
 import com.hrms.dto.ExampleScoreCreateDTO;
 import com.hrms.service.ExampleExcelParser;
@@ -26,10 +28,12 @@ public class ExamController {
 
     private final ExamService examService;
     private final ExampleExcelParser excelParser;
+    private final AccessGuard accessGuard;
 
-    public ExamController(ExamService examService, ExampleExcelParser excelParser) {
+    public ExamController(ExamService examService, ExampleExcelParser excelParser, AccessGuard accessGuard) {
         this.examService = examService;
         this.excelParser = excelParser;
+        this.accessGuard = accessGuard;
     }
 
     /** 上传 xlsx 题库，返回解析后的题目 JSON（go 版返回字符串，这里直接给数组）。 */
@@ -49,6 +53,8 @@ public class ExamController {
 
     @PostMapping("/example_score/create")
     public ApiResult<Long> submit(@Valid @RequestBody ExampleScoreCreateDTO dto) {
+        // 只能替自己交卷
+        accessGuard.requireSelfIfNormal(dto.getStaffId());
         return ApiResult.ok(examService.submit(dto));
     }
 
@@ -64,6 +70,7 @@ public class ExamController {
     public ApiResult<Object> historyByStaff(@PathVariable("staffId") String staffId,
                                             @RequestParam(value = "page", required = false) Integer page,
                                             @RequestParam(value = "limit", required = false) Integer limit) {
+        accessGuard.requireSelfIfNormal(staffId);
         var result = examService.historyByStaff(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }

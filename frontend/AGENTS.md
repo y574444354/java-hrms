@@ -42,6 +42,20 @@ npx playwright test e2e/staff.spec.ts   # 单个文件
 - **写流程的数据**：审批页只显示「我是他上级」的考勤、套账一人一份——用 `createStaffViaApi` 造一个上级为 admin 的临时员工，跑完删掉
 - 公共定位器 / 登录登出 / 建员工都在 `e2e/helpers.ts`，别在用例里再写一套
 
+## 权限按钮
+
+页面不判断角色字符串，统一用 `usePermission()`：
+
+```ts
+const { can, canOnRow } = usePermission()
+can('staff', 'create')                     // 这个角色能不能新增员工
+canOnRow('staff', 'update', row.staff_id)  // 行内操作：有权限，且 normal 只能操作自己那行
+```
+
+- 矩阵在 `src/composables/usePermission.ts`，是后端 `PermissionMatrix.java` 的副本，**两边必须一致**；它只负责藏按钮，真正的拦截在后端（接口 403）
+- supersys 专页（部门 / 职级 / 角色权限 / 密码）被 sys 打开时显示「没有权限」空态（`forbidden`），不是空表格加红色报错
+- 后端 403 会被 `http.ts` 转成 `ApiError(403, message)`，页面照常 `ElMessage.error(e.message)`
+
 ## 响应式
 
 断点 **992px**，三处必须一起改，不然窄屏会挤成一团：

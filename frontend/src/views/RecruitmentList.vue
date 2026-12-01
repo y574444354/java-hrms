@@ -11,7 +11,7 @@
           @clear="reload"
         />
         <el-button type="primary" @click="reload">查询</el-button>
-        <el-button @click="openCreate">发布职位</el-button>
+        <el-button v-if="can('recruitment', 'create')" @click="openCreate">发布职位</el-button>
         <span class="total">共 {{ total }} 条</span>
       </div>
 
@@ -26,8 +26,8 @@
         <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" @click="openDetail(row)">详情</el-button>
-            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-            <el-button link type="danger" @click="remove(row)">删除</el-button>
+            <el-button v-if="can('recruitment', 'update')" link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="can('recruitment', 'delete')" link type="danger" @click="remove(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -92,11 +92,13 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { ApiError } from '../api/http'
 import {
+
   createRecruitment,
   deleteRecruitment,
   listRecruitments,
@@ -104,6 +106,8 @@ import {
   updateRecruitment,
   type RecruitmentRow,
 } from '../api/recruitment'
+
+const { can } = usePermission()
 
 const rows = ref<RecruitmentRow[]>([])
 const total = ref(0)

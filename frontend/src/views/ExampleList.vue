@@ -11,7 +11,7 @@
           @clear="reload"
         />
         <el-button type="primary" @click="reload">查询</el-button>
-        <el-button @click="openCreate">新增考试</el-button>
+        <el-button v-if="can('example', 'create')" @click="openCreate">新增考试</el-button>
         <span class="total">共 {{ total }} 条</span>
       </div>
 
@@ -23,8 +23,8 @@
         <el-table-column label="操作" width="230" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" :disabled="!row.content" @click="take(row)">去作答</el-button>
-            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-            <el-button link type="danger" @click="remove(row)">删除</el-button>
+            <el-button v-if="can('example', 'update')" link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="can('example', 'delete')" link type="danger" @click="remove(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -79,12 +79,14 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { ApiError } from '../api/http'
 import {
+
   createExample,
   deleteExample,
   listExamples,
@@ -93,6 +95,8 @@ import {
   updateExample,
   type ExampleRow,
 } from '../api/example'
+
+const { can } = usePermission()
 
 const router = useRouter()
 const rows = ref<ExampleRow[]>([]);

@@ -1,16 +1,17 @@
 <template>
   <div>
     <el-card shadow="never">
-      <div class="toolbar">
+      <el-empty v-if="forbidden" description="没有权限：此页面仅超级管理员可用" />
+      <div v-if="!forbidden" class="toolbar">
         <span class="title">权限管理</span>
         <el-select v-model="role" class="role" @change="load">
           <el-option v-for="r in ROLES" :key="r.value" :label="r.label" :value="r.value" />
         </el-select>
-        <el-button type="primary" @click="openCreate">新增权限</el-button>
+        <el-button v-if="can('authority', 'update')" type="primary" @click="openCreate">新增权限</el-button>
         <span class="total">共 {{ rows.length }} 条</span>
       </div>
 
-      <el-table v-loading="loading" :data="rows" border stripe>
+      <el-table v-if="!forbidden" v-loading="loading" :data="rows" border stripe>
         <el-table-column prop="model" label="页面标识" width="220" />
         <el-table-column prop="name" label="页面名称" width="160" />
         <el-table-column label="动作" min-width="260">
@@ -20,7 +21,7 @@
         </el-table-column>
         <el-table-column label="操作" width="120" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="can('authority', 'update')" link type="primary" @click="openEdit(row)">编辑</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -54,13 +55,18 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 
 import { ACTIONS, createAuthority, listByUserType, ROLES, updateAuthority, type AuthorityRow } from '../api/authority'
 import { ApiError } from '../api/http'
 
+const { can } = usePermission()
+
+
 const role = ref('sys')
+const forbidden = ref(false)
 const rows = ref<AuthorityRow[]>([])
 const loading = ref(false)
 const dialogVisible = ref(false)
@@ -79,6 +85,10 @@ async function load() {
     const result = await listByUserType(role.value)
     rows.value = result.msg ?? []
   } catch (e) {
+    if (e instanceof ApiError && e.code === 403) {
+      forbidden.value = true
+      return
+    }
     ElMessage.error(e instanceof ApiError ? e.message : '加载失败')
   } finally {
     loading.value = false

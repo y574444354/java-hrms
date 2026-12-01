@@ -1,5 +1,6 @@
 package com.hrms.controller;
 
+import com.hrms.auth.AccessGuard;
 import com.hrms.common.ApiResult;
 import com.hrms.dto.SalaryCreateDTO;
 import com.hrms.dto.SalaryEditDTO;
@@ -22,9 +23,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class SalaryController {
 
     private final SalaryService salaryService;
+    private final AccessGuard accessGuard;
 
-    public SalaryController(SalaryService salaryService) {
+    public SalaryController(SalaryService salaryService, AccessGuard accessGuard) {
         this.salaryService = salaryService;
+        this.accessGuard = accessGuard;
     }
 
     @PostMapping("/create")
@@ -49,6 +52,7 @@ public class SalaryController {
     public ApiResult<Object> query(@PathVariable(value = "staffId", required = false) String staffId,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
+        staffId = accessGuard.restrictToList(staffId);
         var result = salaryService.query(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }

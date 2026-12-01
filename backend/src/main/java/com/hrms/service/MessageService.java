@@ -61,6 +61,12 @@ public class MessageService {
         return messageMapper.total(staffId, true);
     }
 
+    /** 这条消息属于谁；不存在返回 null。给行级鉴权用。 */
+    public String staffIdOf(Long id) {
+        Message message = messageMapper.selectById(id);
+        return message == null ? null : message.getStaffId();
+    }
+
     public void markRead(Long id) {
         messageMapper.update(null, new UpdateWrapper<Message>().set("is_read", 1).eq("id", id));
     }

@@ -11,7 +11,7 @@
           @clear="reload"
         />
         <el-button type="primary" @click="reload">查询</el-button>
-        <el-button @click="openCreate">新增通知</el-button>
+        <el-button v-if="can('notification', 'create')" @click="openCreate">新增通知</el-button>
         <span class="total">共 {{ total }} 条</span>
       </div>
 
@@ -27,8 +27,8 @@
         <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" @click="openDetail(row)">详情</el-button>
-            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-            <el-button link type="danger" @click="remove(row)">删除</el-button>
+            <el-button v-if="can('notification', 'update')" link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="can('notification', 'delete')" link type="danger" @click="remove(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -81,11 +81,13 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { ApiError } from '../api/http'
 import {
+
   createNotification,
   deleteNotification,
   listNotifications,
@@ -94,6 +96,8 @@ import {
   updateNotification,
   type NotificationRow,
 } from '../api/notification'
+
+const { can } = usePermission()
 
 const rows = ref<NotificationRow[]>([])
 const total = ref(0)

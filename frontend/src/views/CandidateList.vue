@@ -11,7 +11,7 @@
           @clear="reload"
         />
         <el-button type="primary" @click="reload">查询</el-button>
-        <el-button @click="openCreate">新增候选人</el-button>
+        <el-button v-if="can('candidate', 'create')" @click="openCreate">新增候选人</el-button>
         <span class="total">共 {{ total }} 条</span>
       </div>
 
@@ -29,10 +29,10 @@
         </el-table-column>
         <el-table-column label="操作" width="220" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-            <el-button link type="success" :disabled="row.status === 2" @click="decide(row, true)">录取</el-button>
-            <el-button link type="warning" :disabled="row.status === 1" @click="decide(row, false)">拒绝</el-button>
-            <el-button link type="danger" @click="remove(row)">删除</el-button>
+            <el-button v-if="can('candidate', 'update')" link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="can('candidate', 'update')" link type="success" :disabled="row.status === 2" @click="decide(row, true)">录取</el-button>
+            <el-button v-if="can('candidate', 'update')" link type="warning" :disabled="row.status === 1" @click="decide(row, false)">拒绝</el-button>
+            <el-button v-if="can('candidate', 'delete')" link type="danger" @click="remove(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -88,6 +88,7 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -103,6 +104,9 @@ import {
   type CandidateRow,
 } from '../api/candidate'
 import { ApiError } from '../api/http'
+
+const { can } = usePermission()
+
 
 const rows = ref<CandidateRow[]>([])
 const total = ref(0)

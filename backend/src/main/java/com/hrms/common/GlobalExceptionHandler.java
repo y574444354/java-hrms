@@ -47,6 +47,14 @@ public class GlobalExceptionHandler {
         return ResponseEntity.ok(ApiResult.fail(ResultCode.QUERY_FAIL, e.getMessage()));
     }
 
+    /** 有登录态但没权限 → HTTP 403（和 401 一样走 HTTP 状态码，不占业务码）。 */
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<java.util.Map<String, Object>> onForbidden(ForbiddenException e) {
+        log.warn("[forbidden] staff={} {}", com.hrms.config.TenantContext.staffId(), e.getMessage());
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(java.util.Map.of("status", 403, "message", e.getMessage()));
+    }
+
     /** 业务异常 → 5002。 */
     @ExceptionHandler(BizException.class)
     public ResponseEntity<ApiResult<Void>> onBiz(BizException e) {

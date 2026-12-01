@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test'
 
+import { login } from './helpers'
+
 test('给员工重置密码', async ({ page }) => {
+  // 角色权限 / 密码列表只有 supersys 能碰，默认登录态是 sys
+  await login(page, 'root', 'root1')
+  await page.waitForURL('**/staff')
   const stamp = Date.now()
   const staffName = '改密' + stamp
 

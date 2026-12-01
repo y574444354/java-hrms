@@ -330,6 +330,48 @@ test('自助改密是真改：旧密码登录失败，新密码成功', async ({
   await deleteStaffViaApi(page, staffId)
 })
 
+test('normal：页面上没有管理按钮，直接调接口也 403', async ({ page }) => {
+  test.setTimeout(90_000)
+  const name = 'e2e受限' + Date.now()
+  const { identity } = await createStaffViaUi(page, name)
+  await search(page, name)
+  const staffId = (await page.locator('.el-table__body tr').first().locator('td').first().innerText()).trim()
+
+  await logout(page)
+  await login(page, staffId, identity.slice(-6))
+  await page.waitForURL('**/staff')
+
+  // 员工页：新增 / 导入 / 设为管理员 / 删除 都没有；编辑只在自己那一行
+  await expect(page.getByRole('button', { name: '新增员工' })).toHaveCount(0)
+  await expect(page.locator('button', { hasText: '导入 Excel' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '删除' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '设为管理员' })).toHaveCount(0)
+  await search(page, name)
+  await expect(page.getByRole('button', { name: '编辑' })).toHaveCount(1)
+  await search(page, '李丽')
+  await expect(page.locator('.el-table__body tr').first().getByRole('button', { name: '编辑' })).toHaveCount(0)
+
+  // 通知页：没有新增 / 编辑 / 删除
+  await page.goto('/notifications')
+  await expect(page.getByRole('button', { name: '新增通知' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '删除' })).toHaveCount(0)
+
+  // 审批页：有列表没有按钮；密码列表直接 403
+  await page.goto('/attendance')
+  await expect(page.getByRole('button', { name: '通过' })).toHaveCount(0)
+  const denied = await page.request.get('/api/password/query/all?page=1&limit=1')
+  expect(denied.status()).toBe(403)
+  expect((await denied.json()).message).toContain('没有权限')
+  const del = await page.request.delete('/api/staff/del/H14774')
+  expect(del.status()).toBe(403)
+
+  // 清理
+  await logout(page)
+  await login(page, 'admin', 'admin1')
+  await page.waitForURL('**/staff')
+  await deleteStaffViaApi(page, staffId)
+})
+
 test('supersys 菜单 6 项（需要预置 root 账号，没有就跳过）', async ({ page }) => {
   await login(page, 'root', 'root1')
   if (!page.url().includes('/staff')) {

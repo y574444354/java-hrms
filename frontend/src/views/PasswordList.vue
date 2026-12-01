@@ -1,7 +1,8 @@
 <template>
   <div>
     <el-card shadow="never">
-      <div class="toolbar">
+      <el-empty v-if="forbidden" description="没有权限：此页面仅超级管理员可用" />
+      <div v-if="!forbidden" class="toolbar">
         <el-input
           v-model="keyword"
           placeholder="按工号搜索"
@@ -14,7 +15,7 @@
         <span class="total">共 {{ total }} 条</span>
       </div>
 
-      <el-table v-loading="loading" :data="rows" border stripe>
+      <el-table v-if="!forbidden" v-loading="loading" :data="rows" border stripe>
         <el-table-column prop="staff_id" label="工号" width="140" />
         <el-table-column prop="staff_name" label="姓名" width="140" />
         <el-table-column label="密码摘要（MD5）" min-width="320">
@@ -24,12 +25,12 @@
         </el-table-column>
         <el-table-column label="操作" width="140" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" @click="openReset(row)">重置密码</el-button>
+            <el-button v-if="can('password', 'query')" link type="primary" @click="openReset(row)">重置密码</el-button>
           </template>
         </el-table-column>
       </el-table>
 
-      <el-pagination
+      <el-pagination v-if="!forbidden"
         v-model:current-page="page"
         v-model:page-size="limit"
         :total="total"
@@ -59,12 +60,17 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 
 import { ApiError } from '../api/http'
 import { listPasswords, resetPassword, searchPasswords, type PasswordRow } from '../api/password'
 
+const { can } = usePermission()
+
+
+const forbidden = ref(false)
 const rows = ref<PasswordRow[]>([])
 const total = ref(0)
 const page = ref(1)
@@ -86,6 +92,10 @@ async function load() {
     rows.value = result.msg ?? []
     total.value = result.total ?? 0
   } catch (e) {
+    if (e instanceof ApiError && e.code === 403) {
+      forbidden.value = true
+      return
+    }
     ElMessage.error(e instanceof ApiError ? e.message : '加载失败')
   } finally {
     loading.value = false

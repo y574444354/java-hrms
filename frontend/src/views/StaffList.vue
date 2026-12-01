@@ -11,8 +11,8 @@
           @clear="reload"
         />
         <el-button type="primary" @click="reload">查询</el-button>
-        <el-button @click="openCreate">新增员工</el-button>
-        <el-upload :auto-upload="false" :show-file-list="false" accept=".xlsx" :on-change="onImport">
+        <el-button v-if="can('staff', 'create')" @click="openCreate">新增员工</el-button>
+        <el-upload v-if="can('staff', 'import')" :auto-upload="false" :show-file-list="false" accept=".xlsx" :on-change="onImport">
           <el-button>导入 Excel</el-button>
         </el-upload>
         <span class="total">共 {{ total }} 条</span>
@@ -29,10 +29,10 @@
         <el-table-column prop="user_type_name" label="角色" width="110" />
         <el-table-column label="操作" width="260" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-            <el-button link type="warning" @click="switchRole(row, true)">设为管理员</el-button>
-            <el-button link type="info" @click="switchRole(row, false)">设为员工</el-button>
-            <el-button link type="danger" @click="remove(row)">删除</el-button>
+            <el-button v-if="canOnRow('staff', 'update', row.staff_id)" link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="can('authority', 'update')" link type="warning" @click="switchRole(row, true)">设为管理员</el-button>
+            <el-button v-if="can('authority', 'update')" link type="info" @click="switchRole(row, false)">设为员工</el-button>
+            <el-button v-if="can('staff', 'delete')" link type="danger" @click="remove(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -116,6 +116,7 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -123,6 +124,7 @@ import { setAdmin, setNormal } from '../api/authority'
 import { ApiError } from '../api/http'
 import { listDepartments, listRanks } from '../api/org'
 import {
+
   createStaff,
   deleteStaff,
   importStaffExcel,
@@ -131,6 +133,8 @@ import {
   updateStaff,
   type StaffRow,
 } from '../api/staff'
+
+const { can, canOnRow } = usePermission()
 
 interface DeptRow {
   dep_id: string

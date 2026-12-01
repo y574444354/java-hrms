@@ -11,7 +11,7 @@
           @clear="reload"
         />
         <el-button type="primary" @click="reload">查询</el-button>
-        <el-button @click="openCreate">上报考勤</el-button>
+        <el-button v-if="can('attendance', 'create')" @click="openCreate">上报考勤</el-button>
         <span class="total">共 {{ total }} 条</span>
       </div>
 
@@ -29,8 +29,8 @@
         </el-table-column>
         <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" :disabled="row.approve !== 0" @click="openEdit(row)">编辑</el-button>
-            <el-button link type="danger" @click="remove(row)">删除</el-button>
+            <el-button v-if="canOnRow('attendance', 'update', row.staff_id)" link type="primary" :disabled="row.approve !== 0" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="canOnRow('attendance', 'delete', row.staff_id)" link type="danger" @click="remove(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -77,6 +77,7 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -90,6 +91,9 @@ import {
   type AttendanceRow,
 } from '../api/attendance'
 import { ApiError } from '../api/http'
+
+const { can, canOnRow } = usePermission()
+
 
 const route = useRoute()
 

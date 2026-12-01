@@ -34,6 +34,7 @@ public abstract class BaseE2E {
     protected ObjectMapper json;
 
     private String adminCookie;
+    private String rootCookie;
 
     /** 业务码为 2000 视为成功。 */
     protected static final int OK = 2000;
@@ -85,16 +86,24 @@ public abstract class BaseE2E {
     /** 默认用 admin 的会话：未登录访问业务接口现在会 401。 */
     protected String adminCookie() {
         if (adminCookie == null) {
-            adminCookie = loginAsAdmin();
+            adminCookie = loginAs("admin", "admin1");
         }
         return adminCookie;
     }
 
+    /** 超级管理员 root 的会话：组织架构、角色权限、密码列表只有它能动。 */
+    protected String rootCookie() {
+        if (rootCookie == null) {
+            rootCookie = loginAs("root", "root1");
+        }
+        return rootCookie;
+    }
+
     /** 登录并返回 user_cookie 的值。 */
-    protected String loginAsAdmin() {
+    protected String loginAs(String staffId, String password) {
         Map<String, Object> body = new HashMap<>();
-        body.put("staff_id", "admin");
-        body.put("user_password", "admin1");
+        body.put("staff_id", staffId);
+        body.put("user_password", password);
         body.put("branch_id", "C001");
 
         HttpHeaders headers = new HttpHeaders();

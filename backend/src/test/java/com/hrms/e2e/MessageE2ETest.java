@@ -25,7 +25,7 @@ class MessageE2ETest extends BaseE2E {
         notice.put("date", "2026-12-01");
         assertStatus(OK, post("/notification/create", notice));
 
-        JsonNode list = get("/message/query/" + staffId);
+        JsonNode list = get("/message/query/" + staffId, rootCookie());
         assertStatus(OK, list);
         JsonNode mine = null;
         for (JsonNode row : list.path("msg")) {
@@ -36,14 +36,14 @@ class MessageE2ETest extends BaseE2E {
         Assertions.assertNotNull(mine, "员工应收到这条站内消息");
         Assertions.assertEquals(0, mine.path("is_read").asInt());
 
-        long unreadBefore = get("/message/unread_count/" + staffId).path("msg").asLong();
+        long unreadBefore = get("/message/unread_count/" + staffId, rootCookie()).path("msg").asLong();
         Assertions.assertTrue(unreadBefore >= 1);
-        assertStatus(OK, post("/message/read/" + mine.path("id").asLong(), null));
+        assertStatus(OK, post("/message/read/" + mine.path("id").asLong(), null, rootCookie()));
 
-        long unreadAfter = get("/message/unread_count/" + staffId).path("msg").asLong();
+        long unreadAfter = get("/message/unread_count/" + staffId, rootCookie()).path("msg").asLong();
         Assertions.assertEquals(unreadBefore - 1, unreadAfter);
 
-        assertStatus(OK, post("/message/read_all/" + staffId, null));
-        Assertions.assertEquals(0, get("/message/unread_count/" + staffId).path("msg").asLong());
+        assertStatus(OK, post("/message/read_all/" + staffId, null, rootCookie()));
+        Assertions.assertEquals(0, get("/message/unread_count/" + staffId, rootCookie()).path("msg").asLong());
     }
 }

@@ -1,5 +1,6 @@
 package com.hrms.controller;
 
+import com.hrms.auth.AccessGuard;
 import com.hrms.common.ApiResult;
 import com.hrms.dto.StaffCreateDTO;
 import com.hrms.dto.StaffEditDTO;
@@ -27,9 +28,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class StaffController {
 
     private final StaffService staffService;
+    private final AccessGuard accessGuard;
 
-    public StaffController(StaffService staffService) {
+    public StaffController(StaffService staffService, AccessGuard accessGuard) {
         this.staffService = staffService;
+        this.accessGuard = accessGuard;
     }
 
     /** 路径沿用 go 版的 /staff/excel_export（它实际是导入）。 */
@@ -49,6 +52,8 @@ public class StaffController {
 
     @PostMapping("/edit")
     public ApiResult<Void> edit(@Valid @RequestBody StaffEditDTO dto) {
+        // normal 只能改自己的资料
+        accessGuard.requireSelfIfNormal(dto.getStaffId());
         staffService.edit(dto);
         return ApiResult.ok();
     }

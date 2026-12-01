@@ -1,18 +1,19 @@
 <template>
   <div>
     <el-card shadow="never">
-      <div class="toolbar">
+      <el-empty v-if="forbidden" description="没有权限：此页面仅超级管理员可用" />
+      <div v-if="!forbidden" class="toolbar">
         <span class="title">部门管理</span>
-        <el-button type="primary" @click="openCreate">新增部门</el-button>
+        <el-button v-if="can('department', 'create')" type="primary" @click="openCreate">新增部门</el-button>
       </div>
 
-      <el-table v-loading="loading" :data="rows" border stripe>
+      <el-table v-if="!forbidden" v-loading="loading" :data="rows" border stripe>
         <el-table-column prop="dep_name" label="部门名称" width="220" />
         <el-table-column prop="dep_describe" label="部门描述" min-width="280" />
         <el-table-column label="操作" width="160" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-            <el-button link type="danger" @click="remove(row)">删除</el-button>
+            <el-button v-if="can('department', 'update')" link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="can('department', 'delete')" link type="danger" @click="remove(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -36,11 +37,13 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { ApiError } from '../api/http'
 import {
+
   createDepartment,
   deleteDepartment,
   listDepartments,
@@ -48,6 +51,9 @@ import {
   type DepartmentRow,
 } from '../api/org'
 
+const { can } = usePermission()
+
+const forbidden = ref(false)
 const rows = ref<DepartmentRow[]>([])
 const loading = ref(false)
 const dialogVisible = ref(false)
@@ -61,6 +67,10 @@ async function load() {
     const result = await listDepartments()
     rows.value = result.msg ?? []
   } catch (e) {
+    if (e instanceof ApiError && e.code === 403) {
+      forbidden.value = true
+      return
+    }
     ElMessage.error(e instanceof ApiError ? e.message : '加载失败')
   } finally {
     loading.value = false

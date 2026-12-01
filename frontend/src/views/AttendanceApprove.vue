@@ -14,8 +14,8 @@
       <el-table-column prop="overtime_days" label="加班天数" width="110" />
       <el-table-column label="操作" width="180" fixed="right">
         <template #default="{ row }">
-          <el-button link type="success" @click="decide(row, true)">通过</el-button>
-          <el-button link type="danger" @click="decide(row, false)">拒绝</el-button>
+          <el-button v-if="can('attendance_approve', 'update')" link type="success" @click="decide(row, true)">通过</el-button>
+          <el-button v-if="can('attendance_approve', 'update')" link type="danger" @click="decide(row, false)">拒绝</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -25,12 +25,16 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { approve, queryPending, reject, type PendingRow } from '../api/attendance'
 import { ApiError } from '../api/http'
 import { useSession } from '../stores/session'
+
+const { can } = usePermission()
+
 
 const session = useSession()
 const rows = ref<PendingRow[]>([])

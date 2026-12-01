@@ -47,7 +47,7 @@
         </el-table-column>
         <el-table-column label="操作" width="120" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" :disabled="row.is_pay === 2" @click="pay(row)">发放</el-button>
+            <el-button v-if="can('salary_record', 'pay')" link type="primary" :disabled="row.is_pay === 2" @click="pay(row)">发放</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -67,12 +67,16 @@
 </template>
 
 <script setup lang="ts">
+import { usePermission } from '../composables/usePermission'
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { ApiError } from '../api/http'
 import { listSalaryRecords, paySalaryRecord, type SalaryRecordRow } from '../api/salary'
+
+const { can } = usePermission()
+
 
 const rows = ref<SalaryRecordRow[]>([])
 const total = ref(0)

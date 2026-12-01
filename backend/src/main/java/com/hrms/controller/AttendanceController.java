@@ -1,6 +1,8 @@
 package com.hrms.controller;
 
+import com.hrms.auth.AccessGuard;
 import com.hrms.common.ApiResult;
+import com.hrms.common.ForbiddenException;
 import com.hrms.dto.AttendanceCreateDTO;
 import com.hrms.dto.AttendanceEditDTO;
 import com.hrms.service.AttendanceService;
@@ -22,19 +24,23 @@ import org.springframework.web.bind.annotation.RestController;
 public class AttendanceController {
 
     private final AttendanceService attendanceService;
+    private final AccessGuard accessGuard;
 
-    public AttendanceController(AttendanceService attendanceService) {
+    public AttendanceController(AttendanceService attendanceService, AccessGuard accessGuard) {
         this.attendanceService = attendanceService;
+        this.accessGuard = accessGuard;
     }
 
     @PostMapping("/create")
     public ApiResult<Void> create(@Valid @RequestBody AttendanceCreateDTO dto) {
+        accessGuard.requireSelfIfNormal(dto.getStaffId());
         attendanceService.create(dto);
         return ApiResult.ok();
     }
 
     @PostMapping("/edit")
     public ApiResult<Void> edit(@Valid @RequestBody AttendanceEditDTO dto) {
+        accessGuard.requireSelfIfNormal(dto.getStaffId());
         attendanceService.edit(dto);
         return ApiResult.ok();
     }
@@ -49,6 +55,8 @@ public class AttendanceController {
     public ApiResult<Object> query(@PathVariable(value = "staffId", required = false) String staffId,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
+        // normal 查「全部」时收窄成自己的
+        staffId = accessGuard.restrictToList(staffId);
         var result = attendanceService.query(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
@@ -58,6 +66,7 @@ public class AttendanceController {
     public ApiResult<Object> history(@PathVariable("staffId") String staffId,
                                      @RequestParam(value = "page", required = false) Integer page,
                                      @RequestParam(value = "limit", required = false) Integer limit) {
+        accessGuard.requireSelfIfNormal(staffId);
         var result = attendanceService.history(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
@@ -66,17 +75,24 @@ public class AttendanceController {
     public ApiResult<Object> historyByName(@PathVariable("staffName") String staffName,
                                            @RequestParam(value = "page", required = false) Integer page,
                                            @RequestParam(value = "limit", required = false) Integer limit) {
+        // 按姓名查等于能看任何人的，normal 不给
+        if (accessGuard.isNormal()) {
+            throw new ForbiddenException("只能查自己的考勤");
+        }
         var result = attendanceService.historyByName(staffName, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 
     @GetMapping("/get_attend_record_is_pay/{staffId}/{date}")
     public ApiResult<Boolean> isPay(@PathVariable("staffId") String staffId, @PathVariable("date") String date) {
+        accessGuard.requireSelfIfNormal(staffId);
         return ApiResult.ok(attendanceService.isPaid(staffId, date));
     }
 
     @GetMapping("/approve/query/{leaderStaffId}")
     public ApiResult<Object> pendingForLeader(@PathVariable("leaderStaffId") String leaderStaffId) {
+        // 待审批列表是「我是他上级」的那些，normal 只能看自己名下的
+        accessGuard.requireSelfIfNormal(leaderStaffId);
         var result = attendanceService.pendingForLeader(leaderStaffId);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }

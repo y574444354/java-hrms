@@ -112,3 +112,11 @@ pwsh scripts/new-module.ps1 <id> <Name>   # 例: pwsh scripts/new-module.ps1 exp
 - 功能进度记在 `docs/port-ledger.json`，状态只有 `have it` / `missing` / `differs on purpose`。
 - 有意与 go 版不同的地方，必须同时写进 `docs/port-differences.md`，否则算 bug。
 - 行为不一致时：**先看 go 版怎么做的**；确认 go 版是 bug 才允许保留差异，并在代码注释里写明理由。
+
+## 鉴权
+
+- 接口级：`auth/AuthorizationInterceptor` 按 `RouteRules` → `PermissionMatrix` 拦，没登记的接口默认 403
+- 行级：`auth/AccessGuard`——normal 只能动自己的（`requireSelfIfNormal`），站内消息任何角色只能动自己的（`requireSelf`），列表接口用 `restrictToList` 把 all 收窄成自己
+- 角色：`config/IdentityResolver` 查当前分公司库的 authority 表，不信任 cookie
+- 403 走 HTTP 状态码 + `{status:403,message}`，不新增业务码；e2e 里 supersys 的操作用 `rootCookie()`
+- 新增接口的三件事：Controller → `RouteRules` 登记 → 前端 `usePermission` 同步

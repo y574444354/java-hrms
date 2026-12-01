@@ -21,12 +21,12 @@ class AuthorityE2ETest extends BaseE2E {
         body.put("model", model);
         body.put("name", "测试页");
         body.put("authority_content", "create|query");
-        assertStatus(OK, post("/authority/create", body));
+        assertStatus(OK, post("/authority/create", body, rootCookie()));
 
         Map<String, Object> query = new HashMap<>();
         query.put("user_type", "sys");
         query.put("model", model);
-        JsonNode node = post("/authority/query_by_user_type_and_model", query);
+        JsonNode node = post("/authority/query_by_user_type_and_model", query, rootCookie());
         assertStatus(OK, node);
         Assertions.assertEquals("create|query", node.path("msg").asText());
     }
@@ -35,8 +35,8 @@ class AuthorityE2ETest extends BaseE2E {
     @DisplayName("set_normal / set_admin 会改变员工列表里的角色名")
     void switchRole() {
         String staffId = createStaff("角色测试");
-        assertStatus(OK, post("/authority/set_normal/" + staffId, null));
-        assertStatus(OK, post("/authority/set_admin/" + staffId, null));
+        assertStatus(OK, post("/authority/set_normal/" + staffId, null, rootCookie()));
+        assertStatus(OK, post("/authority/set_admin/" + staffId, null, rootCookie()));
 
         JsonNode one = get("/staff/query_by_staff_id/" + staffId);
         Assertions.assertEquals("系统管理员", one.path("msg").get(0).path("user_type_name").asText());

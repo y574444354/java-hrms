@@ -1,5 +1,5 @@
 {
-  "note": "差分用例：同输入分别打到 go(8888) 与 java(8890)，归一化后比对。{{run}} 每次运行唯一。",
+  "note": "差分用例：同输入分别打到 go(8888) 与 java(8890)，归一化后比对。{{run}} 每次运行唯一。登录用 root：java 侧部门/职级写操作只有 supersys 能过，go 侧 root 同样存在（root/root1）。",
   "ignore": [
     "id",
     "ID",
@@ -20,8 +20,8 @@
     "salary_record_id"
   ],
   "auth": {
-    "staff_id": "admin",
-    "user_password": "admin1",
+    "staff_id": "root",
+    "user_password": "root1",
     "branch_id": "C001"
   },
   "cases": [

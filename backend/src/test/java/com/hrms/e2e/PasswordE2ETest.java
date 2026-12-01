@@ -17,7 +17,7 @@ class PasswordE2ETest extends BaseE2E {
     void resetPasswordThenLogin() {
         String staffId = createStaff("改密测试");
 
-        JsonNode rows = get("/password/query/" + staffId);
+        JsonNode rows = get("/password/query/" + staffId, rootCookie());
         assertStatus(OK, rows);
         JsonNode row = rows.path("msg").get(0);
         Assertions.assertEquals(staffId, row.path("staff_id").asText());
@@ -26,7 +26,7 @@ class PasswordE2ETest extends BaseE2E {
         Map<String, Object> edit = new HashMap<>();
         edit.put("staff_id", staffId);
         edit.put("password", "newpass123");
-        assertStatus(OK, post("/password/edit", edit));
+        assertStatus(OK, post("/password/edit", edit, rootCookie()));
 
         Map<String, Object> login = new HashMap<>();
         login.put("staff_id", staffId);
@@ -38,7 +38,7 @@ class PasswordE2ETest extends BaseE2E {
     @Test
     @DisplayName("列表不包含 root / admin")
     void reservedAccountsAreHidden() {
-        JsonNode rows = get("/password/query/all");
+        JsonNode rows = get("/password/query/all", rootCookie());
         assertStatus(OK, rows);
         for (JsonNode row : rows.path("msg")) {
             Assertions.assertNotEquals("admin", row.path("staff_id").asText());

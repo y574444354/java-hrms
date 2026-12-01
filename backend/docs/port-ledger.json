@@ -130,7 +130,7 @@
       "name": "账号密码管理",
       "go": "handler/password.go",
       "status": "have it",
-      "note": "查询（联表 staff）+ 重置（入库前 MD5）；root/admin 不展示"
+      "note": "查询（联表 staff）+ 重置（入库前 MD5）；root/admin 不展示。比 go 严：列表只有 supersys 能看，修改只能改自己的（supersys 除外）"
     },
     {
       "id": "self-password",

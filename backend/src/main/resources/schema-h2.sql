@@ -168,6 +168,18 @@ create table if not exists staff (
 merge into authority (id, authority_id, staff_id, user_password, user_type) key(id)
 values (2, '2', 'admin', 'e00cf25ad42683b3df678c61f42c6bda', 'sys');
 
+-- 超级管理员 root/root1，与 go 版 sqlite 里的账号一致；角色权限 / 密码列表 / 组织架构只有它能动
+merge into staff (id, staff_id, staff_name, leader_staff_id, birthday, identity_num, sex,
+                 nation, school, major, edu_level, base_salary, card_num, rank_id, dep_id,
+                 email, phone, entry_date)
+key(id)
+values (3, 'root', '超级管理员', null, '1990-01-01', '110101199001011000', 1,
+        '汉', '示例大学', '计算机', '本科', 12000, '6222000000000002', 'R001', 'D001',
+        'root@example.com', 13800000001, '2021-03-01');
+
+merge into authority (id, authority_id, staff_id, user_password, user_type) key(id)
+values (1, '1', 'root', 'e5d9dee0892c9f474a174d3bfffb7810', 'supersys');
+
 merge into department (id, dep_id, dep_describe, dep_name) key(id)
 values (1, 'D001', '负责产品研发', '技术部');
 

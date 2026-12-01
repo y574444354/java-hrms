@@ -46,6 +46,11 @@ async function request<T>(config: AxiosRequestConfig): Promise<ApiResult<T>> {
       window.dispatchEvent(new CustomEvent('hrms:unauthorized'))
       throw new ApiError(401, '登录已过期，请重新登录')
     }
+    // 403 = 有登录态但没权限，后端在 message 里说清是哪个动作
+    if (err.response?.status === 403) {
+      const body = err.response.data as { message?: string } | undefined
+      throw new ApiError(403, body?.message ?? '没有权限')
+    }
     throw new ApiError(0, err.message)
   }
 }

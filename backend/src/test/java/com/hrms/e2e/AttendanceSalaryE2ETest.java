@@ -66,7 +66,7 @@ class AttendanceSalaryE2ETest extends BaseE2E {
         JsonNode paid = get("/salary_record/get_salary_record_is_pay_by_id/" + record.path("id").asLong());
         Assertions.assertTrue(paid.path("msg").asBoolean());
 
-        JsonNode messages = get("/message/query/" + staffId);
+        JsonNode messages = get("/message/query/" + staffId, rootCookie());
         boolean notified = false;
         for (JsonNode row : messages.path("msg")) {
             if ("薪资已发放".equals(row.path("title").asText())) {

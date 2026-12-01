@@ -32,6 +32,12 @@ public class SalaryRecordService {
     }
 
     /** 某条记录是否已发放。 */
+    /** 这条工资记录属于谁；记录不存在返回 null。给行级鉴权用。 */
+    public String staffIdOf(Long id) {
+        SalaryRecord record = salaryRecordMapper.selectById(id);
+        return record == null ? null : record.getStaffId();
+    }
+
     public boolean isPaid(Long id) {
         return salaryRecordMapper.countPaidById(id) != 0;
     }

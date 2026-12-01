@@ -1,5 +1,6 @@
 package com.hrms.controller;
 
+import com.hrms.auth.AccessGuard;
 import com.hrms.common.ApiResult;
 import com.hrms.dto.PasswordEditDTO;
 import com.hrms.service.PasswordService;
@@ -20,9 +21,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class PasswordController {
 
     private final PasswordService passwordService;
+    private final AccessGuard accessGuard;
 
-    public PasswordController(PasswordService passwordService) {
+    public PasswordController(PasswordService passwordService, AccessGuard accessGuard) {
         this.passwordService = passwordService;
+        this.accessGuard = accessGuard;
     }
 
     @GetMapping({"/query", "/query/{staffId}"})
@@ -35,6 +38,10 @@ public class PasswordController {
 
     @PostMapping("/edit")
     public ApiResult<Void> reset(@Valid @RequestBody PasswordEditDTO dto) {
+        // supersys 能重置任何人的；其它角色只能改自己的（自助改密）
+        if (!accessGuard.isSuper()) {
+            accessGuard.requireSelf(dto.getStaffId());
+        }
         passwordService.reset(dto);
         return ApiResult.ok();
     }
