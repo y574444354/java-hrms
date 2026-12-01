@@ -35,6 +35,14 @@
           <el-icon><Wallet /></el-icon>
           <span>薪资发放</span>
         </el-menu-item>
+        <el-menu-item index="/attendance-records">
+          <el-icon><Timer /></el-icon>
+          <span>考勤记录</span>
+        </el-menu-item>
+        <el-menu-item index="/examples">
+          <el-icon><Document /></el-icon>
+          <span>考试管理</span>
+        </el-menu-item>
         <el-menu-item index="/attendance">
           <el-icon><Calendar /></el-icon>
           <span>考勤审批</span>
@@ -62,7 +70,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Bell, Briefcase, Calendar, Medal, Money, OfficeBuilding, User, UserFilled, Wallet } from '@element-plus/icons-vue'
+import { Bell, Briefcase, Calendar, Document, Medal, Money, OfficeBuilding, Timer, User, UserFilled, Wallet } from '@element-plus/icons-vue'
 
 import { useSession } from '../stores/session'
 

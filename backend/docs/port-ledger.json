@@ -123,6 +123,13 @@
       "go": "service/example.go: CreateExampleScore",
       "status": "missing",
       "note": "自动评分逻辑未移植"
+    },
+    {
+      "id": "password",
+      "name": "账号密码管理",
+      "go": "handler/password.go",
+      "status": "missing",
+      "note": "查询/修改密码接口未移植（前端「密码管理」页因此无法实现）"
     }
   ]
 }

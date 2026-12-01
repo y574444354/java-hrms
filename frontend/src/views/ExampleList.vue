@@ -1,0 +1,195 @@
+<template>
+  <div>
+    <el-card shadow="never">
+      <div class="toolbar">
+        <el-input
+          v-model="keyword"
+          placeholder="按名称搜索"
+          clearable
+          class="search"
+          @keyup.enter="reload"
+          @clear="reload"
+        />
+        <el-button type="primary" @click="reload">查询</el-button>
+        <el-button @click="openCreate">新增考试</el-button>
+        <span class="total">共 {{ total }} 条</span>
+      </div>
+
+      <el-table v-loading="loading" :data="rows" border stripe>
+        <el-table-column prop="name" label="考试名称" min-width="180" />
+        <el-table-column prop="date" label="考试日期" width="130" />
+        <el-table-column prop="describe" label="说明" min-width="200" show-overflow-tooltip />
+        <el-table-column prop="limit" label="时长(分钟)" width="110" />
+        <el-table-column label="操作" width="150" fixed="right">
+          <template #default="{ row }">
+            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button link type="danger" @click="remove(row)">删除</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+
+      <el-pagination
+        v-model:current-page="page"
+        v-model:page-size="limit"
+        :total="total"
+        :page-sizes="[10, 20, 50]"
+        layout="total, sizes, prev, pager, next"
+        class="pager"
+        @current-change="load"
+        @size-change="reload"
+      />
+    </el-card>
+
+    <el-dialog v-model="dialogVisible" :title="editing ? '编辑考试' : '新增考试'" width="640px">
+      <el-form :model="form" label-width="100px">
+        <el-form-item label="考试名称" required>
+          <el-input v-model="form.name" />
+        </el-form-item>
+        <el-form-item label="考试日期">
+          <el-date-picker v-model="form.date" type="date" value-format="YYYY-MM-DD" />
+        </el-form-item>
+        <el-form-item label="时长(分钟)">
+          <el-input-number v-model="form.limit" :min="0" :step="10" />
+        </el-form-item>
+        <el-form-item label="说明">
+          <el-input v-model="form.describe" />
+        </el-form-item>
+        <el-form-item label="题目内容">
+          <el-input
+            v-model="form.content"
+            type="textarea"
+            :rows="6"
+            placeholder="按题库格式填写；解析与评分引擎尚未移植，暂只做保存"
+          />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" :loading="saving" @click="submit">保存</el-button>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { onMounted, reactive, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+
+import { ApiError } from '../api/http'
+import {
+  createExample,
+  deleteExample,
+  listExamples,
+  searchExamples,
+  updateExample,
+  type ExampleRow,
+} from '../api/example'
+
+const rows = ref<ExampleRow[]>([])
+const total = ref(0)
+const page = ref(1)
+const limit = ref(10)
+const keyword = ref('')
+const loading = ref(false)
+
+const dialogVisible = ref(false)
+const editing = ref(false)
+const saving = ref(false)
+const form = reactive<Partial<ExampleRow>>({})
+
+function emptyForm(): Partial<ExampleRow> {
+  return { name: '', date: new Date().toISOString().slice(0, 10), describe: '', limit: 60, content: '' }
+}
+
+async function load() {
+  loading.value = true
+  try {
+    const result = keyword.value
+      ? await searchExamples(keyword.value, page.value, limit.value)
+      : await listExamples(page.value, limit.value)
+    rows.value = result.msg ?? []
+    total.value = result.total ?? 0
+  } catch (e) {
+    ElMessage.error(e instanceof ApiError ? e.message : '加载失败')
+  } finally {
+    loading.value = false
+  }
+}
+
+function reload() {
+  page.value = 1
+  load()
+}
+
+function openCreate() {
+  editing.value = false
+  Object.assign(form, emptyForm())
+  dialogVisible.value = true
+}
+
+function openEdit(row: ExampleRow) {
+  editing.value = true
+  Object.assign(form, emptyForm(), row)
+  dialogVisible.value = true
+}
+
+async function submit() {
+  if (!form.name) {
+    ElMessage.warning('考试名称必填')
+    return
+  }
+  saving.value = true
+  try {
+    if (editing.value) {
+      await updateExample({ id: form.id, name: form.name, date: form.date, describe: form.describe, limit: form.limit })
+    } else {
+      await createExample({ ...form })
+    }
+    ElMessage.success('保存成功')
+    dialogVisible.value = false
+    load()
+  } catch (e) {
+    ElMessage.error(e instanceof ApiError ? e.message : '保存失败')
+  } finally {
+    saving.value = false
+  }
+}
+
+async function remove(row: ExampleRow) {
+  try {
+    await ElMessageBox.confirm('确定删除考试「' + row.name + '」？', '提示', { type: 'warning' })
+  } catch {
+    return
+  }
+  try {
+    await deleteExample(row.example_id)
+    ElMessage.success('已删除')
+    load()
+  } catch (e) {
+    ElMessage.error(e instanceof ApiError ? e.message : '删除失败')
+  }
+}
+
+onMounted(load)
+</script>
+
+<style scoped>
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.search {
+  width: 240px;
+}
+.total {
+  margin-left: auto;
+  color: #909399;
+  font-size: 13px;
+}
+.pager {
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+</style>

@@ -93,7 +93,8 @@
         "update"
       ],
       "lines": 354,
-      "status": "missing"
+      "status": "merged",
+      "note": "与员工管理同页，仅角色不同"
     },
     {
       "page": "attendance_approve_manage.html",
@@ -129,7 +130,8 @@
         "update"
       ],
       "lines": 307,
-      "status": "missing"
+      "status": "merged",
+      "note": "发放动作在「薪资发放」页"
     },
     {
       "page": "attendance_history_manage.html",
@@ -147,7 +149,8 @@
         "update"
       ],
       "lines": 310,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入考勤记录页"
     },
     {
       "page": "attendance_record_add.html",
@@ -158,7 +161,8 @@
       ],
       "flags": [],
       "lines": 115,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入考勤记录页"
     },
     {
       "page": "attendance_record_edit.html",
@@ -169,7 +173,8 @@
       ],
       "flags": [],
       "lines": 119,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入考勤记录页"
     },
     {
       "page": "authority_detail_edit.html",
@@ -326,7 +331,8 @@
       ],
       "flags": [],
       "lines": 145,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入考试管理弹窗"
     },
     {
       "page": "example_detail.html",
@@ -335,7 +341,8 @@
       "endpoints": [],
       "flags": [],
       "lines": 125,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入考试管理弹窗"
     },
     {
       "page": "example_doing.html",
@@ -346,7 +353,8 @@
       ],
       "flags": [],
       "lines": 206,
-      "status": "missing"
+      "status": "missing",
+      "note": "依赖出题解析/作答/评分引擎，后端未移植"
     },
     {
       "page": "example_edit.html",
@@ -357,7 +365,8 @@
       ],
       "flags": [],
       "lines": 102,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入考试管理弹窗"
     },
     {
       "page": "example_history.html",
@@ -370,7 +379,8 @@
         "query"
       ],
       "lines": 113,
-      "status": "missing"
+      "status": "missing",
+      "note": "依赖出题解析/作答/评分引擎，后端未移植"
     },
     {
       "page": "example_manage.html",
@@ -387,7 +397,7 @@
         "update"
       ],
       "lines": 263,
-      "status": "missing"
+      "status": "have it"
     },
     {
       "page": "index.html",
@@ -398,7 +408,8 @@
       ],
       "flags": [],
       "lines": 251,
-      "status": "missing"
+      "status": "merged",
+      "note": "由 DefaultLayout 承担"
     },
     {
       "page": "login.html",
@@ -428,7 +439,8 @@
         "update"
       ],
       "lines": 322,
-      "status": "missing"
+      "status": "merged",
+      "note": "发放动作在「薪资发放」页"
     },
     {
       "page": "normal_attendance_history_manage.html",
@@ -446,7 +458,8 @@
         "update"
       ],
       "lines": 312,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入考勤记录页"
     },
     {
       "page": "normal_attendance_record_add.html",
@@ -457,7 +470,8 @@
       ],
       "flags": [],
       "lines": 133,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入考勤记录页"
     },
     {
       "page": "normal_candidate_edit.html",
@@ -501,7 +515,8 @@
         "query"
       ],
       "lines": 126,
-      "status": "missing"
+      "status": "missing",
+      "note": "依赖出题解析/作答/评分引擎，后端未移植"
     },
     {
       "page": "normal_notification_manage.html",
@@ -583,7 +598,8 @@
       ],
       "flags": [],
       "lines": 262,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入员工管理弹窗"
     },
     {
       "page": "normal_staff_manage.html",
@@ -600,7 +616,8 @@
         "update"
       ],
       "lines": 344,
-      "status": "missing"
+      "status": "merged",
+      "note": "与员工管理同页，仅角色不同"
     },
     {
       "page": "password_edit.html",
@@ -845,7 +862,8 @@
       ],
       "flags": [],
       "lines": 266,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入员工管理弹窗"
     },
     {
       "page": "staff_edit.html",
@@ -859,7 +877,8 @@
       ],
       "flags": [],
       "lines": 263,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入员工管理弹窗"
     },
     {
       "page": "staff_manage.html",
@@ -890,7 +909,8 @@
       ],
       "flags": [],
       "lines": 258,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入员工管理弹窗"
     }
   ],
   "statuses": [

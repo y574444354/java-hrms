@@ -24,6 +24,8 @@ const router = createRouter({
         { path: 'candidates', name: 'candidates', component: () => import('../views/CandidateList.vue') },
         { path: 'salaries', name: 'salaries', component: () => import('../views/SalaryList.vue') },
         { path: 'salary-records', name: 'salary-records', component: () => import('../views/SalaryRecordList.vue') },
+        { path: 'examples', name: 'examples', component: () => import('../views/ExampleList.vue') },
+        { path: 'attendance-records', name: 'attendance-records', component: () => import('../views/AttendanceRecordList.vue') },
         {
           path: 'attendance',
           name: 'attendance',
