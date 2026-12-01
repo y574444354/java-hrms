@@ -35,6 +35,7 @@ cd backend && pwsh scripts/mutation.ps1   # 变异测试（M6）
 - `docs/ui-comparison.md` —— 与 go 版的界面差异（列/按钮/弹窗字段，脚本生成）
 - `docs/verification.md` —— 迁移验证体系（观察面、M1–M6、已知差异）
 - `docs/data-migration.md` —— go 的 sqlite 数据怎么搬进 MySQL（行数对照、源库脏数据）
+- `docs/refactor-playbook.md` —— 这次重构沉淀的最佳实践（开工前 / 验证分层 / 迁移 / e2e / 权限 / 环境，最后一节是可抄的 checklist）
 
 - `backend/docs/port-ledger.json` —— 后端 13 个模块的对齐台账
 - `backend/docs/views-audit.md` —— go 版 64 个页面的接口/权限审计
