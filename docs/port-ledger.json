@@ -1,0 +1,90 @@
+{
+  "updated": "2026-12-01",
+  "upstream": "go-hrms",
+  "statuses": [
+    "have it",
+    "missing",
+    "differs on purpose"
+  ],
+  "rows": [
+    {
+      "id": "account",
+      "name": "账号与登录",
+      "go": "handler/account.go",
+      "status": "have it",
+      "note": "登录/登出 + 2001/5000，cookie 格式一致；本地 H2 已验证"
+    },
+    {
+      "id": "staff",
+      "name": "员工",
+      "go": "handler/staff.go",
+      "status": "missing"
+    },
+    {
+      "id": "department",
+      "name": "部门",
+      "go": "handler/department.go",
+      "status": "missing"
+    },
+    {
+      "id": "rank",
+      "name": "职级",
+      "go": "handler/rank.go",
+      "status": "missing"
+    },
+    {
+      "id": "attendance",
+      "name": "考勤",
+      "go": "handler/attend.go",
+      "status": "missing"
+    },
+    {
+      "id": "salary",
+      "name": "薪资",
+      "go": "handler/salary.go",
+      "status": "missing"
+    },
+    {
+      "id": "recruitment",
+      "name": "招聘",
+      "go": "handler/recruitment.go",
+      "status": "missing"
+    },
+    {
+      "id": "candidate",
+      "name": "候选人",
+      "go": "handler/candidate.go",
+      "status": "missing"
+    },
+    {
+      "id": "example",
+      "name": "考试",
+      "go": "handler/example.go",
+      "status": "missing"
+    },
+    {
+      "id": "notification",
+      "name": "通知",
+      "go": "handler/notification.go",
+      "status": "missing"
+    },
+    {
+      "id": "authority",
+      "name": "权限",
+      "go": "handler/authority.go",
+      "status": "missing"
+    },
+    {
+      "id": "company",
+      "name": "分公司",
+      "go": "handler/company.go",
+      "status": "missing"
+    },
+    {
+      "id": "ping",
+      "name": "健康检查",
+      "go": "main.go: /ping",
+      "status": "have it"
+    }
+  ]
+}

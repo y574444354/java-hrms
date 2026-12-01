@@ -1,0 +1,19 @@
+# java-hrms
+
+HRMS 的 Java 实现，与 `go-hrms» 功能对齐。Spring Boot 3 + MyBatis-Plus + MySQL，Java 17。
+
+## 跑起来
+
+```bash
+mvn -q -DskipTests compile
+mvn spring-boot:run
+curl http://localhost:8888/ping
+```
+
+## 规则
+
+- 红线：`AGENTS.md»
+- 地图：`ARCHITECTURE.md»
+- 需求与表结构：`docs/REQUIREMENTS.md»
+- 与 go 版的对齐进度：`docs/port-ledger.json»
+- 护栏：`pwsh scripts/check.ps1»

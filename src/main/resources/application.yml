@@ -1,0 +1,18 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: hrms
+
+# 一个分公司一个库，与 go 版 config 的 db.dbName 列表等价
+hrms:
+  tenants:
+    - id: C001
+      url: jdbc:mysql://127.0.0.1:3306/hrms_C001?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      username: root
+      password: root
+
+logging:
+  level:
+    com.hrms: info
