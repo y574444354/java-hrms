@@ -8,14 +8,49 @@ create table if not exists authority (
   user_type varchar(32) not null
 );
 
+create table if not exists department (
+  dep_id varchar(32) primary key,
+  dep_name varchar(32) not null
+);
+
+create table if not exists `rank` (
+  rank_id varchar(32) primary key,
+  rank_name varchar(32) not null
+);
+
 create table if not exists staff (
   id bigint auto_increment primary key,
   staff_id varchar(32) not null,
-  staff_name varchar(32) not null
+  staff_name varchar(32) not null,
+  leader_staff_id varchar(32),
+  leader_name varchar(32),
+  birthday date,
+  identity_num varchar(18),
+  sex int,
+  nation varchar(32),
+  school varchar(32),
+  major varchar(32),
+  edu_level varchar(32),
+  base_salary bigint,
+  card_num varchar(32),
+  rank_id varchar(32),
+  dep_id varchar(32),
+  email varchar(64),
+  phone bigint,
+  entry_date date,
+  deleted_at date
 );
 
 merge into authority (id, authority_id, staff_id, user_password, user_type) key(id)
 values (2, '2', 'admin', 'e00cf25ad42683b3df678c61f42c6bda', 'sys');
 
-merge into staff (id, staff_id, staff_name) key(id)
-values (2, 'admin', '管理员');
+merge into department (dep_id, dep_name) key(dep_id) values ('D001', '技术部');
+merge into `rank` (rank_id, rank_name) key(rank_id) values ('R001', 'P5');
+
+merge into staff (id, staff_id, staff_name, leader_staff_id, birthday, identity_num, sex,
+                 nation, school, major, edu_level, base_salary, card_num, rank_id, dep_id,
+                 email, phone, entry_date)
+key(id)
+values (2, 'admin', '管理员', null, '1990-01-01', '110101199001011234', 1,
+        '汉', '示例大学', '计算机', '本科', 12000, '6222000000000001', 'R001', 'D001',
+        'admin@example.com', 13800000000, '2021-03-01');

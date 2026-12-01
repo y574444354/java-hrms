@@ -18,7 +18,8 @@
       "id": "staff",
       "name": "员工",
       "go": "handler/staff.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "增删改查 + 姓名/部门/工号查询；Excel 导入导出未移植（缺 excel_add）"
     },
     {
       "id": "department",

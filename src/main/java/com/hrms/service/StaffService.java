@@ -1,0 +1,195 @@
+package com.hrms.service;
+
+import java.security.SecureRandom;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.List;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.hrms.common.BizException;
+import com.hrms.dto.StaffCreateDTO;
+import com.hrms.dto.StaffEditDTO;
+import com.hrms.entity.Account;
+import com.hrms.entity.Staff;
+import com.hrms.entity.StaffVO;
+import com.hrms.mapper.AccountMapper;
+import com.hrms.mapper.StaffMapper;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.DigestUtils;
+
+/**
+ * 员工业务，与 go 版 handler/staff.go 的 buildStaffInfoSaveDB / convert2VO 对应。
+ */
+@Service
+public class StaffService {
+
+    private static final String RESERVED = "'root','admin'";
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    private final StaffMapper staffMapper;
+    private final AccountMapper accountMapper;
+
+    public StaffService(StaffMapper staffMapper, AccountMapper accountMapper) {
+        this.staffMapper = staffMapper;
+        this.accountMapper = accountMapper;
+    }
+
+    /** 一页结果：code 为 2000，查不到时按 go 版约定给 2001。 */
+    public record StaffPage(int code, long total, List<StaffVO> rows) {
+    }
+
+    /** 新增员工：同时建登录账号（密码 = 身份证后六位，角色 normal）。 */
+    @Transactional
+    public Staff create(StaffCreateDTO dto) {
+        long exist = staffMapper.selectCount(new QueryWrapper<Staff>()
+                .eq("identity_num", dto.getIdentityNum())
+                .isNull("deleted_at"));
+        if (exist != 0) {
+            throw new BizException("已经存在该员工");
+        }
+        Staff staff = new Staff();
+        staff.setStaffId(randomStaffId());
+        applyCreate(staff, dto);
+        staff.setLeaderName(staffMapper.selectNameById(dto.getLeaderStaffId()));
+        staffMapper.insert(staff);
+
+        Account account = new Account();
+        account.setAuthorityId("auth_" + System.currentTimeMillis());
+        account.setStaffId(staff.getStaffId());
+        account.setUserPassword(DigestUtils.md5DigestAsHex(
+                lastSix(dto.getIdentityNum()).getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        account.setUserType("normal");
+        accountMapper.insert(account);
+        return staff;
+    }
+
+    /** 编辑员工：按 staff_id 更新，不校验重复身份证。 */
+    public void edit(StaffEditDTO dto) {
+        Staff staff = new Staff();
+        staff.setStaffId(dto.getStaffId());
+        staff.setStaffName(dto.getStaffName());
+        staff.setLeaderStaffId(dto.getLeaderStaffId());
+        staff.setLeaderName(staffMapper.selectNameById(dto.getLeaderStaffId()));
+        staff.setPhone(dto.getPhone());
+        staff.setBirthday(parseDate(dto.getBirthdayStr()));
+        staff.setIdentityNum(dto.getIdentityNum());
+        staff.setSex(dto.getSex() != null ? dto.getSex() : sexOf(dto.getSexStr()));
+        staff.setNation(dto.getNation());
+        staff.setSchool(dto.getSchool());
+        staff.setMajor(dto.getMajor());
+        staff.setEduLevel(dto.getEduLevel());
+        staff.setBaseSalary(dto.getBaseSalary());
+        staff.setCardNum(dto.getCardNum());
+        staff.setRankId(dto.getRankId());
+        staff.setDepId(dto.getDepId());
+        staff.setEmail(dto.getEmail());
+        staff.setEntryDate(parseDate(dto.getEntryDateStr()));
+        staffMapper.update(staff, new QueryWrapper<Staff>().eq("staff_id", dto.getStaffId()));
+    }
+
+    /** /staff/query 与 /staff/query/{staff_id}：all 走列表，其它按工号精确查。 */
+    public StaffPage query(String staffId, Integer page, Integer limit) {
+        if ("all".equals(staffId)) {
+            return page(null, true, null, null, page, limit);
+        }
+        // 与 go 版一致：没传 staff_id 时按空串查，结果为空 → 2001
+        List<StaffVO> rows = staffMapper.selectVOs(staffId == null ? "" : staffId, false, null, null, null, null);
+        return new StaffPage(rows.isEmpty() ? 2001 : 2000, rows.size(), rows);
+    }
+
+    /** /staff/query_by_name/{staff_name}：all 走列表，其它姓名模糊查。 */
+    public StaffPage queryByName(String staffName, Integer page, Integer limit) {
+        if ("all".equals(staffName)) {
+            return page(null, true, null, null, page, limit);
+        }
+        return page(null, true, staffName, null, page, limit);
+    }
+
+    /** /staff/query_by_dep/{dep_name}：按部门名模糊查。 */
+    public StaffPage queryByDep(String depName, Integer page, Integer limit) {
+        return page(null, false, null, depName, page, limit);
+    }
+
+    /** /staff/query_by_staff_id/{staff_id}：精确查，不排除 root/admin。 */
+    public StaffPage queryByStaffId(String staffId) {
+        List<StaffVO> rows = staffMapper.selectVOs(staffId, false, null, null, null, null);
+        return new StaffPage(rows.isEmpty() ? 2001 : 2000, rows.size(), rows);
+    }
+
+    /** 删除员工及其登录账号。 */
+    public void delete(String staffId) {
+        staffMapper.update(null, new com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper<Staff>()
+                .set("deleted_at", LocalDate.now())
+                .eq("staff_id", staffId));
+        accountMapper.delete(new QueryWrapper<Account>().eq("staff_id", staffId));
+    }
+
+    private StaffPage page(String staffId, boolean excludeReserved, String name, String depName,
+                          Integer page, Integer limit) {
+        Integer offset = null;
+        Integer size = null;
+        if (page != null && limit != null) {
+            offset = (page - 1) * limit;
+            size = limit;
+        }
+        List<StaffVO> rows = staffMapper.selectVOs(staffId, excludeReserved, name, depName, offset, size);
+        long total = staffMapper.countVOs(staffId, excludeReserved, name, depName);
+        return new StaffPage(rows.isEmpty() ? 2001 : 2000, total, rows);
+    }
+
+    private void applyCreate(Staff staff, StaffCreateDTO dto) {
+        staff.setStaffName(dto.getStaffName());
+        staff.setLeaderStaffId(dto.getLeaderStaffId());
+        staff.setPhone(dto.getPhone());
+        staff.setBirthday(parseDate(dto.getBirthdayStr()));
+        staff.setIdentityNum(dto.getIdentityNum());
+        staff.setSex(sexOf(dto.getSexStr()));
+        staff.setNation(dto.getNation());
+        staff.setSchool(dto.getSchool());
+        staff.setMajor(dto.getMajor());
+        staff.setEduLevel(dto.getEduLevel());
+        staff.setBaseSalary(dto.getBaseSalary());
+        staff.setCardNum(dto.getCardNum());
+        staff.setRankId(dto.getRankId());
+        staff.setDepId(dto.getDepId());
+        staff.setEmail(dto.getEmail());
+        staff.setEntryDate(parseDate(dto.getEntryDateStr()));
+    }
+
+    /** 与 go 版 service.Str2Time 一致：只认 yyyy-MM-dd，解析失败给 null。 */
+    private LocalDate parseDate(String text) {
+        if (text == null || text.isBlank()) {
+            return null;
+        }
+        try {
+            return LocalDate.parse(text.length() > 10 ? text.substring(0, 10) : text);
+        } catch (DateTimeParseException e) {
+            return null;
+        }
+    }
+
+    /** 与 go 版 service.SexStr2Int64 一致。 */
+    private long sexOf(String sexStr) {
+        if ("1".equals(sexStr) || "男".equals(sexStr)) {
+            return 1L;
+        }
+        if ("2".equals(sexStr) || "女".equals(sexStr)) {
+            return 2L;
+        }
+        return 0L;
+    }
+
+    /** 与 go 版 service.RandomStaffId 一致：H + 5 位数字。 */
+    private String randomStaffId() {
+        return "H" + (10000 + RANDOM.nextInt(90000));
+    }
+
+    private String lastSix(String identityNum) {
+        if (identityNum == null || identityNum.length() < 6) {
+            return identityNum == null ? "" : identityNum;
+        }
+        return identityNum.substring(identityNum.length() - 6);
+    }
+}

@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: hrms
+  jackson:
+    # 与 go 版 JSON 字段一致：staff_id 而不是 staffId
+    property-naming-strategy: SNAKE_CASE
 
 # 一个分公司一个库，与 go 版 config 的 db.dbName 列表等价
 hrms:

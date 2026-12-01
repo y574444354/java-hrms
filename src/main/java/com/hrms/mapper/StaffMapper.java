@@ -1,0 +1,57 @@
+package com.hrms.mapper;
+
+import java.util.List;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.hrms.entity.Staff;
+import com.hrms.entity.StaffVO;
+
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+
+/**
+ * 员工数据访问。
+ *
+ * <p>列表查询用一条 join 取齐部门名 / 职级名 / 角色名，避免 go 版 convert2VO 的逐行查询。
+ */
+public interface StaffMapper extends BaseMapper<Staff> {
+
+    String JOIN_SQL = " from staff s "
+            + "left join department d on d.dep_id = s.dep_id "
+            + "left join `rank` r on r.rank_id = s.rank_id "
+            + "left join authority a on a.staff_id = s.staff_id "
+            + "where s.deleted_at is null ";
+
+    String WHERE_SQL = "<if test='staffId != null'> and s.staff_id = #{staffId} </if>"
+            + "<if test='excludeReserved'> and s.staff_id not in ('root','admin') </if>"
+            + "<if test='name != null'> and s.staff_name like concat('%', #{name}, '%') </if>"
+            + "<if test='depName != null'> and d.dep_name like concat('%', #{depName}, '%') </if>";
+
+    /** 员工列表（带部门/职级/角色名）。limit 为 null 表示不分页。 */
+    @Select("<script>select s.id, s.staff_id, s.staff_name, s.leader_staff_id, s.leader_name, "
+            + "s.birthday, s.identity_num, s.sex, s.nation, s.school, s.major, s.edu_level, "
+            + "s.base_salary, s.card_num, s.rank_id, s.dep_id, s.email, s.phone, s.entry_date, "
+            + "d.dep_name as dep_name, r.rank_name as rank_name, "
+            + "case a.user_type when 'supersys' then '超级管理员' when 'sys' then '系统管理员' "
+            + "when 'normal' then '普通员工' else '未知' end as user_type_name "
+            + JOIN_SQL + WHERE_SQL
+            + " order by s.id"
+            + "<if test='limit != null'> limit #{limit} offset #{offset} </if></script>")
+    List<StaffVO> selectVOs(@Param("staffId") String staffId,
+                            @Param("excludeReserved") boolean excludeReserved,
+                            @Param("name") String name,
+                            @Param("depName") String depName,
+                            @Param("offset") Integer offset,
+                            @Param("limit") Integer limit);
+
+    /** 与 selectVOs 同条件的总数。 */
+    @Select("<script>select count(*)" + JOIN_SQL + WHERE_SQL + "</script>")
+    long countVOs(@Param("staffId") String staffId,
+                  @Param("excludeReserved") boolean excludeReserved,
+                  @Param("name") String name,
+                  @Param("depName") String depName);
+
+    /** 按工号取姓名，用于领导姓名回填；查不到返回 null。 */
+    @Select("select staff_name from staff where staff_id = #{staffId} and deleted_at is null limit 1")
+    String selectNameById(@Param("staffId") String staffId);
+}

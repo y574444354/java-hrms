@@ -37,6 +37,11 @@ public class ApiResult<T> {
         return new ApiResult<>(ResultCode.SUCCESS, total, msg, null);
     }
 
+    /** 自定义业务码（如查无数据时的 2001），携带总数与数据体。 */
+    public static <T> ApiResult<T> of(int status, Long total, T msg) {
+        return new ApiResult<>(status, total, msg, null);
+    }
+
     /** 失败，携带业务码与原因。 */
     public static ApiResult<Void> fail(int status, String result) {
         return new ApiResult<>(status, null, null, result);
