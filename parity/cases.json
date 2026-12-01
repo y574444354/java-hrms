@@ -1,0 +1,247 @@
+{
+  "note": "差分用例：同输入分别打到 go(8888) 与 java(8890)，归一化后比对。{{run}} 每次运行唯一。",
+  "ignore": [
+    "id",
+    "ID",
+    "created_at",
+    "updated_at",
+    "deleted_at",
+    "CreatedAt",
+    "UpdatedAt",
+    "DeletedAt",
+    "dep_id",
+    "rank_id",
+    "staff_id",
+    "notice_id",
+    "candidate_id",
+    "attendance_id",
+    "salary_id",
+    "example_id",
+    "salary_record_id"
+  ],
+  "auth": {
+    "staff_id": "admin",
+    "user_password": "admin1",
+    "branch_id": "C001"
+  },
+  "cases": [
+    {
+      "id": "login_ok",
+      "auth": false,
+      "steps": [
+        {
+          "name": "r",
+          "method": "POST",
+          "path": "/account/login",
+          "body": {
+            "staff_id": "admin",
+            "user_password": "admin1",
+            "branch_id": "C001"
+          }
+        }
+      ],
+      "compare": "r"
+    },
+    {
+      "id": "login_bad_password",
+      "auth": false,
+      "steps": [
+        {
+          "name": "r",
+          "method": "POST",
+          "path": "/account/login",
+          "body": {
+            "staff_id": "admin",
+            "user_password": "bad",
+            "branch_id": "C001"
+          }
+        }
+      ],
+      "compare": "r"
+    },
+    {
+      "id": "login_unknown_branch",
+      "auth": false,
+      "steps": [
+        {
+          "name": "r",
+          "method": "POST",
+          "path": "/account/login",
+          "body": {
+            "staff_id": "admin",
+            "user_password": "admin1",
+            "branch_id": "C999"
+          }
+        }
+      ],
+      "compare": "r",
+      "ignoreKeys": [
+        "result"
+      ]
+    },
+    {
+      "id": "unauthorized_staff_list",
+      "auth": false,
+      "steps": [
+        {
+          "name": "r",
+          "method": "GET",
+          "path": "/staff/query/all"
+        }
+      ],
+      "compare": "r"
+    },
+    {
+      "id": "department_create_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/depart/create",
+          "body": {
+            "dep_name": "差分部门{{run}}",
+            "dep_describe": "parity"
+          }
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/depart/query/{{vars.create.msg.dep_id}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "rank_create_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/rank/create",
+          "body": {
+            "rank_name": "P{{run}}"
+          }
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/rank/query/{{vars.create.msg.rank_id}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "staff_create_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "dep",
+          "method": "POST",
+          "path": "/depart/create",
+          "body": {
+            "dep_name": "差分部门{{run}}",
+            "dep_describe": "parity"
+          }
+        },
+        {
+          "name": "rank",
+          "method": "POST",
+          "path": "/rank/create",
+          "body": {
+            "rank_name": "PR{{run}}"
+          }
+        },
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/staff/create",
+          "body": {
+            "staff_name": "差分员工{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "1101011995{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 12000,
+            "card_num": "622200{{run}}",
+            "rank_id": "{{vars.rank.msg.rank_id}}",
+            "dep_id": "{{vars.dep.msg.dep_id}}",
+            "email": "p{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01"
+          }
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/staff/query_by_staff_id/{{vars.create.msg.staff_id}}"
+        }
+      ],
+      "compare": "query",
+      "ignoreKeys": [
+        "dep_name",
+        "rank_name"
+      ],
+      "note": "go 版 RandomID 用 Unix 秒做种子，同一秒内创建的部门/职级业务 ID 会重复，join 结果不确定；Java 已改用 ThreadLocalRandom。见 docs/port-differences.md。"
+    },
+    {
+      "id": "notification_create_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/notification/create",
+          "body": {
+            "notice_title": "差分通知{{run}}",
+            "notice_content": "parity",
+            "type": "普通通知",
+            "date": "2026-12-01"
+          }
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/notification/query/{{run}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "candidate_create_accept_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/candidate/create",
+          "body": {
+            "name": "差分候选人{{run}}",
+            "job_name": "后端工程师",
+            "edu_level": "本科",
+            "major": "软件工程",
+            "experience": "3 年",
+            "describe": "parity",
+            "email": "c{{run}}@example.com"
+          }
+        },
+        {
+          "name": "accept",
+          "method": "GET",
+          "path": "/candidate/accept/{{vars.create.msg.id}}"
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/candidate/query_by_name/{{run}}"
+        }
+      ],
+      "compare": "query"
+    }
+  ]
+}
