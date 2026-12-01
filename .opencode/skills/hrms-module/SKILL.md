@@ -7,7 +7,18 @@ description: 在 Java HRMS 里新增或修改一个业务模块（表、接口�
 
 每一步都有验收点。全部通过再提交。
 
-## 0. 先读参照实现
+## 0. 先用脚手架
+
+```bash
+# 后端（在 backend/）
+pwsh scripts/new-module.ps1 <id> <Name>
+# 前端（在 frontend/）
+npm run new:page -- <Name> <id> <菜单名>
+```
+
+生成的是**可编译的完整竖切片**（entity/mapper/dto/service/controller + 建表 + 台账 + 前端 api/页面/路由/菜单），先让它跑通再加业务字段。
+
+## 0.1 先读参照实现
 
 - `../go-hrms/handler/<domain>.go» 看路由与应答码
 - `../go-hrms/service/<domain>.go» 看业务与事务

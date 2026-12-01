@@ -78,6 +78,15 @@ pwsh scripts/check.ps1            # 护栏
 - 注释写「为什么」，不写「是什么」。
 - 不留 `TODO»、调试输出、注释掉的死代码。
 
+## 2.8 新增模块先用脚手架
+
+```bash
+pwsh scripts/new-module.ps1 <id> <Name>   # 例: pwsh scripts/new-module.ps1 expense Expense
+```
+
+一次生成 entity / mapper / dto / service / controller + H2 建表 + 台账行，**不要手抄**。
+生成后按业务补字段、补 e2e、跑 `pwsh scripts/check.ps1`，再把台账状态改成 `have it`。
+
 ## 3. 变更流程
 
 非平凡改动先写变更说明（`docs/changes/<kebab-name>.md»）：为什么改、动哪些文件、怎么验证。

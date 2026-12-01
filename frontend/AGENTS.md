@@ -26,6 +26,14 @@ npm run typecheck  # vue-tsc
 
 ## 加一个页面
 
+先跑脚手架，它会生成 api + 列表页 + 路由 + 菜单：
+
+```bash
+npm run new:page -- <Name> [route] [菜单名]   # 例: npm run new:page -- Expense expense 费用报销
+```
+
+然后按业务改这四处：
+
 1. `src/api/<module>.ts`：按后端路由封装函数与类型
 2. `src/views/<Name>.vue`：页面
 3. `src/router/index.ts`：加路由（放在 DefaultLayout 的 children 下）

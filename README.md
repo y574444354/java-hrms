@@ -30,6 +30,15 @@ pwsh scripts/verify.ps1          # 后端 7 项 + 前端 4 项，秒级
 pwsh scripts/verify.ps1 -E2E     # 再加 17 个真 HTTP 用例
 ```
 
+## 新增模块
+
+```bash
+cd backend  && pwsh scripts/new-module.ps1 <id> <Name>
+cd frontend && npm run new:page -- <Name> <id> <菜单名>
+```
+
+两条命令生成可编译的前后端竖切片，不手抄。
+
 ## 规则
 
 - 全局约定：`AGENTS.md`

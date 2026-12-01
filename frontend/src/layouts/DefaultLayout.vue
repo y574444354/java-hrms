@@ -47,6 +47,7 @@
           <el-icon><Lock /></el-icon>
           <span>权限管理</span>
         </el-menu-item>
+        <!-- scaffold:menus -->
         <el-menu-item index="/attendance">
           <el-icon><Calendar /></el-icon>
           <span>考勤审批</span>

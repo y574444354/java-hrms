@@ -32,6 +32,7 @@ const router = createRouter({
           name: 'attendance',
           component: () => import('../views/AttendanceApprove.vue'),
         },
+        // scaffold:routes
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/staff' },

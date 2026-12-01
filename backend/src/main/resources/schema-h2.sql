@@ -189,3 +189,5 @@ values (3, 'normal', 'normal_staff_manage', '员工管理', 'query|update');
 
 merge into branch_company (id, branch_id, name, `desc`) key(id)
 values (1, 'C001', '广州总部', null);
+
+-- scaffold:end
