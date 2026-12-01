@@ -21,7 +21,8 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:8081',
+        // 默认代理到 java 版；VITE_API_TARGET=http://localhost:8082 可以接到 python 版（契约一致，前端不改）
+        target: process.env.VITE_API_TARGET || 'http://localhost:8081',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
       },

@@ -68,6 +68,8 @@ export const goLastPage = async (page: Page) => {
 }
 
 export const findRow = async (page: Page, text: string) => {
+  // 先等第一屏渲染出来再数行，否则接口还没回来就误判成「没有」跑去翻最后一页
+  await page.locator('.el-table__body tr, .el-table__empty-text').first().waitFor({ timeout: 8000 }).catch(() => {})
   const row = page.locator('.el-table__body tr').filter({ hasText: text }).first()
   if (await row.count()) return row
   await goLastPage(page)

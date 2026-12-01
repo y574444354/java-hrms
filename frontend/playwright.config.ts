@@ -19,7 +19,8 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:5173',
+    // PW_BASE_URL 指到另一个 Vite 实例（比如代理到 python 版的 5174），用例不用改
+    baseURL: process.env.PW_BASE_URL || 'http://localhost:5173',
     trace: 'retain-on-failure',
     // 用本机 Chrome，省掉下载 Playwright 自带 chromium（约 150MB）。
     ...(executable
