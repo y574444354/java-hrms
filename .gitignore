@@ -10,3 +10,4 @@ logs/
 parity/report.md
 parity/*.log
 parity/*.err
+.tmp/

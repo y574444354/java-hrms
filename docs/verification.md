@@ -32,16 +32,18 @@
 | M4 差分测试 | 两端同输入对照 | `parity/run.ps1`（25 用例） | 22 一致 / 3 已知差异 / 0 失败 |
 | M5 不变量 | 恒等式，不比对输出 | `parity/invariants.mjs`（12 项） | 12 / 12 |
 | M6 变异测试 | 改坏实现，看测试是否变红 | `backend/scripts/mutation.ps1`（4 个变异） | 4 / 4 杀死 |
+| M7 数据迁移 | 迁移后的行数 / 金额与源库一致 | `scripts/verify-migration.mjs` | 14 张表逐表一致，974 行 |
 
-另有：后端 e2e 24 个、前端 Playwright 24 个、两端护栏 11 项（后端 7 + 前端 4）。
+另有：后端 e2e 25 个、前端 Playwright 24 个、两端护栏 11 项（后端 7 + 前端 4）、数据迁移校验 1 项。
 
 ## 3. 一次完整验收
 
 ```bash
 pwsh scripts/verify.ps1 -Parity      # 后端护栏 + 前端护栏 + 差分 + 不变量
-cd backend  && pwsh scripts/e2e.ps1  # 24 个后端用例
+cd backend  && pwsh scripts/e2e.ps1  # 25 个后端用例
 cd frontend && pwsh scripts/e2e-web.ps1   # 24 个浏览器用例
 cd backend  && pwsh scripts/mutation.ps1  # 4 个变异，确认测试不是摆设
+node scripts/verify-migration.mjs     # 迁移后的数据与 go 的 sqlite 逐表对照
 pwsh parity/run.ps1                  # 单独跑差分，报告在 parity/report.md
 ```
 

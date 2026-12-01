@@ -8,6 +8,8 @@
 | --- | --- | --- |
 | `backend/` | Spring Boot API + 13 个业务模块 | `backend/AGENTS.md` |
 | `frontend/` | Vue 3 + Vite 界面 | `frontend/AGENTS.md` |
+| `sql/mysql/` | MySQL 建表 DDL + 从 go 迁来的数据（脚本生成） | `docs/data-migration.md` |
+| `scripts/migrate-from-go.mjs` / `verify-migration.mjs` | sqlite → SQL / 迁移校验 | 同上 |
 | `.opencode/` | 提交/学习/去 AI 味命令，加模块技能 | 本文件 |
 
 ## 红线（两端都适用）
@@ -32,6 +34,7 @@ cd backend && pwsh scripts/mutation.ps1   # 变异测试（M6）
 
 - `docs/ui-comparison.md` —— 与 go 版的界面差异（列/按钮/弹窗字段，脚本生成）
 - `docs/verification.md` —— 迁移验证体系（观察面、M1–M6、已知差异）
+- `docs/data-migration.md` —— go 的 sqlite 数据怎么搬进 MySQL（行数对照、源库脏数据）
 
 - `backend/docs/port-ledger.json` —— 后端 13 个模块的对齐台账
 - `backend/docs/views-audit.md` —— go 版 64 个页面的接口/权限审计
@@ -45,4 +48,5 @@ cd backend && pwsh scripts/mutation.ps1   # 变异测试（M6）
 - 招聘等后端 DTO 是全字段必填；表单必须给可用默认值（面议 / 不限 / 暂无描述），否则只填名称就 5001。
 - `mvn` 输出走管道时 `$LASTEXITCODE` 不可靠；先重定向到文件再判断。
 - Vite 开发服务器默认只监听 `localhost`；curl 用 `localhost`，不要用 `127.0.0.1`。
+- go 的随机 ID 是秒级种子，**历史数据里有重复的 dep_id / rank_id**；员工列表 join 前必须先按 id 聚合，否则行数会被乘开（195 → 214）。迁移数据在 `sql/mysql/`，校验脚本会逐表比行数。
 - 前端类型必须诚实：`http` 返回 `ApiResult<T>`，不要用 `http.get<unknown, ApiResult<T>>` 糊过去（vue-tsc 会拦）。

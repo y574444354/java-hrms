@@ -16,10 +16,20 @@ import org.apache.ibatis.annotations.Select;
  */
 public interface StaffMapper extends BaseMapper<Staff> {
 
+    /**
+     * 员工列表的 join。
+     *
+     * <p>部门 / 职级 / 角色都先按 id 聚合成一行再 join：go 版的随机 ID 是秒级种子，
+     * 历史数据里存在重复的 dep_id / rank_id（C001 库有 28 组、17 组），直接 join 会把
+     * 员工行乘开（195 行变成 214 行）。聚合后一行员工只会匹配一行，语义仍是「按 id 取名」。
+     */
     String JOIN_SQL = " from staff s "
-            + "left join department d on d.dep_id = s.dep_id "
-            + "left join `rank` r on r.rank_id = s.rank_id "
-            + "left join authority a on a.staff_id = s.staff_id "
+            + "left join (select dep_id, min(dep_name) as dep_name from department "
+            + "where deleted_at is null group by dep_id) d on d.dep_id = s.dep_id "
+            + "left join (select rank_id, min(rank_name) as rank_name from `rank` "
+            + "where deleted_at is null group by rank_id) r on r.rank_id = s.rank_id "
+            + "left join (select staff_id, min(user_type) as user_type from authority "
+            + "where deleted_at is null group by staff_id) a on a.staff_id = s.staff_id "
             + "where s.deleted_at is null ";
 
     String WHERE_SQL = "<if test='staffId != null'> and s.staff_id = #{staffId} </if>"

@@ -5,7 +5,11 @@ create table if not exists authority (
   authority_id varchar(32) not null,
   staff_id varchar(32) not null,
   user_password varchar(32) not null,
-  user_type varchar(32) not null
+  user_type varchar(32) not null,
+  -- 与 sql/mysql/schema.sql 对齐：软删除列不能少，员工列表按 deleted_at 过滤 authority
+  created_at datetime default null,
+  updated_at datetime default null,
+  deleted_at datetime default null
 );
 
 create table if not exists authority_detail (

@@ -23,6 +23,18 @@ npm run dev          # http://localhost:5173，/api 代理到 8081
 
 登录：`admin / admin1 / C001`。
 
+## 数据迁移（从 go 版搬数据）
+
+go 版的数据在 sqlite 里（`go-hrms/data/hrms_C001.db`），本版用 MySQL。搬数据：
+
+```bash
+node scripts/migrate-from-go.mjs                 # sqlite → sql/mysql/data_C001.sql
+node scripts/verify-migration.mjs                # 灌进 H2 逐表比行数（不需要 MySQL）
+# 再用 mysql 客户端导入 sql/mysql/schema.sql + data_C001.sql + indexes.sql
+```
+
+细节、行数对照、源库的脏数据问题见 [docs/data-migration.md](docs/data-migration.md)。
+
 ## 验证
 
 ```bash
