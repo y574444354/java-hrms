@@ -213,7 +213,8 @@
       ],
       "flags": [],
       "lines": 128,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗（含详情与面试官指派）"
     },
     {
       "page": "candidate_detail.html",
@@ -224,7 +225,8 @@
       ],
       "flags": [],
       "lines": 163,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗（含详情与面试官指派）"
     },
     {
       "page": "candidate_edit.html",
@@ -237,7 +239,8 @@
       ],
       "flags": [],
       "lines": 226,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗（含详情与面试官指派）"
     },
     {
       "page": "candidate_interview.html",
@@ -251,7 +254,8 @@
       ],
       "flags": [],
       "lines": 162,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗（含详情与面试官指派）"
     },
     {
       "page": "candidate_manage.html",
@@ -269,7 +273,7 @@
         "update"
       ],
       "lines": 335,
-      "status": "missing"
+      "status": "have it"
     },
     {
       "page": "dep_add.html",
@@ -466,7 +470,8 @@
       ],
       "flags": [],
       "lines": 219,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗（含详情与面试官指派）"
     },
     {
       "page": "normal_candidate_manage.html",
@@ -483,7 +488,7 @@
         "update"
       ],
       "lines": 298,
-      "status": "missing"
+      "status": "have it"
     },
     {
       "page": "normal_example_history.html",
