@@ -12,6 +12,9 @@
         />
         <el-button type="primary" @click="reload">查询</el-button>
         <el-button @click="openCreate">新增员工</el-button>
+        <el-upload :auto-upload="false" :show-file-list="false" accept=".xlsx" :on-change="onImport">
+          <el-button>导入 Excel</el-button>
+        </el-upload>
         <span class="total">共 {{ total }} 条</span>
       </div>
 
@@ -122,6 +125,7 @@ import { listDepartments, listRanks } from '../api/org'
 import {
   createStaff,
   deleteStaff,
+  importStaffExcel,
   queryStaff,
   queryStaffByName,
   updateStaff,
@@ -200,6 +204,19 @@ async function load() {
 function reload() {
   page.value = 1
   load()
+}
+
+async function onImport(file: { raw?: File }) {
+  if (!file.raw) {
+    return
+  }
+  try {
+    const result = await importStaffExcel(file.raw)
+    ElMessage.success(result.msg ?? '导入完成')
+    load()
+  } catch (e) {
+    ElMessage.error(e instanceof ApiError ? e.message : '导入失败')
+  }
 }
 
 function openCreate() {

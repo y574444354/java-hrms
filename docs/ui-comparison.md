@@ -8,8 +8,8 @@
 | 维度 | 只在 go | 只在本版 |
 | --- | --- | --- |
 | 表格列 | 员工工号、员工姓名、上级工号、上级姓名、出生日期、身份证号、性别、民族、毕业院校、毕业专业、最高学历、银行卡号、职位名称、部门名称、电子邮箱、手机号、入职时间 | 工号、姓名、部门、职级、手机、邮箱、角色、操作 |
-| 按钮 | 录入信息、Excel导入、添加 | 查询、新增员工、设为管理员、设为员工、删除、取消、保存 |
-| 弹窗字段 | staff_name、dep、leader_staff_id、sex_str、identity_num、birthday_str、nation、school、major、edu_level、base_salary、card_num、rank_id、dep_id、email、phone、entry_date_str | 姓名、身份证、部门、职级、基本工资、手机、邮箱、生日、入职日期 |
+| 按钮 | 录入信息、Excel导入、添加 | 查询、新增员工、导入 Excel、设为管理员、设为员工、删除、取消、保存 |
+| 弹窗字段 | staff_name、dep、leader_staff_id、sex_str、identity_num、birthday_str、nation、school、major、edu_level、base_salary、card_num、rank_id、dep_id、email、phone、entry_date_str | 姓名、身份证、部门、职级、上级工号、性别、民族、毕业院校、专业、学历、银行卡号、基本工资、手机、邮箱、生日、入职日期 |
 
 ## 通知
 
@@ -47,7 +47,7 @@
 
 | 维度 | 只在 go | 只在本版 |
 | --- | --- | --- |
-| 表格列 | 基本薪资、住房补贴、绩效奖金、提成薪资、其他薪资、加班薪资、养老保险、失业保险、医疗保险、住房公积金、个人所得税、税后薪资 | 基本工资、加班、绩效、个税、实发、操作 |
+| 表格列 | 基本薪资、绩效奖金、提成薪资、其他薪资、加班薪资、住房公积金、个人所得税、税后薪资 | 基本工资、绩效、提成、其他、加班、公积金、个税、税后实发、操作 |
 | 按钮 | 添加 | 刷新 |
 | 弹窗字段 | staff_id | — |
 

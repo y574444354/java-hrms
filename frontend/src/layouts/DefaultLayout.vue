@@ -40,23 +40,53 @@
           <span class="name">{{ session.user?.name }}</span>
           <el-tag size="small" type="info">{{ session.roleLabel }}</el-tag>
           <span class="branch">{{ session.user?.branchId }}</span>
-          <el-button link type="danger" @click="onLogout">退出</el-button>
+          <el-dropdown @command="onUserCommand">
+            <span class="user-name">
+              {{ session.user?.name }}
+              <el-icon><CaretBottom /></el-icon>
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="password">修改密码</el-dropdown-item>
+                <el-dropdown-item command="logout" divided>退出登录</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
         </div>
       </el-header>
       <el-main>
         <router-view />
       </el-main>
     </el-container>
+
+    <el-dialog v-model="pwdVisible" title="修改密码" width="420px">
+      <el-form label-width="90px">
+        <el-form-item label="工号">
+          <el-input :model-value="session.user?.staffId" disabled />
+        </el-form-item>
+        <el-form-item label="新密码" required>
+          <el-input v-model="newPassword" type="password" show-password placeholder="至少 6 位" />
+        </el-form-item>
+        <el-form-item label="确认密码" required>
+          <el-input v-model="confirmPassword" type="password" show-password />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="pwdVisible = false">取消</el-button>
+        <el-button type="primary" :loading="savingPwd" @click="submitPassword">保存</el-button>
+      </template>
+    </el-dialog>
   </el-container>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ElNotification } from 'element-plus'
-import { Bell, Menu } from '@element-plus/icons-vue'
+import { ElMessage, ElNotification } from 'element-plus'
+import { Bell, CaretBottom, Menu } from '@element-plus/icons-vue'
 
 import { unreadCount } from '../api/message'
+import { resetPassword } from '../api/password'
 import { menuFor } from '../menu'
 import { useSession } from '../stores/session'
 
@@ -98,6 +128,46 @@ onUnmounted(() => {
     window.clearInterval(pollTimer)
   }
 })
+
+const pwdVisible = ref(false)
+const newPassword = ref('')
+const confirmPassword = ref('')
+const savingPwd = ref(false)
+
+function onUserCommand(command: string) {
+  if (command === 'password') {
+    newPassword.value = ''
+    confirmPassword.value = ''
+    pwdVisible.value = true
+    return
+  }
+  onLogout()
+}
+
+async function submitPassword() {
+  const staffId = session.user?.staffId
+  if (!staffId) {
+    return
+  }
+  if (newPassword.value.length < 6) {
+    ElMessage.warning('新密码至少 6 位')
+    return
+  }
+  if (newPassword.value !== confirmPassword.value) {
+    ElMessage.warning('两次输入不一致')
+    return
+  }
+  savingPwd.value = true
+  try {
+    await resetPassword(staffId, newPassword.value)
+    ElMessage.success('密码已修改')
+    pwdVisible.value = false
+  } catch (e) {
+    ElMessage.error('修改失败')
+  } finally {
+    savingPwd.value = false
+  }
+}
 
 async function onLogout() {
   await session.logout()
@@ -145,6 +215,13 @@ async function onLogout() {
 }
 .bell {
   margin-right: 4px;
+}
+.user-name {
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 .name {
   font-weight: 600;

@@ -51,6 +51,13 @@ public interface StaffMapper extends BaseMapper<Staff> {
                   @Param("name") String name,
                   @Param("depName") String depName);
 
+    /** 导入时职位/部门填的是名称，这里换成 ID。 */
+    @Select("select rank_id from `rank` where rank_name = #{name} and deleted_at is null limit 1")
+    String selectRankIdByName(@Param("name") String name);
+
+    @Select("select dep_id from department where dep_name = #{name} and deleted_at is null limit 1")
+    String selectDepIdByName(@Param("name") String name);
+
     /** 站内消息要按人发，取所有在职员工工号（与 go 版一致，包含 admin）。 */
     @Select("select staff_id from staff where deleted_at is null")
     java.util.List<String> selectStaffIds();

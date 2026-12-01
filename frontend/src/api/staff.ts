@@ -41,6 +41,13 @@ export function createStaff(dto: Record<string, unknown>) {
   return http.post<StaffRow>('/staff/create', dto)
 }
 
+/** 上传 xlsx 导入员工（go 版的路径也叫 excel_export）。 */
+export function importStaffExcel(file: File) {
+  const data = new FormData()
+  data.append('excel_staffs', file)
+  return http.post<string>('/staff/excel_export', data)
+}
+
 export function updateStaff(dto: Record<string, unknown>) {
   return http.post('/staff/edit', dto)
 }

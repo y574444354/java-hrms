@@ -33,10 +33,35 @@ public class StaffService {
 
     private final StaffMapper staffMapper;
     private final AccountMapper accountMapper;
+    private final StaffExcelParser staffExcelParser;
 
-    public StaffService(StaffMapper staffMapper, AccountMapper accountMapper) {
+    public StaffService(StaffMapper staffMapper, AccountMapper accountMapper, StaffExcelParser staffExcelParser) {
         this.staffMapper = staffMapper;
         this.accountMapper = accountMapper;
+        this.staffExcelParser = staffExcelParser;
+    }
+
+    /**
+     * Excel 导入：逐行建员工（同时建账号），失败的行计入失败数。
+     *
+     * <p>返回文案与 go 版一致：完成员工信息导入，成功 N 条，失败 M 条。
+     */
+    public String importFromExcel(java.io.InputStream in) {
+        List<StaffExcelParser.ImportRow> rows = staffExcelParser.parse(in);
+        int ok = 0;
+        int fail = 0;
+        for (StaffExcelParser.ImportRow row : rows) {
+            try {
+                StaffCreateDTO dto = row.dto();
+                dto.setRankId(staffMapper.selectRankIdByName(row.rankName()));
+                dto.setDepId(staffMapper.selectDepIdByName(row.depName()));
+                create(dto);
+                ok++;
+            } catch (RuntimeException e) {
+                fail++;
+            }
+        }
+        return "完成员工信息导入，成功" + ok + "条，失败" + fail + "条";
     }
 
     /** 新增员工：同时建登录账号（密码 = 身份证后六位，角色 normal）。 */

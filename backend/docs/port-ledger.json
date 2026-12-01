@@ -19,7 +19,7 @@
       "name": "员工",
       "go": "handler/staff.go",
       "status": "have it",
-      "note": "增删改查 + 姓名/部门/工号查询；Excel 导入导出未移植（缺 excel_add）"
+      "note": "增删改查 + 姓名/部门/工号查询 + Excel 导入（/staff/excel_export，中文表头，职位/部门按名称换 ID）；导出未移植（go 也没有导出实现）"
     },
     {
       "id": "department",
@@ -135,9 +135,9 @@
     {
       "id": "self-password",
       "name": "自助修改密码",
-      "go": "views/index.html 顶栏「修改密码」",
-      "status": "missing",
-      "note": "目前只有管理员重置他人密码；自助改密（校验旧密码）未移植"
+      "go": "views/index.html 顶栏「修改密码」→ views/password_edit.html → POST /password/edit",
+      "status": "have it",
+      "note": "顶栏用户名下拉「修改密码」，复用 /password/edit；与 go 一致只填新密码、不校验旧密码"
     }
   ]
 }

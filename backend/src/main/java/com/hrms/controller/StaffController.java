@@ -6,6 +6,8 @@ import com.hrms.dto.StaffEditDTO;
 import com.hrms.entity.Staff;
 import com.hrms.service.StaffService;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -28,6 +30,16 @@ public class StaffController {
 
     public StaffController(StaffService staffService) {
         this.staffService = staffService;
+    }
+
+    /** 路径沿用 go 版的 /staff/excel_export（它实际是导入）。 */
+    @PostMapping("/excel_export")
+    public ApiResult<String> importExcel(@RequestParam("excel_staffs") MultipartFile file) {
+        try {
+            return ApiResult.ok(staffService.importFromExcel(file.getInputStream()));
+        } catch (java.io.IOException e) {
+            throw new com.hrms.common.BizException("读取上传文件失败: " + e.getMessage());
+        }
     }
 
     @PostMapping("/create")
