@@ -7,11 +7,12 @@ try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
+# forkCount=0：Windows 页面文件紧张时，surefire 另起 JVM 会 commit_memory 失败
 $filter = $args[0]
 if ($filter) {
-    & mvn -q test "-Dtest=$filter" 2>&1 | Select-Object -Last 60
+    & mvn -q test "-DforkCount=0" "-Dtest=$filter" 2>&1 | Select-Object -Last 60
 } else {
-    & mvn -q test 2>&1 | Select-Object -Last 60
+    & mvn -q test "-DforkCount=0" 2>&1 | Select-Object -Last 60
 }
 
 if ($LASTEXITCODE -ne 0) {

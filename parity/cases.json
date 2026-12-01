@@ -509,6 +509,317 @@
         }
       ],
       "compare": "second"
+    },
+    {
+      "id": "staff_edit_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "staff",
+          "method": "POST",
+          "path": "/staff/create",
+          "body": {
+            "staff_name": "差分员工{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "110101199{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 12000,
+            "card_num": "622200{{run}}",
+            "rank_id": "R001",
+            "dep_id": "D001",
+            "email": "s{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01"
+          }
+        },
+        {
+          "name": "edit",
+          "method": "POST",
+          "path": "/staff/edit",
+          "body": {
+            "staff_name": "改名{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "110101199{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 18000,
+            "card_num": "622200{{run}}",
+            "rank_id": "R001",
+            "dep_id": "D001",
+            "email": "s{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01",
+            "staff_id": "{{vars.staff.msg.staff_id}}"
+          }
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/staff/query_by_staff_id/{{vars.staff.msg.staff_id}}"
+        }
+      ],
+      "compare": "query",
+      "ignoreKeys": [
+        "dep_name",
+        "rank_name"
+      ],
+      "note": "同 staff_create：go 的 RandomID 秒级种子会让部门/职级业务 ID 重复，join 结果不确定"
+    },
+    {
+      "id": "staff_delete_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "staff",
+          "method": "POST",
+          "path": "/staff/create",
+          "body": {
+            "staff_name": "差分员工{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "110101199{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 12000,
+            "card_num": "622200{{run}}",
+            "rank_id": "R001",
+            "dep_id": "D001",
+            "email": "s{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01"
+          }
+        },
+        {
+          "name": "del",
+          "method": "DELETE",
+          "path": "/staff/del/{{vars.staff.msg.staff_id}}"
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/staff/query_by_staff_id/{{vars.staff.msg.staff_id}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "department_edit_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/depart/create",
+          "body": {
+            "dep_name": "差分部门{{run}}",
+            "dep_describe": "parity"
+          }
+        },
+        {
+          "name": "edit",
+          "method": "POST",
+          "path": "/depart/edit",
+          "body": {
+            "dep_id": "{{vars.create.msg.dep_id}}",
+            "dep_name": "改名部门{{run}}",
+            "dep_describe": "改过"
+          }
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/depart/query/{{vars.create.msg.dep_id}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "department_delete_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/depart/create",
+          "body": {
+            "dep_name": "差分部门{{run}}",
+            "dep_describe": "parity"
+          }
+        },
+        {
+          "name": "del",
+          "method": "DELETE",
+          "path": "/depart/del/{{vars.create.msg.dep_id}}"
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/depart/query/{{vars.create.msg.dep_id}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "rank_delete_by_name",
+      "auth": true,
+      "steps": [
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/rank/create",
+          "body": {
+            "rank_name": "PR{{run}}"
+          }
+        },
+        {
+          "name": "del",
+          "method": "DELETE",
+          "path": "/rank/del/PR{{run}}"
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/rank/query/{{vars.create.msg.rank_id}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "notification_edit_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/notification/create",
+          "body": {
+            "notice_title": "差分通知{{run}}",
+            "notice_content": "parity",
+            "type": "普通通知",
+            "date": "2026-12-01"
+          }
+        },
+        {
+          "name": "list",
+          "method": "GET",
+          "path": "/notification/query/{{run}}"
+        },
+        {
+          "name": "edit",
+          "method": "POST",
+          "path": "/notification/edit",
+          "body": {
+            "id": "{{vars.list.msg.0.ID}}",
+            "ID": "{{vars.list.msg.0.ID}}",
+            "notice_title": "改后通知{{run}}",
+            "notice_content": "改过",
+            "type": "普通通知",
+            "date": "2026-12-02"
+          }
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/notification/query/改后{{run}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "candidate_reject_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/candidate/create",
+          "body": {
+            "name": "差分候选{{run}}",
+            "job_name": "后端工程师",
+            "edu_level": "本科",
+            "major": "软件工程",
+            "experience": "3 年",
+            "describe": "parity",
+            "email": "c{{run}}@example.com"
+          }
+        },
+        {
+          "name": "list",
+          "method": "GET",
+          "path": "/candidate/query_by_name/{{run}}"
+        },
+        {
+          "name": "reject",
+          "method": "GET",
+          "path": "/candidate/reject/{{vars.list.msg.0.ID}}"
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/candidate/query_by_name/差分候选{{run}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "notification_pagination_total",
+      "auth": true,
+      "expectDiff": {
+        "reason": "go 按标题查时 total = 当前页条数（分页总数算错）；本版返回真实总数，见 port-differences"
+      },
+      "steps": [
+        {
+          "name": "a",
+          "method": "POST",
+          "path": "/notification/create",
+          "body": {
+            "notice_title": "分页{{run}}",
+            "notice_content": "1",
+            "type": "普通通知",
+            "date": "2026-12-01"
+          }
+        },
+        {
+          "name": "b",
+          "method": "POST",
+          "path": "/notification/create",
+          "body": {
+            "notice_title": "分页{{run}}",
+            "notice_content": "2",
+            "type": "普通通知",
+            "date": "2026-12-01"
+          }
+        },
+        {
+          "name": "c",
+          "method": "POST",
+          "path": "/notification/create",
+          "body": {
+            "notice_title": "分页{{run}}",
+            "notice_content": "3",
+            "type": "普通通知",
+            "date": "2026-12-01"
+          }
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/notification/query/分页{{run}}?page=1&limit=2"
+        }
+      ],
+      "compare": "query"
     }
   ]
 }

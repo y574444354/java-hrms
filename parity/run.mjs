@@ -6,15 +6,34 @@ const spec = JSON.parse(readFileSync(new URL('cases.json', here), 'utf8'))
 const batch = String(Date.now()).slice(-6)
 const sides = { go: 'http://localhost:8888', java: 'http://localhost:8890' }
 
+// go 返回 gorm.Model 的 ID，本版返回 id；取键时大小写回退，避免每个用例写两套
+function pick(obj, key) {
+  if (obj == null) return undefined
+  if (key in obj) return obj[key]
+  const lower = key.toLowerCase()
+  for (const k of Object.keys(obj)) {
+    if (k.toLowerCase() === lower) return obj[k]
+  }
+  return undefined
+}
+
 function fill(value, vars, run) {
   if (typeof value === 'string') {
+    // 整串就是一个占位符时保留原始类型（go 的 int64 不接受字符串）
+    const whole = value.match(/^\{\{vars\.([^.}]+)\.([^}]+)\}\}$/)
+    if (whole) {
+      let cur = vars[whole[1]]
+      for (const key of whole[2].split('.')) {
+        cur = pick(cur, key)
+      }
+      return cur == null ? '' : cur
+    }
     return value
       .replaceAll('{{run}}', run)
       .replace(/\{\{vars\.([^.}]+)\.([^}]+)\}\}/g, (_, step, path) => {
         let cur = vars[step]
         for (const key of path.split('.')) {
-          if (cur == null) return ''
-          cur = cur[key]
+          cur = pick(cur, key)
         }
         return cur == null ? '' : String(cur)
       })
@@ -61,7 +80,8 @@ function normalize(value, ignore, keyHint) {
   if (Array.isArray(value)) {
     const items = value.map((v) => normalize(v, ignore))
     items.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)))
-    return items
+    // go 的空 slice 序列化成 null，本版是 []；空集合视为等价
+    return items.length === 0 ? null : items
   }
   if (value && typeof value === 'object') {
     const out = {}

@@ -69,12 +69,12 @@ for (const r of rows) {
   groups[key] = list
 }
 
-const lines = ['# 端点覆盖矩阵', '', '> 由 `scripts/coverage-matrix.mjs» 生成，勿手改。', '']
+const lines = ['# 端点覆盖矩阵', '', '> 由 `scripts/coverage-matrix.mjs` 生成，勿手改。', '']
 lines.push('| 端点 | 后端 e2e | 前端 e2e | 差分 |')
 lines.push('| --- | :---: | :---: | :---: |')
 for (const key of Object.keys(groups).sort()) {
   for (const r of groups[key]) {
-    lines.push('| `' + r.method + ' ' + r.path + '» | ' + r.backend + ' | ' + r.frontend + ' | ' + r.parity + ' |')
+    lines.push('| `' + r.method + ' ' + r.path + '` | ' + r.backend + ' | ' + r.frontend + ' | ' + r.parity + ' |')
   }
 }
 
