@@ -30,7 +30,7 @@ export default defineConfig({
   webServer: [
     {
       command: 'node scripts/start-backend.mjs',
-      url: 'http://localhost:8888/ping',
+      url: 'http://localhost:8081/ping',
       reuseExistingServer: true,
       timeout: 180_000,
       gracefulShutdown: { signal: 'SIGTERM', timeout: 5_000 },

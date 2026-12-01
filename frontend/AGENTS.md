@@ -10,7 +10,7 @@ Vue 3 + Vite + TypeScript + Element Plus + Pinia + Vue Router。
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173，/api 由 Vite 代理到后端 8888
+npm run dev        # http://localhost:5173，/api 由 Vite 代理到后端 8081
 npm run build      # 产物在 dist/
 npm run typecheck  # vue-tsc
 ```
@@ -39,7 +39,7 @@ npx playwright test e2e/staff.spec.ts   # 单个用例
 ## 规则
 
 - **只用 `src/api/*` 里的封装**，不要在组件里直接写 axios 或拼 URL。
-- 请求一律走 `/api` 前缀，由 Vite 代理转发；不要硬编码 `http://localhost:8888`。
+- 请求一律走 `/api` 前缀，由 Vite 代理转发；不要硬编码 `http://localhost:8081`。
 - 后端成功码是 `status === 2000`，不是 HTTP 200；`http.ts` 已经把非 2000 转成 `ApiError`。
 - 鉴权是 cookie（`user_cookie`），请求要带 `withCredentials`；登录态从 cookie 解析，不要另存 token。
 - 未登录统一由路由守卫跳 `/login`，页面里不要各写一套跳转。

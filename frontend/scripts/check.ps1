@@ -29,7 +29,7 @@ if ($hits.Count -gt 0) { $hits | ForEach-Object { Fail ("页面里直接发请�
 
 Section "3/4 禁止硬编码后端地址"
 $hits = @()
-if ($hasRg) { $hits = @(& rg -n 'localhost:8888|127\.0\.0\.1:8888' $src 2>$null) }
+if ($hasRg) { $hits = @(& rg -n 'localhost:8888|127\.0\.0\.1:8888|localhost:8081|127\.0\.0\.1:8081' $src 2>$null) }
 if ($hits.Count -gt 0) { $hits | ForEach-Object { Fail ("硬编码地址: " + $_) } } else { Pass "统一走 /api" }
 
 Section "4/4 每个页面都有 api 依赖"

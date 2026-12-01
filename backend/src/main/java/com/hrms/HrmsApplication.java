@@ -8,7 +8,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 /**
  * 应用入口。
  *
- * <p>与 go 版对齐：端口 8888、按分公司分库、统一应答码见 {@link com.hrms.common.ResultCode}。
+ * <p>与 go 版对齐：端口 8081、按分公司分库、统一应答码见 {@link com.hrms.common.ResultCode}。
  */
 @SpringBootApplication
 @ConfigurationPropertiesScan

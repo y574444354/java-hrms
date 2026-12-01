@@ -27,7 +27,7 @@ DynamicDataSource (config/)  按 hrms_<branchId> 选库
 
 | 路径 | 作用 |
 | --- | --- |
-| `src/main/java/com/hrms/HrmsApplication.java» | 入口，端口 8888，`@MapperScan» |
+| `src/main/java/com/hrms/HrmsApplication.java» | 入口，端口 8081，`@MapperScan» |
 | `common/» | `ResultCode» `ApiResult» `BizException» `GlobalExceptionHandler» |
 | `config/» | `TenantContext» `TenantFilter» `DynamicDataSource» `DataSourceConfig» `HrmsProperties» |
 | `controller/» | 只做接参与转发 |

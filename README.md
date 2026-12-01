@@ -18,7 +18,7 @@ java -jar target/java-hrms-0.1.0.jar --spring.profiles.active=local
 # 前端（终端 2）
 cd frontend
 npm install
-npm run dev          # http://localhost:5173，/api 代理到 8888
+npm run dev          # http://localhost:5173，/api 代理到 8081
 ```
 
 登录：`admin / admin1 / C001`。

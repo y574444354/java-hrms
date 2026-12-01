@@ -7,7 +7,7 @@ HRMS 的 Java 实现，与 `go-hrms» 功能对齐。Spring Boot 3 + MyBatis-Plu
 ```bash
 mvn -q -DskipTests compile
 mvn spring-boot:run
-curl http://localhost:8888/ping
+curl http://localhost:8081/ping
 ```
 
 ## 规则
@@ -24,7 +24,7 @@ curl http://localhost:8888/ping
 ```bash
 cd ../frontend
 npm install
-npm run dev     # http://localhost:5173，/api 代理到后端 8888
+npm run dev     # http://localhost:5173，/api 代理到后端 8081
 ```
 
 前端在仓库的 `../frontend/`，是 Vue 3 + Vite 的独立应用；本目录只提供 JSON 接口。

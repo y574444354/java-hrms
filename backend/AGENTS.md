@@ -12,8 +12,8 @@ Spring Boot 3 + MyBatis-Plus + MySQL 的人力资源管理系统。多分公司*
 
 ```bash
 mvn -q -DskipTests compile        # 编译
-mvn spring-boot:run               # 起服务，端口 8888
-curl http://localhost:8888/ping   # {"status":2000,"msg":"pong"}
+mvn spring-boot:run               # 起服务，端口 8081
+curl http://localhost:8081/ping   # {"status":2000,"msg":"pong"}
 pwsh scripts/check.ps1            # 护栏
 ```
 

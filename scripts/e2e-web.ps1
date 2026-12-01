@@ -9,7 +9,7 @@ $root = Split-Path -Parent $PSScriptRoot
 Get-CimInstance Win32_Process -Filter "Name='java.exe'" |
     Where-Object { $_.CommandLine -like '*java-hrms*' -or $_.CommandLine -like '*spring-boot*' } |
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-Get-NetTCPConnection -LocalPort 8888, 5173 -State Listen -ErrorAction SilentlyContinue |
+Get-NetTCPConnection -LocalPort 8081, 5173 -State Listen -ErrorAction SilentlyContinue |
     ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
 Start-Sleep -Seconds 2
 
@@ -25,7 +25,7 @@ Pop-Location
 Get-CimInstance Win32_Process -Filter "Name='java.exe'" |
     Where-Object { $_.CommandLine -like '*java-hrms*' -or $_.CommandLine -like '*spring-boot*' } |
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-Get-NetTCPConnection -LocalPort 8888, 5173 -State Listen -ErrorAction SilentlyContinue |
+Get-NetTCPConnection -LocalPort 8081, 5173 -State Listen -ErrorAction SilentlyContinue |
     ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
 
 if ($code -ne 0) {

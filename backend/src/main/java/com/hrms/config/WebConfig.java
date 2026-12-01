@@ -7,7 +7,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 /**
  * 跨域配置，供 Vue 开发服务器直连后端时使用。
  *
- * <p>开发期默认走 Vite 代理（/api → 8888），这条配置是给「前端不经过代理直连」的场景兜底。
+ * <p>开发期默认走 Vite 代理（/api → 8081），这条配置是给「前端不经过代理直连」的场景兜底。
  * 只放行本地前端地址，且必须允许携带 cookie。
  */
 @Configuration
