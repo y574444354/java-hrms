@@ -48,6 +48,10 @@
           <span>权限管理</span>
         </el-menu-item>
         <!-- scaffold:menus -->
+        <el-menu-item index="/passwords">
+          <el-icon><Key /></el-icon>
+          <span>密码管理</span>
+        </el-menu-item>
         <el-menu-item index="/attendance">
           <el-icon><Calendar /></el-icon>
           <span>考勤审批</span>
@@ -75,7 +79,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Bell, Briefcase, Calendar, Document, Lock, Medal, Money, OfficeBuilding, Timer, User, UserFilled, Wallet } from '@element-plus/icons-vue'
+import { Bell, Briefcase, Calendar, Document, Key, Lock, Medal, Money, OfficeBuilding, Timer, User, UserFilled, Wallet } from '@element-plus/icons-vue'
 
 import { useSession } from '../stores/session'
 

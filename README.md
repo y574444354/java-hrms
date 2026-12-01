@@ -27,7 +27,7 @@ npm run dev          # http://localhost:5173，/api 代理到 8888
 
 ```bash
 pwsh scripts/verify.ps1          # 后端 7 项 + 前端 4 项，秒级
-pwsh scripts/verify.ps1 -E2E     # 再加 17 个后端 HTTP 用例
+pwsh scripts/verify.ps1 -E2E     # 再加 19 个后端 HTTP 用例
 pwsh scripts/e2e-web.ps1         # 前端 e2e（Playwright，真浏览器）
 ```
 

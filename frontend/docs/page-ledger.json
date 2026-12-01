@@ -632,7 +632,8 @@
       ],
       "flags": [],
       "lines": 74,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入密码管理页弹窗"
     },
     {
       "page": "password_manage.html",
@@ -646,7 +647,8 @@
         "update"
       ],
       "lines": 143,
-      "status": "missing"
+      "status": "have it",
+      "note": "列表 + 按工号查 + 重置密码"
     },
     {
       "page": "rank_add.html",

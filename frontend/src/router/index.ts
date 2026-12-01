@@ -32,6 +32,7 @@ const router = createRouter({
           name: 'attendance',
           component: () => import('../views/AttendanceApprove.vue'),
         },
+        { path: 'passwords', name: 'passwords', component: () => import('../views/PasswordList.vue') },
         // scaffold:routes
       ],
     },

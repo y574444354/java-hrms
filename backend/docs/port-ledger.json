@@ -128,8 +128,8 @@
       "id": "password",
       "name": "账号密码管理",
       "go": "handler/password.go",
-      "status": "missing",
-      "note": "查询/修改密码接口未移植（前端「密码管理」页因此无法实现）"
+      "status": "have it",
+      "note": "查询（联表 staff）+ 重置（入库前 MD5）；root/admin 不展示"
     }
   ]
 }
