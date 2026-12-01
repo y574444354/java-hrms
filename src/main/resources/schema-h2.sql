@@ -8,6 +8,14 @@ create table if not exists authority (
   user_type varchar(32) not null
 );
 
+create table if not exists authority_detail (
+  id bigint auto_increment primary key,
+  user_type varchar(32) not null,
+  model varchar(32) not null,
+  name varchar(32) not null,
+  authority_content varchar(255) not null
+);
+
 create table if not exists department (
   id bigint auto_increment primary key,
   dep_id varchar(32) not null,
@@ -62,3 +70,12 @@ key(id)
 values (2, 'admin', '管理员', null, '1990-01-01', '110101199001011234', 1,
         '汉', '示例大学', '计算机', '本科', 12000, '6222000000000001', 'R001', 'D001',
         'admin@example.com', 13800000000, '2021-03-01');
+
+merge into authority_detail (id, user_type, model, name, authority_content) key(id)
+values (1, 'supersys', 'staff_manage', '员工管理', 'create|delete|update|query');
+
+merge into authority_detail (id, user_type, model, name, authority_content) key(id)
+values (2, 'sys', 'admin_staff_manage', '员工管理', 'create|delete|update|query');
+
+merge into authority_detail (id, user_type, model, name, authority_content) key(id)
+values (3, 'normal', 'normal_staff_manage', '员工管理', 'query|update');

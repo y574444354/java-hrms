@@ -75,7 +75,8 @@
       "id": "authority",
       "name": "权限",
       "go": "handler/authority.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "权限明细增删改查 + 按角色/页面取动作串 + set_admin/set_normal；不含 /authority_render 页面渲染"
     },
     {
       "id": "company",
@@ -88,6 +89,12 @@
       "name": "健康检查",
       "go": "main.go: /ping",
       "status": "have it"
+    },
+    {
+      "id": "views-render",
+      "name": "服务端页面渲染",
+      "go": "handler/account.go: RenderAuthority / views/*.html",
+      "status": "missing"
     }
   ]
 }
