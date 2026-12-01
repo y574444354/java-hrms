@@ -202,16 +202,4 @@ onMounted(load)
   gap: 12px;
   margin-bottom: 16px;
 }
-.search {
-  width: 240px;
-}
-.total {
-  margin-left: auto;
-  color: #909399;
-  font-size: 13px;
-}
-.pager {
-  margin-top: 16px;
-  justify-content: flex-end;
-}
 </style>

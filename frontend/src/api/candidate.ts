@@ -1,4 +1,4 @@
-import { http, type ApiResult } from './http'
+import { http } from './http'
 
 export interface CandidateRow {
   id?: number

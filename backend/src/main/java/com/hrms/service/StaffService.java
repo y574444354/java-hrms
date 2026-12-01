@@ -1,11 +1,13 @@
 package com.hrms.service;
 
+import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.hrms.common.BizException;
 import com.hrms.dto.StaffCreateDTO;
 import com.hrms.dto.StaffEditDTO;
@@ -59,7 +61,7 @@ public class StaffService {
         account.setAuthorityId("auth_" + System.currentTimeMillis());
         account.setStaffId(staff.getStaffId());
         account.setUserPassword(DigestUtils.md5DigestAsHex(
-                lastSix(dto.getIdentityNum()).getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+                lastSix(dto.getIdentityNum()).getBytes(StandardCharsets.UTF_8)));
         account.setUserType("normal");
         accountMapper.insert(account);
         return staff;
@@ -120,7 +122,7 @@ public class StaffService {
 
     /** 删除员工及其登录账号。 */
     public void delete(String staffId) {
-        staffMapper.update(null, new com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper<Staff>()
+        staffMapper.update(null, new UpdateWrapper<Staff>()
                 .set("deleted_at", LocalDate.now())
                 .eq("staff_id", staffId));
         accountMapper.delete(new QueryWrapper<Account>().eq("staff_id", staffId));

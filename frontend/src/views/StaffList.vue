@@ -127,7 +127,13 @@ const ranks = ref<RankRow[]>([])
 const dialogVisible = ref(false)
 const editing = ref(false)
 const saving = ref(false)
-const form = reactive<Record<string, any>>({})
+interface StaffForm extends Partial<StaffRow> {
+  birthday_str?: string
+  entry_date_str?: string
+  sex_str?: string
+}
+
+const form = reactive<StaffForm>({})
 
 function emptyForm() {
   return {
@@ -258,17 +264,5 @@ onMounted(async () => {
   align-items: center;
   gap: 12px;
   margin-bottom: 16px;
-}
-.search {
-  width: 240px;
-}
-.total {
-  margin-left: auto;
-  color: #909399;
-  font-size: 13px;
-}
-.pager {
-  margin-top: 16px;
-  justify-content: flex-end;
 }
 </style>

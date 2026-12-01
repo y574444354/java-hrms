@@ -1,6 +1,7 @@
 package com.hrms.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.time.LocalDate;
@@ -20,7 +21,7 @@ public class Example {
 
     private String date;
 
-    @com.baomidou.mybatisplus.annotation.TableField("`limit`")
+    @TableField("`limit`")
     private Long limit;
 
     private String content;

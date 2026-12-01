@@ -50,6 +50,22 @@ async function request<T>(config: AxiosRequestConfig): Promise<ApiResult<T>> {
   }
 }
 
+/**
+ * go 版把空列表返回成 2001，不是错误。列表接口统一归一成空数组。
+ *
+ * 约定留在边界，页面拿到的永远是数组。
+ */
+export async function listOrEmpty<T>(request: Promise<ApiResult<T[]>>): Promise<ApiResult<T[]>> {
+  try {
+    return await request
+  } catch (e) {
+    if (e instanceof ApiError && e.code === 2001) {
+      return { status: 2001, total: 0, msg: [] }
+    }
+    throw e
+  }
+}
+
 export const http = {
   get: <T>(url: string, config?: AxiosRequestConfig) => request<T>({ ...config, url, method: 'GET' }),
   post: <T = void>(url: string, data?: unknown, config?: AxiosRequestConfig) =>

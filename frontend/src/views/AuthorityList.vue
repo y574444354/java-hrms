@@ -142,11 +142,6 @@ onMounted(load)
 .role {
   width: 160px;
 }
-.total {
-  margin-left: auto;
-  color: #909399;
-  font-size: 13px;
-}
 .tag {
   margin-right: 6px;
 }
