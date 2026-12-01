@@ -4,19 +4,19 @@
       <div class="brand">HRMS</div>
       <el-menu :default-active="active" :default-openeds="openeds" router>
         <template v-for="group in menus" :key="group.title">
-          <el-sub-menu v-if="group.children" :index="group.title">
+          <el-sub-menu v-if="group.children" :index="group.title" class="group-title">
             <template #title>
               <el-icon><Menu /></el-icon>
               <span>{{ group.title }}</span>
             </template>
             <template v-for="item in group.children" :key="item.title">
-              <el-sub-menu v-if="item.children" :index="group.title + '-' + item.title">
+              <el-sub-menu v-if="item.children" :index="group.title + '-' + item.title" class="module-title">
                 <template #title><span>{{ item.title }}</span></template>
                 <el-menu-item v-for="leaf in item.children" :key="leaf.title" :index="leaf.path">
                   <span>{{ leaf.title }}</span>
                 </el-menu-item>
               </el-sub-menu>
-              <el-menu-item v-else :index="item.path">
+              <el-menu-item v-else :index="item.path" class="module-item">
                 <span>{{ item.title }}</span>
               </el-menu-item>
             </template>
@@ -181,43 +181,72 @@ async function onLogout() {
   height: 100%;
 }
 .aside {
-  background: #f7f8fa;
-  border-right: 1px solid #e4e7ed;
+  background: #34495e;
+  border-right: 1px solid #2c3e50;
 }
 .brand {
   height: 56px;
   line-height: 56px;
   text-align: center;
-  color: #1f2d3d;
+  color: #ffffff;
   font-weight: 700;
   letter-spacing: 2px;
-  border-bottom: 1px solid #e4e7ed;
+  background: #2c3e50;
 }
 .aside :deep(.el-menu) {
   background: transparent;
   border-right: none;
 }
-/* 一级、二级标题都要上色，漏掉 el-sub-menu__title 会出现深底深字 */
-.aside :deep(.el-menu-item),
-.aside :deep(.el-sub-menu__title) {
-  color: #4a5568;
+/* ===== 一级：分组标题（常用功能），最深一档做区段头 ===== */
+.aside :deep(.group-title > .el-sub-menu__title) {
+  background-color: #2c3e50;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
   height: 46px;
   line-height: 46px;
 }
-.aside :deep(.el-menu-item:hover),
-.aside :deep(.el-sub-menu__title:hover) {
-  background: #eef2f7;
-  color: #1f2d3d;
+/* ===== 二级：模块行，侧栏底色 ===== */
+.aside :deep(.module-item),
+.aside :deep(.module-title > .el-sub-menu__title) {
+  color: #d6e0ea;
+  background-color: transparent;
+  height: 46px;
+  line-height: 46px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
+.aside :deep(.module-item:hover),
+.aside :deep(.module-title > .el-sub-menu__title:hover) {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+/* 展开中的模块标题压暗一档，和下面的子项连成一组 */
+.aside :deep(.module-title.is-opened > .el-sub-menu__title) {
+  background-color: #2b3a48;
+  color: #ffffff;
+}
+/* ===== 三级：子页面，明显更深的底 + 缩进 + 小一号字 ===== */
+.aside :deep(.module-title .el-menu) {
+  background-color: #263544;
+}
+.aside :deep(.module-title .el-menu-item) {
+  color: #a9bacd;
+  background-color: transparent;
+  font-size: 13px;
+  height: 40px;
+  line-height: 40px;
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.06);
+}
+.aside :deep(.module-title .el-menu-item:hover) {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+/* 选中：蓝底白字 + 左侧亮条，父级子级都适用 */
 .aside :deep(.el-menu-item.is-active) {
-  color: #2563eb;
-  background: #e8f0fe;
+  color: #ffffff;
+  background-color: #409eff;
   font-weight: 600;
-  box-shadow: inset 3px 0 0 #2563eb;
-}
-/* 二级菜单整体再浅一档，层次看得出来 */
-.aside :deep(.el-sub-menu .el-menu) {
-  background: #fbfcfe;
+  box-shadow: inset 3px 0 0 #a9d3ff;
 }
 .header {
   display: flex;

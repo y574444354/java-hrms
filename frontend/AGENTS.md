@@ -38,13 +38,23 @@ npx playwright test e2e/staff.spec.ts   # 单个用例
 
 ## 配色
 
-侧边栏是**浅色**（`#f7f8fa` 底 + `#4a5568` 字 + `#2563eb` 选中，选中项左侧 3px 蓝条），与白色顶栏同一套浅色系。
-不要在 `DefaultLayout.vue` 里改回深色（历史上用的 `#1f2d3d` 会被判定为「发黑」）。
+白色顶栏 + **中灰蓝**侧栏，三级用三档底色拉开层次（不要压成一坨）：
 
-- 一级、二级标题要一起上色：漏掉 `.el-sub-menu__title` 会出现深色字压在深色底上
-- 选中态用浅蓝底 + 蓝字 + 左侧色条，不要用反色块
+| 层级 | 元素 | 底色 | 文字 |
+| --- | --- | --- | --- |
+| 品牌 | `.brand` | `#2c3e50` | `#fff` 700 |
+| 一级（分组标题「常用功能」） | `.group-title > .el-sub-menu__title` | `#2c3e50` | `#fff` 600 |
+| 二级（模块行） | `.module-item` / `.module-title > .el-sub-menu__title` | 侧栏底 `#34495e`，行间 1px `rgba(255,255,255,.05)` 分隔 | `#d6e0ea` |
+| 二级展开中 | `.module-title.is-opened > .el-sub-menu__title` | `#2b3a48` | `#fff` |
+| 三级（子页面） | `.module-title .el-menu` / `.el-menu-item` | `#263544`，缩进 60px，13px | `#a9bacd` |
+| 选中 | `.el-menu-item.is-active` | `#409eff` | `#fff` 600，左侧 3px `#a9d3ff` |
+
+要点：
+
+- 一级、二级、三级必须是三档不同底色，只改文字色仍会「一大坨」
+- `.el-menu-item` / `.el-sub-menu__title` 要显式 `background-color: transparent`，否则 Element 默认白底块会压在深底上
+- 漏掉 `.el-sub-menu__title` 的上色会出现深底深字（这就是最初「太黑」的根因）
 - 顶栏姓名和角色标签相同时（admin 的名字是「系统管理员」）只显示一次
-
 ## 规则
 
 - **只用 `src/api/*` 里的封装**，不要在组件里直接写 axios 或拼 URL。
