@@ -55,8 +55,12 @@ class AttendanceSalaryE2ETest extends BaseE2E {
         assertStatus(OK, records);
         JsonNode record = records.path("msg").get(0);
         Assertions.assertEquals(1, record.path("is_pay").asInt());
-        Assertions.assertTrue(record.path("total").asDouble() > 10000, "实发应为正数");
-        Assertions.assertTrue(record.path("tax").asDouble() > 0, "应扣税");
+        // 精确值：base 10000、补贴 1000、奖金 2000、提成 500、出勤 22 天、加班 2 天、缴五险一金
+        // 手算：base 9887、加班 1777、五险 3366.41、税 469.76、实发 11327.83
+        Assertions.assertEquals(9887, record.path("base").asLong());
+        Assertions.assertEquals(1777, record.path("overtime").asLong());
+        Assertions.assertEquals(469.76, record.path("tax").asDouble(), 0.01);
+        Assertions.assertEquals(11327.83, record.path("total").asDouble(), 0.01);
 
         assertStatus(OK, get("/salary_record/pay_salary_record_by_id/" + record.path("id").asLong()));
         JsonNode paid = get("/salary_record/get_salary_record_is_pay_by_id/" + record.path("id").asLong());

@@ -24,7 +24,8 @@ cd backend  && pwsh scripts/check.ps1     # 每次提交前，秒级
 cd backend  && pwsh scripts/e2e.ps1       # 改接口行为时
 cd frontend && npm run build              # 改前端时
 pwsh scripts/e2e-web.ps1                  # 前端 e2e（真浏览器 + 真后端）
-pwsh parity/run.ps1                       # 与 go 版的差分对照（M4）
+pwsh parity/run.ps1                       # 与 go 版的差分对照 + 不变量（M4/M5）
+cd backend && pwsh scripts/mutation.ps1   # 变异测试（M6）
 ```
 
 ## 文档地图
