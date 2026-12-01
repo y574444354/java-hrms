@@ -16,6 +16,96 @@ create table if not exists authority_detail (
   authority_content varchar(255) not null
 );
 
+create table if not exists recruitment (
+  id bigint auto_increment primary key,
+  recruitment_id varchar(32) not null,
+  job_name varchar(64) not null,
+  job_type varchar(32) not null,
+  base_location varchar(64) not null,
+  base_salary varchar(32) not null,
+  edu_level varchar(32) not null,
+  experience varchar(32) not null,
+  describe varchar(255),
+  email varchar(64) not null,
+  deleted_at date
+);
+
+create table if not exists candidate (
+  id bigint auto_increment primary key,
+  candidate_id varchar(32) not null,
+  staff_id varchar(32),
+  name varchar(32) not null,
+  job_name varchar(64),
+  edu_level varchar(32),
+  major varchar(64),
+  experience varchar(32),
+  describe varchar(255),
+  email varchar(64),
+  evaluation varchar(255),
+  status int default 0,
+  deleted_at date
+);
+
+create table if not exists salary (
+  id bigint auto_increment primary key,
+  salary_id varchar(32) not null,
+  staff_id varchar(32) not null,
+  staff_name varchar(32) not null,
+  base bigint default 0,
+  subsidy bigint default 0,
+  bonus bigint default 0,
+  commission bigint default 0,
+  other bigint default 0,
+  fund bigint default 0,
+  deleted_at date
+);
+
+create table if not exists salary_record (
+  id bigint auto_increment primary key,
+  salary_record_id varchar(32) not null,
+  staff_id varchar(32) not null,
+  staff_name varchar(32),
+  base bigint default 0,
+  subsidy bigint default 0,
+  bonus bigint default 0,
+  commission bigint default 0,
+  other bigint default 0,
+  pension_insurance double default 0,
+  unemployment_insurance double default 0,
+  medical_insurance double default 0,
+  housing_fund double default 0,
+  tax double default 0,
+  overtime bigint default 0,
+  total double default 0,
+  is_pay int default 1,
+  salary_date varchar(16),
+  deleted_at date
+);
+
+create table if not exists attendance_record (
+  id bigint auto_increment primary key,
+  attendance_id varchar(32) not null,
+  staff_id varchar(32) not null,
+  staff_name varchar(32),
+  date varchar(16) not null,
+  work_days bigint default 0,
+  leave_days bigint default 0,
+  overtime_days bigint default 0,
+  approve int default 0,
+  deleted_at date
+);
+
+create table if not exists example (
+  id bigint auto_increment primary key,
+  example_id varchar(32) not null,
+  name varchar(64) not null,
+  describe varchar(255),
+  date varchar(32),
+  `limit` bigint default 0,
+  content text,
+  deleted_at date
+);
+
 create table if not exists notification (
   id bigint auto_increment primary key,
   notice_id varchar(32) not null,

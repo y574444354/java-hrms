@@ -39,31 +39,36 @@
       "id": "attendance",
       "name": "考勤",
       "go": "handler/attend.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "增删改查 + 审批流（待审 0 / 通过 1 / 拒绝 2）+ 通过时重算薪资"
     },
     {
       "id": "salary",
       "name": "薪资",
       "go": "handler/salary.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "套账增删改查（同员工唯一）+ 发放记录查询/发放；短信未移植"
     },
     {
       "id": "recruitment",
       "name": "招聘",
       "go": "handler/recruitment.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "增删改查；按职位名模糊查、分页"
     },
     {
       "id": "candidate",
       "name": "候选人",
       "go": "handler/candidate.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "增删改查 + 按姓名/工号查 + 录取/拒绝（status 0/1/2）"
     },
     {
       "id": "example",
       "name": "考试",
       "go": "handler/example.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "仅考试的增删改查；出题解析、作答页、自动评分未移植"
     },
     {
       "id": "notification",
@@ -103,6 +108,20 @@
       "name": "紧急通知短信",
       "go": "service/notification.go: sendNoticeMsg",
       "status": "missing"
+    },
+    {
+      "id": "example-exam",
+      "name": "考试出题解析与作答页",
+      "go": "service/example.go: ParseExampleContent / RenderExample",
+      "status": "missing",
+      "note": "解析题目文本、渲染作答页，未移植"
+    },
+    {
+      "id": "example-score",
+      "name": "考试评分与成绩",
+      "go": "service/example.go: CreateExampleScore",
+      "status": "missing",
+      "note": "自动评分逻辑未移植"
     }
   ]
 }

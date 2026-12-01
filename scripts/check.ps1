@@ -31,7 +31,8 @@ $hits = @($javaFiles | Select-String -Pattern 'System\.out\.|printStackTrace\(' 
 if ($hits.Count -gt 0) { $hits | ForEach-Object { Fail ("用 slf4j: " + $_.Filename + ":" + $_.LineNumber) } } else { Pass "无裸输出" }
 
 Section "5/7 应答码只能来自 ResultCode"
-$hits = @($javaFiles | Where-Object { $_.FullName -notmatch '\\common\\' } |
+# 只看 controller：service 里的 "status" 可能是数据库列名，不该误伤
+$hits = @(Get-ChildItem -Path (Join-Path $src 'com\hrms\controller') -Recurse -Filter *.java -ErrorAction SilentlyContinue |
   Select-String -Pattern '"status"' -SimpleMatch -ErrorAction SilentlyContinue)
 if ($hits.Count -gt 0) { $hits | ForEach-Object { Fail ("手写 status，改用 ApiResult: " + $_.Filename + ":" + $_.LineNumber) } } else { Pass "未手写 status" }
 
