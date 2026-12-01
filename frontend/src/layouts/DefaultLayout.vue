@@ -2,68 +2,29 @@
   <el-container class="layout">
     <el-aside width="220px" class="aside">
       <div class="brand">HRMS</div>
-      <el-menu :default-active="active" router>
-        <el-menu-item index="/staff">
-          <el-icon><User /></el-icon>
-          <span>员工管理</span>
-        </el-menu-item>
-        <el-menu-item index="/departments">
-          <el-icon><OfficeBuilding /></el-icon>
-          <span>部门管理</span>
-        </el-menu-item>
-        <el-menu-item index="/ranks">
-          <el-icon><Medal /></el-icon>
-          <span>职级管理</span>
-        </el-menu-item>
-        <el-menu-item index="/notifications">
-          <el-icon><Bell /></el-icon>
-          <span>通知管理</span>
-        </el-menu-item>
-        <el-menu-item index="/recruitments">
-          <el-icon><Briefcase /></el-icon>
-          <span>招聘管理</span>
-        </el-menu-item>
-        <el-menu-item index="/candidates">
-          <el-icon><UserFilled /></el-icon>
-          <span>候选人管理</span>
-        </el-menu-item>
-        <el-menu-item index="/salaries">
-          <el-icon><Money /></el-icon>
-          <span>薪资管理</span>
-        </el-menu-item>
-        <el-menu-item index="/salary-records">
-          <el-icon><Wallet /></el-icon>
-          <span>薪资发放</span>
-        </el-menu-item>
-        <el-menu-item index="/attendance-records">
-          <el-icon><Timer /></el-icon>
-          <span>考勤记录</span>
-        </el-menu-item>
-        <el-menu-item index="/examples">
-          <el-icon><Document /></el-icon>
-          <span>考试管理</span>
-        </el-menu-item>
-        <el-menu-item index="/authorities">
-          <el-icon><Lock /></el-icon>
-          <span>权限管理</span>
-        </el-menu-item>
-        <!-- scaffold:menus -->
-        <el-menu-item index="/messages">
-          <el-icon><Message /></el-icon>
-          <span>消息中心</span>
-        </el-menu-item>
-        <el-menu-item index="/exam-history">
-          <el-icon><Tickets /></el-icon>
-          <span>考试成绩</span>
-        </el-menu-item>
-        <el-menu-item index="/passwords">
-          <el-icon><Key /></el-icon>
-          <span>密码管理</span>
-        </el-menu-item>
-        <el-menu-item index="/attendance">
-          <el-icon><Calendar /></el-icon>
-          <span>考勤审批</span>
-        </el-menu-item>
+      <el-menu :default-active="active" :default-openeds="openeds" router>
+        <template v-for="group in menus" :key="group.title">
+          <el-sub-menu v-if="group.children" :index="group.title">
+            <template #title>
+              <el-icon><Menu /></el-icon>
+              <span>{{ group.title }}</span>
+            </template>
+            <template v-for="item in group.children" :key="item.title">
+              <el-sub-menu v-if="item.children" :index="group.title + '-' + item.title">
+                <template #title><span>{{ item.title }}</span></template>
+                <el-menu-item v-for="leaf in item.children" :key="leaf.title" :index="leaf.path">
+                  <span>{{ leaf.title }}</span>
+                </el-menu-item>
+              </el-sub-menu>
+              <el-menu-item v-else :index="item.path">
+                <span>{{ item.title }}</span>
+              </el-menu-item>
+            </template>
+          </el-sub-menu>
+          <el-menu-item v-else :index="group.path">
+            <span>{{ group.title }}</span>
+          </el-menu-item>
+        </template>
       </el-menu>
     </el-aside>
 
@@ -93,9 +54,10 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElNotification } from 'element-plus'
-import { Bell, Briefcase, Calendar, Document, Key, Lock, Medal, Message, Money, OfficeBuilding, Tickets, Timer, User, UserFilled, Wallet } from '@element-plus/icons-vue'
+import { Bell, Menu } from '@element-plus/icons-vue'
 
 import { unreadCount } from '../api/message'
+import { menuFor } from '../menu'
 import { useSession } from '../stores/session'
 
 const session = useSession()
@@ -103,6 +65,9 @@ const route = useRoute()
 const router = useRouter()
 
 const active = computed(() => route.path)
+// 菜单由角色决定，结构与 go 版 init_{role}.json 对齐
+const menus = computed(() => menuFor(session.user?.role))
+const openeds = computed(() => menus.value.map((m) => m.title))
 
 const unread = ref(0)
 let pollTimer: number | undefined

@@ -131,6 +131,13 @@
       "go": "handler/password.go",
       "status": "have it",
       "note": "查询（联表 staff）+ 重置（入库前 MD5）；root/admin 不展示"
+    },
+    {
+      "id": "self-password",
+      "name": "自助修改密码",
+      "go": "views/index.html 顶栏「修改密码」",
+      "status": "missing",
+      "note": "目前只有管理员重置他人密码；自助改密（校验旧密码）未移植"
     }
   ]
 }

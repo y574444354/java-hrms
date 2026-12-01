@@ -49,6 +49,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { ApiError } from '../api/http'
@@ -58,7 +59,8 @@ const rows = ref<SalaryRecordRow[]>([])
 const total = ref(0)
 const page = ref(1)
 const limit = ref(10)
-const scope = ref<'all' | 'paid'>('all')
+const route = useRoute()
+const scope = ref<'all' | 'paid'>(route.query.scope === 'paid' ? 'paid' : 'all')
 const loading = ref(false)
 
 async function load() {

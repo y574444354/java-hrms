@@ -78,6 +78,7 @@
 
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import {
@@ -89,6 +90,8 @@ import {
   type AttendanceRow,
 } from '../api/attendance'
 import { ApiError } from '../api/http'
+
+const route = useRoute()
 
 const STATUS: Record<number, string> = { 0: '待审批', 1: '已通过', 2: '已拒绝' }
 
@@ -192,7 +195,12 @@ async function remove(row: AttendanceRow) {
   }
 }
 
-onMounted(load)
+onMounted(async () => {
+  await load()
+  if (route.query.create === '1') {
+    openCreate()
+  }
+})
 </script>
 
 <style scoped>

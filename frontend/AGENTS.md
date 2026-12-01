@@ -24,6 +24,18 @@ npx playwright test e2e/staff.spec.ts   # 单个用例
 
 登录态由 `e2e/auth.setup.ts` 生成一次（`e2e/.auth/user.json`），其它用例复用，不重复登录。
 
+## 菜单
+
+侧边栏按角色取 `src/menu.ts` 的配置，结构与 go 版 `static/api/init_{supersys,sys,normal}.json` 一一对应：
+
+- 一级 `常用功能`，其余按「模块 → 子页面」两级
+- supersys：部门 / 职级 / 员工信息 / 登陆密码 / 角色权限
+- sys：员工 / 通知 / 考勤(上报·历史·审批) / 薪酬(发放·套账·历史) / 招聘 / 考试
+- normal：同 sys，但没有「工资发放」
+- 「消息中心」是本版新增（替代短信）；「管理员管理」并入员工管理的行操作，不单列
+
+**新增页面必须同时改 `src/menu.ts`**，否则菜单里进不去。
+
 ## 规则
 
 - **只用 `src/api/*` 里的封装**，不要在组件里直接写 axios 或拼 URL。
