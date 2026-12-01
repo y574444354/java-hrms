@@ -9,13 +9,18 @@ create table if not exists authority (
 );
 
 create table if not exists department (
-  dep_id varchar(32) primary key,
-  dep_name varchar(32) not null
+  id bigint auto_increment primary key,
+  dep_id varchar(32) not null,
+  dep_describe varchar(64),
+  dep_name varchar(32) not null,
+  deleted_at date
 );
 
 create table if not exists `rank` (
-  rank_id varchar(32) primary key,
-  rank_name varchar(32) not null
+  id bigint auto_increment primary key,
+  rank_id varchar(32) not null,
+  rank_name varchar(32) not null,
+  deleted_at date
 );
 
 create table if not exists staff (
@@ -44,8 +49,11 @@ create table if not exists staff (
 merge into authority (id, authority_id, staff_id, user_password, user_type) key(id)
 values (2, '2', 'admin', 'e00cf25ad42683b3df678c61f42c6bda', 'sys');
 
-merge into department (dep_id, dep_name) key(dep_id) values ('D001', '技术部');
-merge into `rank` (rank_id, rank_name) key(rank_id) values ('R001', 'P5');
+merge into department (id, dep_id, dep_describe, dep_name) key(id)
+values (1, 'D001', '负责产品研发', '技术部');
+
+merge into `rank` (id, rank_id, rank_name) key(id)
+values (1, 'R001', 'P5');
 
 merge into staff (id, staff_id, staff_name, leader_staff_id, birthday, identity_num, sex,
                  nation, school, major, edu_level, base_salary, card_num, rank_id, dep_id,

@@ -42,6 +42,11 @@ public class ApiResult<T> {
         return new ApiResult<>(status, total, msg, null);
     }
 
+    /** 失败，但消息放在 msg 字段（部门/职级名称重复的 go 版格式）。 */
+    public static <T> ApiResult<T> failMsg(int status, T msg) {
+        return new ApiResult<>(status, null, msg, null);
+    }
+
     /** 失败，携带业务码与原因。 */
     public static ApiResult<Void> fail(int status, String result) {
         return new ApiResult<>(status, null, null, result);

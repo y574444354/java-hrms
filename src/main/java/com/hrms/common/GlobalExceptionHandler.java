@@ -26,6 +26,13 @@ public class GlobalExceptionHandler {
         return ResponseEntity.ok(ApiResult.fail(ResultCode.BIND_FAIL, e.getMessage()));
     }
 
+    /** 名称重复 → 2001，消息放 msg（与 go 版的部门/职级接口一致）。 */
+    @ExceptionHandler(DuplicateException.class)
+    public ResponseEntity<ApiResult<String>> onDuplicate(DuplicateException e) {
+        log.warn("[duplicate] {}", e.getMessage());
+        return ResponseEntity.ok(ApiResult.failMsg(ResultCode.LOGIN_FAIL, e.getMessage()));
+    }
+
     /** 账号或密码不对 → 2001（与 go 版一致，HTTP 仍是 200）。 */
     @ExceptionHandler(LoginFailException.class)
     public ResponseEntity<ApiResult<Void>> onLoginFail(LoginFailException e) {

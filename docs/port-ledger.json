@@ -25,13 +25,15 @@
       "id": "department",
       "name": "部门",
       "go": "handler/department.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "增删改查；名称重复返回 2001+msg，删除为软删除"
     },
     {
       "id": "rank",
       "name": "职级",
       "go": "handler/rank.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "增删改查；删除兼容按名称或 ID（同 go 版）"
     },
     {
       "id": "attendance",
