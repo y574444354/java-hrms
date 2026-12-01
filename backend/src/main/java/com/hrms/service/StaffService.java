@@ -18,8 +18,12 @@ import com.hrms.entity.StaffVO;
 import com.hrms.mapper.AccountMapper;
 import com.hrms.mapper.StaffMapper;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.util.DigestUtils;
 
 /**
@@ -28,17 +32,23 @@ import org.springframework.util.DigestUtils;
 @Service
 public class StaffService {
 
+    private static final Logger log = LoggerFactory.getLogger(StaffService.class);
+
     private static final String RESERVED = "'root','admin'";
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final StaffMapper staffMapper;
     private final AccountMapper accountMapper;
     private final StaffExcelParser staffExcelParser;
+    /** 导入时逐行开事务：类内调用走不到 @Transactional 代理，得自己包一层。 */
+    private final TransactionTemplate transactionTemplate;
 
-    public StaffService(StaffMapper staffMapper, AccountMapper accountMapper, StaffExcelParser staffExcelParser) {
+    public StaffService(StaffMapper staffMapper, AccountMapper accountMapper, StaffExcelParser staffExcelParser,
+            TransactionTemplate transactionTemplate) {
         this.staffMapper = staffMapper;
         this.accountMapper = accountMapper;
         this.staffExcelParser = staffExcelParser;
+        this.transactionTemplate = transactionTemplate;
     }
 
     /**
@@ -50,14 +60,16 @@ public class StaffService {
         List<StaffExcelParser.ImportRow> rows = staffExcelParser.parse(in);
         int ok = 0;
         int fail = 0;
-        for (StaffExcelParser.ImportRow row : rows) {
+        for (int index = 0; index < rows.size(); index++) {
+            StaffExcelParser.ImportRow row = rows.get(index);
+            int rowNumber = index + 2;
             try {
-                StaffCreateDTO dto = row.dto();
-                dto.setRankId(staffMapper.selectRankIdByName(row.rankName()));
-                dto.setDepId(staffMapper.selectDepIdByName(row.depName()));
-                create(dto);
+                // 一行一个事务：员工和账号要么都建好，要么都不留
+                transactionTemplate.executeWithoutResult(status -> createInternal(row));
                 ok++;
             } catch (RuntimeException e) {
+                // 失败的行只计数，日志留下原因，不影响后面的行
+                log.warn("[staff.import] 第 {} 行导入失败: {}", rowNumber, e.getMessage());
                 fail++;
             }
         }
@@ -67,6 +79,22 @@ public class StaffService {
     /** 新增员工：同时建登录账号（密码 = 身份证后六位，角色 normal）。 */
     @Transactional
     public Staff create(StaffCreateDTO dto) {
+        return createInternal(dto);
+    }
+
+    /** 建员工 + 建账号的实际逻辑，导入时由外层事务包住。 */
+    private Staff createInternal(StaffExcelParser.ImportRow row) {
+        StaffCreateDTO dto = row.dto();
+        // 表格里写的是名称，入库前换成 ID；查不到给 null，插入时按非空校验失败
+        dto.setRankId(staffMapper.selectRankIdByName(row.rankName()));
+        dto.setDepId(staffMapper.selectDepIdByName(row.depName()));
+        if (dto.getRankId() == null || dto.getDepId() == null) {
+            throw new BizException("职位或部门名称不存在: " + row.rankName() + " / " + row.depName());
+        }
+        return createInternal(dto);
+    }
+
+    private Staff createInternal(StaffCreateDTO dto) {
         long exist = staffMapper.selectCount(new QueryWrapper<Staff>()
                 .eq("identity_num", dto.getIdentityNum())
                 .isNull("deleted_at"));
