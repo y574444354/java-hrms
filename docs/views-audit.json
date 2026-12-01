@@ -1,0 +1,890 @@
+﻿[
+    {
+        "file":  "404.html",
+        "module":  "other",
+        "lines":  110,
+        "endpoints":  [
+
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "admin_manage.html",
+        "module":  "other",
+        "lines":  246,
+        "endpoints":  [
+                          "/authority/set_admin/",
+                          "/authority/set_normal/",
+                          "/staff/query/all"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "admin_notification_add.html",
+        "module":  "notification",
+        "lines":  174,
+        "endpoints":  [
+                          "/notification/create"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "admin_notification_detail.html",
+        "module":  "notification",
+        "lines":  122,
+        "endpoints":  [
+                          "/notification/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "admin_notification_edit.html",
+        "module":  "notification",
+        "lines":  137,
+        "endpoints":  [
+                          "/notification/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "admin_notification_manage.html",
+        "module":  "notification",
+        "lines":  261,
+        "endpoints":  [
+                          "/notification/delete/",
+                          "/notification/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  15
+    },
+    {
+        "file":  "admin_staff_manage.html",
+        "module":  "staff",
+        "lines":  354,
+        "endpoints":  [
+                          "/staff/del/",
+                          "/staff/excel_export",
+                          "/staff/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  15
+    },
+    {
+        "file":  "attendance_approve_manage.html",
+        "module":  "attendance",
+        "lines":  318,
+        "endpoints":  [
+                          "/attendance_record/approve/query/",
+                          "/attendance_record/approve_accept/",
+                          "/attendance_record/approve_reject/",
+                          "/attendance_record/get_attend_record_is_pay/"
+                      ],
+        "flags":  [
+                      "create",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "attendance_giving_manage.html",
+        "module":  "attendance",
+        "lines":  307,
+        "endpoints":  [
+                          "/attendance_record/delete/",
+                          "/attendance_record/get_attend_record_is_pay/",
+                          "/attendance_record/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "attendance_history_manage.html",
+        "module":  "attendance",
+        "lines":  310,
+        "endpoints":  [
+                          "/attendance_record/delete/",
+                          "/attendance_record/get_attend_record_is_pay/",
+                          "/attendance_record/query_history/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "attendance_record_add.html",
+        "module":  "attendance",
+        "lines":  115,
+        "endpoints":  [
+                          "/attendance_record/create"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "attendance_record_edit.html",
+        "module":  "attendance",
+        "lines":  119,
+        "endpoints":  [
+                          "/attendance_record/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "authority_detail_edit.html",
+        "module":  "authority",
+        "lines":  84,
+        "endpoints":  [
+                          "/authority/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "authority_detail_manage.html",
+        "module":  "authority",
+        "lines":  113,
+        "endpoints":  [
+                          "/authority/query_by_user_type/"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "authority_manage.html",
+        "module":  "authority",
+        "lines":  93,
+        "endpoints":  [
+                          "/static/api/user_type.json"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "candidate_add.html",
+        "module":  "candidate",
+        "lines":  128,
+        "endpoints":  [
+                          "/candidate/create"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "candidate_detail.html",
+        "module":  "candidate",
+        "lines":  163,
+        "endpoints":  [
+                          "/candidate/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "candidate_edit.html",
+        "module":  "candidate",
+        "lines":  226,
+        "endpoints":  [
+                          "/candidate/accept/",
+                          "/candidate/edit",
+                          "/candidate/reject/"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "candidate_interview.html",
+        "module":  "candidate",
+        "lines":  162,
+        "endpoints":  [
+                          "/candidate/accept/",
+                          "/candidate/edit",
+                          "/candidate/reject/",
+                          "/staff/query/all"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "candidate_manage.html",
+        "module":  "candidate",
+        "lines":  335,
+        "endpoints":  [
+                          "/candidate/delete/",
+                          "/candidate/query_by_name/all",
+                          "/staff/query_by_staff_id/"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  21
+    },
+    {
+        "file":  "dep_add.html",
+        "module":  "department",
+        "lines":  85,
+        "endpoints":  [
+                          "/depart/create"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "dep_edit.html",
+        "module":  "department",
+        "lines":  91,
+        "endpoints":  [
+                          "/depart/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "dep_manage.html",
+        "module":  "department",
+        "lines":  244,
+        "endpoints":  [
+                          "/depart/del/",
+                          "/depart/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  12
+    },
+    {
+        "file":  "example_add.html",
+        "module":  "example",
+        "lines":  145,
+        "endpoints":  [
+                          "/example/create",
+                          "/example/parse_example_content"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "example_detail.html",
+        "module":  "example",
+        "lines":  125,
+        "endpoints":  [
+
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "example_doing.html",
+        "module":  "example",
+        "lines":  206,
+        "endpoints":  [
+                          "/example_score/create"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  16
+    },
+    {
+        "file":  "example_edit.html",
+        "module":  "example",
+        "lines":  102,
+        "endpoints":  [
+                          "/example/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "example_history.html",
+        "module":  "example",
+        "lines":  113,
+        "endpoints":  [
+                          "/example_score/query_by_name/all"
+                      ],
+        "flags":  [
+                      "query"
+                  ],
+        "goExpr":  6
+    },
+    {
+        "file":  "example_manage.html",
+        "module":  "example",
+        "lines":  263,
+        "endpoints":  [
+                          "/example/delete/",
+                          "/example/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "index.html",
+        "module":  "shell",
+        "lines":  251,
+        "endpoints":  [
+                          "/account/quit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  5
+    },
+    {
+        "file":  "login.html",
+        "module":  "shell",
+        "lines":  150,
+        "endpoints":  [
+                          "/account/login",
+                          "/company/query"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "normal_attendance_giving_manage.html",
+        "module":  "attendance",
+        "lines":  322,
+        "endpoints":  [
+                          "/attendance_record/delete/",
+                          "/attendance_record/get_attend_record_is_pay/",
+                          "/attendance_record/query/"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "normal_attendance_history_manage.html",
+        "module":  "attendance",
+        "lines":  312,
+        "endpoints":  [
+                          "/attendance_record/delete/",
+                          "/attendance_record/get_attend_record_is_pay/",
+                          "/attendance_record/query_history/"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "normal_attendance_record_add.html",
+        "module":  "attendance",
+        "lines":  133,
+        "endpoints":  [
+                          "/attendance_record/create"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "normal_candidate_edit.html",
+        "module":  "candidate",
+        "lines":  219,
+        "endpoints":  [
+                          "/candidate/accept/",
+                          "/candidate/edit",
+                          "/candidate/reject/"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "normal_candidate_manage.html",
+        "module":  "candidate",
+        "lines":  298,
+        "endpoints":  [
+                          "/candidate/delete/",
+                          "/candidate/query_by_staff_id/"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "normal_example_history.html",
+        "module":  "example",
+        "lines":  126,
+        "endpoints":  [
+                          "/example_score/query_by_staff_id/"
+                      ],
+        "flags":  [
+                      "query"
+                  ],
+        "goExpr":  6
+    },
+    {
+        "file":  "normal_notification_manage.html",
+        "module":  "notification",
+        "lines":  261,
+        "endpoints":  [
+                          "/notification/delete/",
+                          "/notification/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  15
+    },
+    {
+        "file":  "normal_recruitment_manage.html",
+        "module":  "recruitment",
+        "lines":  268,
+        "endpoints":  [
+                          "/recruitment/delete/",
+                          "/recruitment/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "normal_salary_detail_manage.html",
+        "module":  "salary",
+        "lines":  284,
+        "endpoints":  [
+                          "/salary/delete/",
+                          "/salary/query/"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "normal_salary_history_manage.html",
+        "module":  "salary",
+        "lines":  295,
+        "endpoints":  [
+                          "/salary/delete/",
+                          "/salary_record/query_history/"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "normal_staff_edit.html",
+        "module":  "staff",
+        "lines":  262,
+        "endpoints":  [
+                          "/depart/query/all",
+                          "/rank/query/all",
+                          "/staff/edit",
+                          "/staff/query/all"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "normal_staff_manage.html",
+        "module":  "staff",
+        "lines":  344,
+        "endpoints":  [
+                          "/staff/del/",
+                          "/staff/query/"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  15
+    },
+    {
+        "file":  "password_edit.html",
+        "module":  "account",
+        "lines":  74,
+        "endpoints":  [
+                          "/password/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "password_manage.html",
+        "module":  "account",
+        "lines":  143,
+        "endpoints":  [
+                          "/password/query/all"
+                      ],
+        "flags":  [
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  6
+    },
+    {
+        "file":  "rank_add.html",
+        "module":  "rank",
+        "lines":  71,
+        "endpoints":  [
+                          "/rank/create"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "rank_edit.html",
+        "module":  "rank",
+        "lines":  83,
+        "endpoints":  [
+                          "/rank/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "rank_manage.html",
+        "module":  "rank",
+        "lines":  191,
+        "endpoints":  [
+                          "/rank/del/",
+                          "/rank/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  12
+    },
+    {
+        "file":  "recruitment_add.html",
+        "module":  "recruitment",
+        "lines":  127,
+        "endpoints":  [
+                          "/recruitment/create"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "recruitment_detail.html",
+        "module":  "recruitment",
+        "lines":  132,
+        "endpoints":  [
+                          "/recruitment/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "recruitment_edit.html",
+        "module":  "recruitment",
+        "lines":  132,
+        "endpoints":  [
+                          "/recruitment/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "recruitment_manage.html",
+        "module":  "recruitment",
+        "lines":  268,
+        "endpoints":  [
+                          "/recruitment/delete/",
+                          "/recruitment/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "salary_detail_add.html",
+        "module":  "salary",
+        "lines":  136,
+        "endpoints":  [
+                          "/salary/create"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "salary_detail_edit.html",
+        "module":  "salary",
+        "lines":  142,
+        "endpoints":  [
+                          "/salary/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "salary_detail_manage.html",
+        "module":  "salary",
+        "lines":  270,
+        "endpoints":  [
+                          "/salary/delete/",
+                          "/salary/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "salary_giving_detail.html",
+        "module":  "salary",
+        "lines":  190,
+        "endpoints":  [
+                          "/recruitment/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "salary_giving_manage.html",
+        "module":  "salary",
+        "lines":  331,
+        "endpoints":  [
+                          "/salary_record/delete/",
+                          "/salary_record/pay_salary_record_by_id/",
+                          "/salary_record/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  21
+    },
+    {
+        "file":  "salary_history_manage.html",
+        "module":  "salary",
+        "lines":  281,
+        "endpoints":  [
+                          "/salary/delete/",
+                          "/salary_record/query_history/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  18
+    },
+    {
+        "file":  "salary_record_detail_add.html",
+        "module":  "salary",
+        "lines":  118,
+        "endpoints":  [
+                          "/salary_record/create"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "salary_record_detail_edit.html",
+        "module":  "salary",
+        "lines":  129,
+        "endpoints":  [
+                          "/salary_record/edit"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "staff_add.html",
+        "module":  "staff",
+        "lines":  266,
+        "endpoints":  [
+                          "/depart/query/all",
+                          "/rank/query/all",
+                          "/staff/create",
+                          "/staff/query/all"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "staff_edit.html",
+        "module":  "staff",
+        "lines":  263,
+        "endpoints":  [
+                          "/depart/query/all",
+                          "/rank/query/all",
+                          "/staff/edit",
+                          "/staff/query/all"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    },
+    {
+        "file":  "staff_manage.html",
+        "module":  "staff",
+        "lines":  288,
+        "endpoints":  [
+                          "/staff/del/",
+                          "/staff/query/all"
+                      ],
+        "flags":  [
+                      "create",
+                      "delete",
+                      "query",
+                      "update"
+                  ],
+        "goExpr":  15
+    },
+    {
+        "file":  "staff_query.html",
+        "module":  "staff",
+        "lines":  258,
+        "endpoints":  [
+                          "/depart/query/all",
+                          "/rank/query/all",
+                          "/staff/edit",
+                          "/staff/query/all"
+                      ],
+        "flags":  [
+
+                  ],
+        "goExpr":  0
+    }
+]

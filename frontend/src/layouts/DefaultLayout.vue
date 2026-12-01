@@ -1,0 +1,98 @@
+<template>
+  <el-container class="layout">
+    <el-aside width="220px" class="aside">
+      <div class="brand">HRMS</div>
+      <el-menu :default-active="active" router>
+        <el-menu-item index="/staff">
+          <el-icon><User /></el-icon>
+          <span>员工管理</span>
+        </el-menu-item>
+        <el-menu-item index="/attendance">
+          <el-icon><Calendar /></el-icon>
+          <span>考勤审批</span>
+        </el-menu-item>
+      </el-menu>
+    </el-aside>
+
+    <el-container>
+      <el-header class="header">
+        <div />
+        <div class="user">
+          <span class="name">{{ session.user?.name }}</span>
+          <el-tag size="small" type="info">{{ session.roleLabel }}</el-tag>
+          <span class="branch">{{ session.user?.branchId }}</span>
+          <el-button link type="danger" @click="onLogout">退出</el-button>
+        </div>
+      </el-header>
+      <el-main>
+        <router-view />
+      </el-main>
+    </el-container>
+  </el-container>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { Calendar, User } from '@element-plus/icons-vue'
+
+import { useSession } from '../stores/session'
+
+const session = useSession()
+const route = useRoute()
+const router = useRouter()
+
+const active = computed(() => route.path)
+
+async function onLogout() {
+  await session.logout()
+  router.push({ name: 'login' })
+}
+</script>
+
+<style scoped>
+.layout {
+  height: 100%;
+}
+.aside {
+  background: #1f2d3d;
+}
+.brand {
+  height: 56px;
+  line-height: 56px;
+  text-align: center;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+.aside :deep(.el-menu) {
+  background: transparent;
+  border-right: none;
+}
+.aside :deep(.el-menu-item) {
+  color: #c0c4cc;
+}
+.aside :deep(.el-menu-item.is-active) {
+  color: #fff;
+  background: #2b3a4a;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #e4e7ed;
+}
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.name {
+  font-weight: 600;
+}
+.branch {
+  color: #909399;
+  font-size: 12px;
+}
+</style>

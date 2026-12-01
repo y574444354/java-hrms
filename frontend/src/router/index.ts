@@ -1,0 +1,50 @@
+import { createRouter, createWebHistory } from 'vue-router'
+
+import { useSession } from '../stores/session'
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    {
+      path: '/login',
+      name: 'login',
+      component: () => import('../views/Login.vue'),
+      meta: { public: true },
+    },
+    {
+      path: '/',
+      component: () => import('../layouts/DefaultLayout.vue'),
+      redirect: '/staff',
+      children: [
+        { path: 'staff', name: 'staff', component: () => import('../views/StaffList.vue') },
+        {
+          path: 'attendance',
+          name: 'attendance',
+          component: () => import('../views/AttendanceApprove.vue'),
+        },
+      ],
+    },
+    { path: '/:pathMatch(.*)*', redirect: '/staff' },
+  ],
+})
+
+router.beforeEach((to) => {
+  const session = useSession()
+  if (!to.meta.public && !session.loggedIn) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+  if (to.name === 'login' && session.loggedIn) {
+    return { path: '/staff' }
+  }
+  return true
+})
+
+window.addEventListener('hrms:unauthorized', () => {
+  const session = useSession()
+  session.refresh()
+  if (!session.loggedIn && router.currentRoute.value.name !== 'login') {
+    router.push({ name: 'login' })
+  }
+})
+
+export default router

@@ -1,0 +1,33 @@
+# frontend/ — Vue 3 前端
+
+后端只出 JSON，页面全部在这里。红线与后端共用根目录的 `AGENTS.md`，本文件只补前端特有的。
+
+## 技术栈
+
+Vue 3 + Vite + TypeScript + Element Plus + Pinia + Vue Router。
+
+## 跑起来
+
+```bash
+npm install
+npm run dev        # http://localhost:5173，/api 由 Vite 代理到后端 8888
+npm run build      # 产物在 dist/
+npm run typecheck  # vue-tsc
+```
+
+## 规则
+
+- **只用 `src/api/*` 里的封装**，不要在组件里直接写 axios 或拼 URL。
+- 请求一律走 `/api` 前缀，由 Vite 代理转发；不要硬编码 `http://localhost:8888`。
+- 后端成功码是 `status === 2000`，不是 HTTP 200；`http.ts` 已经把非 2000 转成 `ApiError`。
+- 鉴权是 cookie（`user_cookie`），请求要带 `withCredentials`；登录态从 cookie 解析，不要另存 token。
+- 未登录统一由路由守卫跳 `/login`，页面里不要各写一套跳转。
+- 金额、日期一律用后端返回的字段名（snake_case），不要在 api 层改名。
+
+## 加一个页面
+
+1. `src/api/<module>.ts`：按后端路由封装函数与类型
+2. `src/views/<Name>.vue`：页面
+3. `src/router/index.ts`：加路由（放在 DefaultLayout 的 children 下）
+4. `src/layouts/DefaultLayout.vue`：加菜单项
+5. `npm run build` 通过

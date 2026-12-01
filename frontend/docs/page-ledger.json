@@ -1,0 +1,876 @@
+{
+  "note": "由 docs/views-audit.json 派生；route 是建议路径，落地时可调整",
+  "updated": "2026-12-01",
+  "rows": [
+    {
+      "page": "404.html",
+      "module": "other",
+      "route": "/other/404",
+      "endpoints": [],
+      "flags": [],
+      "lines": 110,
+      "status": "missing"
+    },
+    {
+      "page": "admin_manage.html",
+      "module": "other",
+      "route": "/other/admin-manage",
+      "endpoints": [
+        "/authority/set_admin/",
+        "/authority/set_normal/",
+        "/staff/query/all"
+      ],
+      "flags": [],
+      "lines": 246,
+      "status": "missing"
+    },
+    {
+      "page": "admin_notification_add.html",
+      "module": "notification",
+      "route": "/notification/admin-notification-add",
+      "endpoints": [
+        "/notification/create"
+      ],
+      "flags": [],
+      "lines": 174,
+      "status": "missing"
+    },
+    {
+      "page": "admin_notification_detail.html",
+      "module": "notification",
+      "route": "/notification/admin-notification-detail",
+      "endpoints": [
+        "/notification/edit"
+      ],
+      "flags": [],
+      "lines": 122,
+      "status": "missing"
+    },
+    {
+      "page": "admin_notification_edit.html",
+      "module": "notification",
+      "route": "/notification/admin-notification-edit",
+      "endpoints": [
+        "/notification/edit"
+      ],
+      "flags": [],
+      "lines": 137,
+      "status": "missing"
+    },
+    {
+      "page": "admin_notification_manage.html",
+      "module": "notification",
+      "route": "/notification/admin-notification-manage",
+      "endpoints": [
+        "/notification/delete/",
+        "/notification/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 261,
+      "status": "missing"
+    },
+    {
+      "page": "admin_staff_manage.html",
+      "module": "staff",
+      "route": "/staff/admin-staff-manage",
+      "endpoints": [
+        "/staff/del/",
+        "/staff/excel_export",
+        "/staff/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 354,
+      "status": "missing"
+    },
+    {
+      "page": "attendance_approve_manage.html",
+      "module": "attendance",
+      "route": "/attendance/attendance-approve-manage",
+      "endpoints": [
+        "/attendance_record/approve/query/",
+        "/attendance_record/approve_accept/",
+        "/attendance_record/approve_reject/",
+        "/attendance_record/get_attend_record_is_pay/"
+      ],
+      "flags": [
+        "create",
+        "query",
+        "update"
+      ],
+      "lines": 318,
+      "status": "have it"
+    },
+    {
+      "page": "attendance_giving_manage.html",
+      "module": "attendance",
+      "route": "/attendance/attendance-giving-manage",
+      "endpoints": [
+        "/attendance_record/delete/",
+        "/attendance_record/get_attend_record_is_pay/",
+        "/attendance_record/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 307,
+      "status": "missing"
+    },
+    {
+      "page": "attendance_history_manage.html",
+      "module": "attendance",
+      "route": "/attendance/attendance-history-manage",
+      "endpoints": [
+        "/attendance_record/delete/",
+        "/attendance_record/get_attend_record_is_pay/",
+        "/attendance_record/query_history/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 310,
+      "status": "missing"
+    },
+    {
+      "page": "attendance_record_add.html",
+      "module": "attendance",
+      "route": "/attendance/attendance-record-add",
+      "endpoints": [
+        "/attendance_record/create"
+      ],
+      "flags": [],
+      "lines": 115,
+      "status": "missing"
+    },
+    {
+      "page": "attendance_record_edit.html",
+      "module": "attendance",
+      "route": "/attendance/attendance-record-edit",
+      "endpoints": [
+        "/attendance_record/edit"
+      ],
+      "flags": [],
+      "lines": 119,
+      "status": "missing"
+    },
+    {
+      "page": "authority_detail_edit.html",
+      "module": "authority",
+      "route": "/authority/authority-detail-edit",
+      "endpoints": [
+        "/authority/edit"
+      ],
+      "flags": [],
+      "lines": 84,
+      "status": "missing"
+    },
+    {
+      "page": "authority_detail_manage.html",
+      "module": "authority",
+      "route": "/authority/authority-detail-manage",
+      "endpoints": [
+        "/authority/query_by_user_type/"
+      ],
+      "flags": [],
+      "lines": 113,
+      "status": "missing"
+    },
+    {
+      "page": "authority_manage.html",
+      "module": "authority",
+      "route": "/authority/authority-manage",
+      "endpoints": [
+        "/static/api/user_type.json"
+      ],
+      "flags": [],
+      "lines": 93,
+      "status": "missing"
+    },
+    {
+      "page": "candidate_add.html",
+      "module": "candidate",
+      "route": "/candidate/candidate-add",
+      "endpoints": [
+        "/candidate/create"
+      ],
+      "flags": [],
+      "lines": 128,
+      "status": "missing"
+    },
+    {
+      "page": "candidate_detail.html",
+      "module": "candidate",
+      "route": "/candidate/candidate-detail",
+      "endpoints": [
+        "/candidate/edit"
+      ],
+      "flags": [],
+      "lines": 163,
+      "status": "missing"
+    },
+    {
+      "page": "candidate_edit.html",
+      "module": "candidate",
+      "route": "/candidate/candidate-edit",
+      "endpoints": [
+        "/candidate/accept/",
+        "/candidate/edit",
+        "/candidate/reject/"
+      ],
+      "flags": [],
+      "lines": 226,
+      "status": "missing"
+    },
+    {
+      "page": "candidate_interview.html",
+      "module": "candidate",
+      "route": "/candidate/candidate-interview",
+      "endpoints": [
+        "/candidate/accept/",
+        "/candidate/edit",
+        "/candidate/reject/",
+        "/staff/query/all"
+      ],
+      "flags": [],
+      "lines": 162,
+      "status": "missing"
+    },
+    {
+      "page": "candidate_manage.html",
+      "module": "candidate",
+      "route": "/candidate/candidate-manage",
+      "endpoints": [
+        "/candidate/delete/",
+        "/candidate/query_by_name/all",
+        "/staff/query_by_staff_id/"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 335,
+      "status": "missing"
+    },
+    {
+      "page": "dep_add.html",
+      "module": "department",
+      "route": "/department/dep-add",
+      "endpoints": [
+        "/depart/create"
+      ],
+      "flags": [],
+      "lines": 85,
+      "status": "missing"
+    },
+    {
+      "page": "dep_edit.html",
+      "module": "department",
+      "route": "/department/dep-edit",
+      "endpoints": [
+        "/depart/edit"
+      ],
+      "flags": [],
+      "lines": 91,
+      "status": "missing"
+    },
+    {
+      "page": "dep_manage.html",
+      "module": "department",
+      "route": "/department/dep-manage",
+      "endpoints": [
+        "/depart/del/",
+        "/depart/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 244,
+      "status": "missing"
+    },
+    {
+      "page": "example_add.html",
+      "module": "example",
+      "route": "/example/example-add",
+      "endpoints": [
+        "/example/create",
+        "/example/parse_example_content"
+      ],
+      "flags": [],
+      "lines": 145,
+      "status": "missing"
+    },
+    {
+      "page": "example_detail.html",
+      "module": "example",
+      "route": "/example/example-detail",
+      "endpoints": [],
+      "flags": [],
+      "lines": 125,
+      "status": "missing"
+    },
+    {
+      "page": "example_doing.html",
+      "module": "example",
+      "route": "/example/example-doing",
+      "endpoints": [
+        "/example_score/create"
+      ],
+      "flags": [],
+      "lines": 206,
+      "status": "missing"
+    },
+    {
+      "page": "example_edit.html",
+      "module": "example",
+      "route": "/example/example-edit",
+      "endpoints": [
+        "/example/edit"
+      ],
+      "flags": [],
+      "lines": 102,
+      "status": "missing"
+    },
+    {
+      "page": "example_history.html",
+      "module": "example",
+      "route": "/example/example-history",
+      "endpoints": [
+        "/example_score/query_by_name/all"
+      ],
+      "flags": [
+        "query"
+      ],
+      "lines": 113,
+      "status": "missing"
+    },
+    {
+      "page": "example_manage.html",
+      "module": "example",
+      "route": "/example/example-manage",
+      "endpoints": [
+        "/example/delete/",
+        "/example/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 263,
+      "status": "missing"
+    },
+    {
+      "page": "index.html",
+      "module": "shell",
+      "route": "/shell/index",
+      "endpoints": [
+        "/account/quit"
+      ],
+      "flags": [],
+      "lines": 251,
+      "status": "missing"
+    },
+    {
+      "page": "login.html",
+      "module": "shell",
+      "route": "/shell/login",
+      "endpoints": [
+        "/account/login",
+        "/company/query"
+      ],
+      "flags": [],
+      "lines": 150,
+      "status": "have it"
+    },
+    {
+      "page": "normal_attendance_giving_manage.html",
+      "module": "attendance",
+      "route": "/attendance/normal-attendance-giving-manage",
+      "endpoints": [
+        "/attendance_record/delete/",
+        "/attendance_record/get_attend_record_is_pay/",
+        "/attendance_record/query/"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 322,
+      "status": "missing"
+    },
+    {
+      "page": "normal_attendance_history_manage.html",
+      "module": "attendance",
+      "route": "/attendance/normal-attendance-history-manage",
+      "endpoints": [
+        "/attendance_record/delete/",
+        "/attendance_record/get_attend_record_is_pay/",
+        "/attendance_record/query_history/"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 312,
+      "status": "missing"
+    },
+    {
+      "page": "normal_attendance_record_add.html",
+      "module": "attendance",
+      "route": "/attendance/normal-attendance-record-add",
+      "endpoints": [
+        "/attendance_record/create"
+      ],
+      "flags": [],
+      "lines": 133,
+      "status": "missing"
+    },
+    {
+      "page": "normal_candidate_edit.html",
+      "module": "candidate",
+      "route": "/candidate/normal-candidate-edit",
+      "endpoints": [
+        "/candidate/accept/",
+        "/candidate/edit",
+        "/candidate/reject/"
+      ],
+      "flags": [],
+      "lines": 219,
+      "status": "missing"
+    },
+    {
+      "page": "normal_candidate_manage.html",
+      "module": "candidate",
+      "route": "/candidate/normal-candidate-manage",
+      "endpoints": [
+        "/candidate/delete/",
+        "/candidate/query_by_staff_id/"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 298,
+      "status": "missing"
+    },
+    {
+      "page": "normal_example_history.html",
+      "module": "example",
+      "route": "/example/normal-example-history",
+      "endpoints": [
+        "/example_score/query_by_staff_id/"
+      ],
+      "flags": [
+        "query"
+      ],
+      "lines": 126,
+      "status": "missing"
+    },
+    {
+      "page": "normal_notification_manage.html",
+      "module": "notification",
+      "route": "/notification/normal-notification-manage",
+      "endpoints": [
+        "/notification/delete/",
+        "/notification/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 261,
+      "status": "missing"
+    },
+    {
+      "page": "normal_recruitment_manage.html",
+      "module": "recruitment",
+      "route": "/recruitment/normal-recruitment-manage",
+      "endpoints": [
+        "/recruitment/delete/",
+        "/recruitment/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 268,
+      "status": "missing"
+    },
+    {
+      "page": "normal_salary_detail_manage.html",
+      "module": "salary",
+      "route": "/salary/normal-salary-detail-manage",
+      "endpoints": [
+        "/salary/delete/",
+        "/salary/query/"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 284,
+      "status": "missing"
+    },
+    {
+      "page": "normal_salary_history_manage.html",
+      "module": "salary",
+      "route": "/salary/normal-salary-history-manage",
+      "endpoints": [
+        "/salary/delete/",
+        "/salary_record/query_history/"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 295,
+      "status": "missing"
+    },
+    {
+      "page": "normal_staff_edit.html",
+      "module": "staff",
+      "route": "/staff/normal-staff-edit",
+      "endpoints": [
+        "/depart/query/all",
+        "/rank/query/all",
+        "/staff/edit",
+        "/staff/query/all"
+      ],
+      "flags": [],
+      "lines": 262,
+      "status": "missing"
+    },
+    {
+      "page": "normal_staff_manage.html",
+      "module": "staff",
+      "route": "/staff/normal-staff-manage",
+      "endpoints": [
+        "/staff/del/",
+        "/staff/query/"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 344,
+      "status": "missing"
+    },
+    {
+      "page": "password_edit.html",
+      "module": "account",
+      "route": "/account/password-edit",
+      "endpoints": [
+        "/password/edit"
+      ],
+      "flags": [],
+      "lines": 74,
+      "status": "missing"
+    },
+    {
+      "page": "password_manage.html",
+      "module": "account",
+      "route": "/account/password-manage",
+      "endpoints": [
+        "/password/query/all"
+      ],
+      "flags": [
+        "query",
+        "update"
+      ],
+      "lines": 143,
+      "status": "missing"
+    },
+    {
+      "page": "rank_add.html",
+      "module": "rank",
+      "route": "/rank/rank-add",
+      "endpoints": [
+        "/rank/create"
+      ],
+      "flags": [],
+      "lines": 71,
+      "status": "missing"
+    },
+    {
+      "page": "rank_edit.html",
+      "module": "rank",
+      "route": "/rank/rank-edit",
+      "endpoints": [
+        "/rank/edit"
+      ],
+      "flags": [],
+      "lines": 83,
+      "status": "missing"
+    },
+    {
+      "page": "rank_manage.html",
+      "module": "rank",
+      "route": "/rank/rank-manage",
+      "endpoints": [
+        "/rank/del/",
+        "/rank/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 191,
+      "status": "missing"
+    },
+    {
+      "page": "recruitment_add.html",
+      "module": "recruitment",
+      "route": "/recruitment/recruitment-add",
+      "endpoints": [
+        "/recruitment/create"
+      ],
+      "flags": [],
+      "lines": 127,
+      "status": "missing"
+    },
+    {
+      "page": "recruitment_detail.html",
+      "module": "recruitment",
+      "route": "/recruitment/recruitment-detail",
+      "endpoints": [
+        "/recruitment/edit"
+      ],
+      "flags": [],
+      "lines": 132,
+      "status": "missing"
+    },
+    {
+      "page": "recruitment_edit.html",
+      "module": "recruitment",
+      "route": "/recruitment/recruitment-edit",
+      "endpoints": [
+        "/recruitment/edit"
+      ],
+      "flags": [],
+      "lines": 132,
+      "status": "missing"
+    },
+    {
+      "page": "recruitment_manage.html",
+      "module": "recruitment",
+      "route": "/recruitment/recruitment-manage",
+      "endpoints": [
+        "/recruitment/delete/",
+        "/recruitment/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 268,
+      "status": "missing"
+    },
+    {
+      "page": "salary_detail_add.html",
+      "module": "salary",
+      "route": "/salary/salary-detail-add",
+      "endpoints": [
+        "/salary/create"
+      ],
+      "flags": [],
+      "lines": 136,
+      "status": "missing"
+    },
+    {
+      "page": "salary_detail_edit.html",
+      "module": "salary",
+      "route": "/salary/salary-detail-edit",
+      "endpoints": [
+        "/salary/edit"
+      ],
+      "flags": [],
+      "lines": 142,
+      "status": "missing"
+    },
+    {
+      "page": "salary_detail_manage.html",
+      "module": "salary",
+      "route": "/salary/salary-detail-manage",
+      "endpoints": [
+        "/salary/delete/",
+        "/salary/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 270,
+      "status": "missing"
+    },
+    {
+      "page": "salary_giving_detail.html",
+      "module": "salary",
+      "route": "/salary/salary-giving-detail",
+      "endpoints": [
+        "/recruitment/edit"
+      ],
+      "flags": [],
+      "lines": 190,
+      "status": "missing"
+    },
+    {
+      "page": "salary_giving_manage.html",
+      "module": "salary",
+      "route": "/salary/salary-giving-manage",
+      "endpoints": [
+        "/salary_record/delete/",
+        "/salary_record/pay_salary_record_by_id/",
+        "/salary_record/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 331,
+      "status": "missing"
+    },
+    {
+      "page": "salary_history_manage.html",
+      "module": "salary",
+      "route": "/salary/salary-history-manage",
+      "endpoints": [
+        "/salary/delete/",
+        "/salary_record/query_history/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 281,
+      "status": "missing"
+    },
+    {
+      "page": "salary_record_detail_add.html",
+      "module": "salary",
+      "route": "/salary/salary-record-detail-add",
+      "endpoints": [
+        "/salary_record/create"
+      ],
+      "flags": [],
+      "lines": 118,
+      "status": "missing"
+    },
+    {
+      "page": "salary_record_detail_edit.html",
+      "module": "salary",
+      "route": "/salary/salary-record-detail-edit",
+      "endpoints": [
+        "/salary_record/edit"
+      ],
+      "flags": [],
+      "lines": 129,
+      "status": "missing"
+    },
+    {
+      "page": "staff_add.html",
+      "module": "staff",
+      "route": "/staff/staff-add",
+      "endpoints": [
+        "/depart/query/all",
+        "/rank/query/all",
+        "/staff/create",
+        "/staff/query/all"
+      ],
+      "flags": [],
+      "lines": 266,
+      "status": "missing"
+    },
+    {
+      "page": "staff_edit.html",
+      "module": "staff",
+      "route": "/staff/staff-edit",
+      "endpoints": [
+        "/depart/query/all",
+        "/rank/query/all",
+        "/staff/edit",
+        "/staff/query/all"
+      ],
+      "flags": [],
+      "lines": 263,
+      "status": "missing"
+    },
+    {
+      "page": "staff_manage.html",
+      "module": "staff",
+      "route": "/staff/staff-manage",
+      "endpoints": [
+        "/staff/del/",
+        "/staff/query/all"
+      ],
+      "flags": [
+        "create",
+        "delete",
+        "query",
+        "update"
+      ],
+      "lines": 288,
+      "status": "have it"
+    },
+    {
+      "page": "staff_query.html",
+      "module": "staff",
+      "route": "/staff/staff-query",
+      "endpoints": [
+        "/depart/query/all",
+        "/rank/query/all",
+        "/staff/edit",
+        "/staff/query/all"
+      ],
+      "flags": [],
+      "lines": 258,
+      "status": "missing"
+    }
+  ]
+}

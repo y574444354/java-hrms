@@ -18,3 +18,13 @@ curl http://localhost:8888/ping
 - 与 go 版的对齐进度：`docs/port-ledger.json»
 - 护栏：`pwsh scripts/check.ps1»
 - 端到端：`pwsh scripts/e2e.ps1`（真 HTTP + 内存库，16 个用例）
+
+## 前端
+
+```bash
+cd frontend
+npm install
+npm run dev     # http://localhost:5173，/api 代理到后端 8888
+```
+
+前端是 Vue 3 + Vite 的独立应用，后端只提供 JSON 接口。

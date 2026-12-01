@@ -91,6 +91,11 @@ pwsh scripts/check.ps1            # 护栏
 - 禁止「优化代码」「修复问题」这类空话。
 - 例：`feat(attendance): 考勤历史支持按姓名查询，工号优先»。
 
+## 4.5 前端
+
+页面在 `frontend/`（Vue 3 + Vite），后端只出 JSON，不再做服务端渲染。
+前端规则见 `frontend/AGENTS.md`。
+
 ## 5. 与 go-hrms 的对齐
 
 - 功能进度记在 `docs/port-ledger.json`，状态只有 `have it` / `missing` / `differs on purpose`。

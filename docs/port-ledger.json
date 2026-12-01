@@ -101,7 +101,8 @@
       "id": "views-render",
       "name": "服务端页面渲染",
       "go": "handler/account.go: RenderAuthority / views/*.html",
-      "status": "missing"
+      "status": "differs on purpose",
+      "note": "不移植服务端模板，改为 Vue 3 + Vite 独立前端；已有登录 / 员工管理 / 考勤审批三页"
     },
     {
       "id": "notification-sms",
