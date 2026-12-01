@@ -5,9 +5,9 @@ test.use({ storageState: { cookies: [], origins: [] } })
 
 test('密码错误时显示后端返回的错误', async ({ page }) => {
   await page.goto('/login')
-  await page.getByPlaceholder('admin').fill('admin')
-  await page.getByPlaceholder('admin1').fill('wrong')
-  await page.getByPlaceholder('C001').fill('C001')
+  await page.getByRole('textbox', { name: '工号' }).fill('admin')
+  await page.getByRole('textbox', { name: '密码' }).fill('wrong')
+  await page.getByRole('textbox', { name: '分公司' }).fill('C001')
   await page.getByRole('button', { name: '登录' }).click()
 
   await expect(page.getByText('check fail')).toBeVisible()

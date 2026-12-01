@@ -15,10 +15,12 @@ test('新增员工后能搜到', async ({ page }) => {
   const dialog = page.getByRole('dialog')
   await field(dialog, '姓名').locator('input').fill(name)
   await field(dialog, '身份证').locator('input').fill(identity)
+  await field(dialog, '邮箱').locator('input').fill('e2e' + Date.now() + '@example.com')
 
-  await field(dialog, '部门').locator('input').click()
+  // Element Plus 的下拉要点击外层 wrapper，命中内部 input 会被浮层挡住
+  await field(dialog, '部门').locator('.el-select__wrapper').click()
   await page.getByRole('option', { name: '技术部' }).click()
-  await field(dialog, '职级').locator('input').click()
+  await field(dialog, '职级').locator('.el-select__wrapper').click()
   await page.getByRole('option', { name: 'P5' }).click()
 
   await page.getByRole('button', { name: '保存' }).click()

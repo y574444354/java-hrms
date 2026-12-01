@@ -15,6 +15,9 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:5173',
     trace: 'retain-on-failure',
+    // 用本机 Chrome，省掉下载 Playwright 自带 chromium（约 150MB）。
+    // 想用自带 chromium：删掉 channel，并执行 npx playwright install chromium。
+    channel: 'chrome',
   },
   projects: [
     { name: 'setup', testMatch: /auth\.setup\.ts/ },

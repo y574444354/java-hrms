@@ -70,7 +70,7 @@
         <el-form-item label="手机">
           <el-input v-model.number="form.phone" />
         </el-form-item>
-        <el-form-item label="邮箱">
+        <el-form-item label="邮箱" required>
           <el-input v-model="form.email" />
         </el-form-item>
         <el-form-item label="生日">
