@@ -1,30 +1,38 @@
-# java-hrms
+# HRMS
 
-HRMS 的 Java 实现，与 `go-hrms» 功能对齐。Spring Boot 3 + MyBatis-Plus + MySQL，Java 17。
+人力资源管理系统，前后端分离。
+
+| 目录 | 说明 | 技术栈 |
+| --- | --- | --- |
+| `backend/` | HTTP API，只出 JSON | Java 17 · Spring Boot 3 · MyBatis-Plus · MySQL |
+| `frontend/` | 管理界面 | Vue 3 · Vite · TypeScript · Element Plus |
 
 ## 跑起来
 
 ```bash
-mvn -q -DskipTests compile
-mvn spring-boot:run
-curl http://localhost:8888/ping
+# 后端（终端 1）
+cd backend
+mvn -q -DskipTests package
+java -jar target/java-hrms-0.1.0.jar --spring.profiles.active=local
+
+# 前端（终端 2）
+cd frontend
+npm install
+npm run dev          # http://localhost:5173，/api 代理到 8888
+```
+
+登录：`admin / admin1 / C001`。
+
+## 验证
+
+```bash
+cd backend  && pwsh scripts/check.ps1   # 编译 + 7 项护栏
+cd backend  && pwsh scripts/e2e.ps1     # 16 个真 HTTP 用例
+cd frontend && npm run build            # 前端构建
 ```
 
 ## 规则
 
-- 红线：`AGENTS.md»
-- 地图：`ARCHITECTURE.md»
-- 需求与表结构：`docs/REQUIREMENTS.md»
-- 与 go 版的对齐进度：`docs/port-ledger.json»
-- 护栏：`pwsh scripts/check.ps1»
-- 端到端：`pwsh scripts/e2e.ps1`（真 HTTP + 内存库，16 个用例）
-
-## 前端
-
-```bash
-cd frontend
-npm install
-npm run dev     # http://localhost:5173，/api 代理到后端 8888
-```
-
-前端是 Vue 3 + Vite 的独立应用，后端只提供 JSON 接口。
+- 全局约定：`AGENTS.md`
+- 后端红线：`backend/AGENTS.md`
+- 前端红线：`frontend/AGENTS.md`

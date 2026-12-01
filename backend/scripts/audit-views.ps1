@@ -5,7 +5,9 @@
 $ErrorActionPreference = 'Stop'
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 $root = Split-Path -Parent $PSScriptRoot
-$viewsDir = Join-Path (Split-Path -Parent $root) 'go-hrms\views'
+# backend/scripts -> backend -> java-hrms -> code-lean，go-hrms 与 java-hrms 同级
+$codeLean = Split-Path -Parent (Split-Path -Parent $root)
+$viewsDir = Join-Path $codeLean 'go-hrms\views'
 if (-not (Test-Path $viewsDir)) { Write-Host ('找不到视图目录: ' + $viewsDir) -ForegroundColor Red; exit 1 }
 Set-Location $root
 
