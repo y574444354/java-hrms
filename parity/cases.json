@@ -242,6 +242,273 @@
         }
       ],
       "compare": "query"
+    },
+    {
+      "id": "salary_duplicate_create",
+      "auth": true,
+      "steps": [
+        {
+          "name": "staff",
+          "method": "POST",
+          "path": "/staff/create",
+          "body": {
+            "staff_name": "差分薪酬{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "110101199{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 12000,
+            "card_num": "622200{{run}}",
+            "rank_id": "R001",
+            "dep_id": "D001",
+            "email": "s{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01"
+          }
+        },
+        {
+          "name": "first",
+          "method": "POST",
+          "path": "/salary/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分薪酬",
+            "base": 10000,
+            "subsidy": 0,
+            "bonus": 0,
+            "commission": 0,
+            "other": 0,
+            "fund": 1
+          }
+        },
+        {
+          "name": "second",
+          "method": "POST",
+          "path": "/salary/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分薪酬",
+            "base": 10000,
+            "subsidy": 0,
+            "bonus": 0,
+            "commission": 0,
+            "other": 0,
+            "fund": 1
+          }
+        }
+      ],
+      "compare": "second"
+    },
+    {
+      "id": "attendance_approve_computes_salary",
+      "auth": true,
+      "steps": [
+        {
+          "name": "staff",
+          "method": "POST",
+          "path": "/staff/create",
+          "body": {
+            "staff_name": "差分薪酬{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "110101199{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 12000,
+            "card_num": "622200{{run}}",
+            "rank_id": "R001",
+            "dep_id": "D001",
+            "email": "s{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01"
+          }
+        },
+        {
+          "name": "salary",
+          "method": "POST",
+          "path": "/salary/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分薪酬",
+            "base": 10000,
+            "subsidy": 1000,
+            "bonus": 2000,
+            "commission": 500,
+            "other": 0,
+            "fund": 1
+          }
+        },
+        {
+          "name": "att",
+          "method": "POST",
+          "path": "/attendance_record/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分薪酬",
+            "date": "2026-11",
+            "work_days": 22,
+            "leave_days": 0,
+            "overtime_days": 2
+          }
+        },
+        {
+          "name": "list",
+          "method": "GET",
+          "path": "/attendance_record/query/{{vars.staff.msg.staff_id}}"
+        },
+        {
+          "name": "approve",
+          "method": "GET",
+          "path": "/attendance_record/approve_accept/{{vars.list.msg.0.attendance_id}}"
+        },
+        {
+          "name": "records",
+          "method": "GET",
+          "path": "/salary_record/query/{{vars.staff.msg.staff_id}}"
+        }
+      ],
+      "compare": "records"
+    },
+    {
+      "id": "attendance_reject_no_salary",
+      "auth": true,
+      "steps": [
+        {
+          "name": "staff",
+          "method": "POST",
+          "path": "/staff/create",
+          "body": {
+            "staff_name": "差分薪酬{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "110101199{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 12000,
+            "card_num": "622200{{run}}",
+            "rank_id": "R001",
+            "dep_id": "D001",
+            "email": "s{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01"
+          }
+        },
+        {
+          "name": "att",
+          "method": "POST",
+          "path": "/attendance_record/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分薪酬",
+            "date": "2026-10",
+            "work_days": 20,
+            "leave_days": 1,
+            "overtime_days": 0
+          }
+        },
+        {
+          "name": "list",
+          "method": "GET",
+          "path": "/attendance_record/query/{{vars.staff.msg.staff_id}}"
+        },
+        {
+          "name": "reject",
+          "method": "GET",
+          "path": "/attendance_record/approve_reject/{{vars.list.msg.0.attendance_id}}"
+        },
+        {
+          "name": "records",
+          "method": "GET",
+          "path": "/salary_record/query/{{vars.staff.msg.staff_id}}"
+        }
+      ],
+      "compare": "records"
+    },
+    {
+      "id": "attendance_reapprove",
+      "auth": true,
+      "expectDiff": {
+        "reason": "go 允许对已审批的考勤重复审批并重算；本版加了状态机守卫，第二次返回 5002（见 port-differences）"
+      },
+      "steps": [
+        {
+          "name": "staff",
+          "method": "POST",
+          "path": "/staff/create",
+          "body": {
+            "staff_name": "差分薪酬{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "110101199{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 12000,
+            "card_num": "622200{{run}}",
+            "rank_id": "R001",
+            "dep_id": "D001",
+            "email": "s{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01"
+          }
+        },
+        {
+          "name": "salary",
+          "method": "POST",
+          "path": "/salary/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分薪酬",
+            "base": 10000,
+            "subsidy": 0,
+            "bonus": 0,
+            "commission": 0,
+            "other": 0,
+            "fund": 2
+          }
+        },
+        {
+          "name": "att",
+          "method": "POST",
+          "path": "/attendance_record/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分薪酬",
+            "date": "2026-09",
+            "work_days": 22,
+            "leave_days": 0,
+            "overtime_days": 0
+          }
+        },
+        {
+          "name": "list",
+          "method": "GET",
+          "path": "/attendance_record/query/{{vars.staff.msg.staff_id}}"
+        },
+        {
+          "name": "first",
+          "method": "GET",
+          "path": "/attendance_record/approve_accept/{{vars.list.msg.0.attendance_id}}"
+        },
+        {
+          "name": "second",
+          "method": "GET",
+          "path": "/attendance_record/approve_accept/{{vars.list.msg.0.attendance_id}}"
+        }
+      ],
+      "compare": "second"
     }
   ]
 }

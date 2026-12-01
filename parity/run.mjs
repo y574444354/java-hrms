@@ -71,6 +71,7 @@ function normalize(value, ignore, keyHint) {
     }
     return out
   }
+  if (typeof value === 'number' && !Number.isInteger(value)) return Number(value.toFixed(6))
   if (value === '') return null
   if (typeof value === 'string') return normalizeDate(value)
   if (typeof value === 'number' && Number.isInteger(value)) return value
@@ -127,7 +128,12 @@ for (const testCase of selected) {
   const ignore = [...spec.ignore, ...(testCase.ignoreKeys || [])]
   const a = JSON.stringify(normalize(go.json, ignore))
   const b = JSON.stringify(normalize(java.json, ignore))
-  if (a === b) {
+  const same = a === b
+  if (testCase.expectDiff) {
+    results.push(same
+      ? { id: testCase.id, status: '意外一致', detail: '登记为已知差异但两端一致，确认后请去掉 expectDiff' }
+      : { id: testCase.id, status: '已知差异', detail: testCase.expectDiff.reason })
+  } else if (same) {
     results.push({ id: testCase.id, status: '一致' })
   } else {
     results.push({ id: testCase.id, status: '值不同', detail: 'go=' + a.slice(0, 300) + ' | java=' + b.slice(0, 300) })
@@ -139,9 +145,12 @@ for (const r of results) {
   lines.push('| ' + r.id + ' | ' + r.status + ' | ' + (r.detail ? r.detail.replaceAll('|', '\\|') : '') + ' |')
 }
 const ok = results.filter((r) => r.status === '一致').length
-lines.push('', '一致 ' + ok + ' / ' + results.length)
+const known = results.filter((r) => r.status === '已知差异').length
+const bad = results.filter((r) => !['一致', '已知差异'].includes(r.status)).length
+lines.push('', '一致 ' + ok + ' / 已知差异 ' + known + ' / 失败 ' + bad + ' / 共 ' + results.length)
 writeFileSync(new URL('report.md', here), lines.join('\n') + '\n')
-console.log('一致 ' + ok + ' / ' + results.length)
+console.log('一致 ' + ok + ' / 已知差异 ' + known + ' / 失败 ' + bad)
 for (const r of results) {
-  if (r.status !== '一致') console.log('  ' + r.id + ': ' + r.status + (r.detail ? ' — ' + r.detail : ''))
+  if (!['一致', '已知差异'].includes(r.status)) console.log('  ' + r.id + ': ' + r.status + (r.detail ? ' — ' + r.detail : ''))
 }
+process.exit(bad === 0 ? 0 : 1)

@@ -9,9 +9,11 @@ $goDir = Join-Path $repo 'go-hrms'
 $javaJar = Join-Path $root 'backend/target/java-hrms-0.1.0.jar'
 
 if (-not (Test-Path $goDir)) { Write-Host ('找不到 go-hrms: ' + $goDir) -ForegroundColor Red; exit 1 }
-if (-not (Test-Path $javaJar)) {
-    Write-Host '后端 jar 不存在，先打包…' -ForegroundColor Yellow
-    Push-Location (Join-Path $root 'backend'); & mvn -q -DskipTests package; Pop-Location
+# 每次先打包：jar 过期会让差分比对到旧实现（踩过）
+if (-not $env:PARITY_SKIP_BUILD) {
+    Push-Location (Join-Path $root 'backend')
+    & mvn -q -DskipTests package
+    Pop-Location
 }
 
 Get-NetTCPConnection -LocalPort 8888, 8890 -State Listen -ErrorAction SilentlyContinue |

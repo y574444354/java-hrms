@@ -6,15 +6,15 @@
 | --- | :---: | :---: | :---: |
 | `POST /account/login» | Y | - | Y |
 | `POST /account/quit» | - | - | - |
-| `POST /attendance_record/create» | Y | - | - |
+| `POST /attendance_record/create» | Y | - | Y |
 | `POST /attendance_record/edit» | - | - | - |
 | `DELETE /attendance_record/delete/{attendanceId}» | - | - | - |
 | `GET /attendance_record/query_history/{staffId}» | - | - | - |
 | `GET /attendance_record/query_history_by_name/{staffName}» | - | - | - |
 | `GET /attendance_record/get_attend_record_is_pay/{staffId}/{date}» | - | - | - |
 | `GET /attendance_record/approve/query/{leaderStaffId}» | Y | - | - |
-| `GET /attendance_record/approve_accept/{attendId}» | Y | - | - |
-| `GET /attendance_record/approve_reject/{attendId}» | Y | - | - |
+| `GET /attendance_record/approve_accept/{attendId}» | Y | - | Y |
+| `GET /attendance_record/approve_reject/{attendId}» | Y | - | Y |
 | `POST /authority/create» | Y | - | - |
 | `POST /authority/edit» | - | - | - |
 | `GET /authority/query_by_user_type/{userType}» | - | - | - |
@@ -55,7 +55,7 @@
 | `POST /recruitment/create» | - | - | - |
 | `POST /recruitment/edit» | - | - | - |
 | `DELETE /recruitment/delete/{recruitmentId}» | - | - | - |
-| `POST /salary/create» | Y | - | - |
+| `POST /salary/create» | Y | - | Y |
 | `POST /salary/edit» | - | - | - |
 | `DELETE /salary/delete/{salaryId}» | - | - | - |
 | `GET /salary_record/query_history/{staffId}» | - | - | - |
@@ -73,4 +73,4 @@
 - 端点总数：63
 - 有后端 e2e：39
 - 有前端 e2e：3
-- 有差分用例：9
+- 有差分用例：13

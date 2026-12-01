@@ -27,7 +27,7 @@ class AttendanceSalaryE2ETest extends BaseE2E {
         salary.put("other", 0);
         salary.put("fund", 1);
         assertStatus(OK, post("/salary/create", salary));
-        assertStatus(2001, post("/salary/create", salary));
+        assertStatus(5002, post("/salary/create", salary)); // 与 go 一致：重复建套账是 5002
 
         Map<String, Object> attendance = new HashMap<>();
         attendance.put("staff_id", staffId);

@@ -7,7 +7,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.hrms.common.PageResult;
-import com.hrms.common.DuplicateException;
+import com.hrms.common.BizException;
 import com.hrms.dto.SalaryCreateDTO;
 import com.hrms.dto.SalaryEditDTO;
 import com.hrms.entity.Salary;
@@ -30,7 +30,7 @@ public class SalaryService {
                 .eq("staff_id", dto.getStaffId())
                 .isNull("deleted_at"));
         if (exist != 0) {
-            throw new DuplicateException("该员工薪资数据已经存在");
+            throw new BizException("该员工薪资数据已经存在");
         }
         Salary s = new Salary();
         s.setSalaryId("salary_" + ThreadLocalRandom.current().nextInt(1, Integer.MAX_VALUE));
