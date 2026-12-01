@@ -17,3 +17,4 @@ curl http://localhost:8888/ping
 - 需求与表结构：`docs/REQUIREMENTS.md»
 - 与 go 版的对齐进度：`docs/port-ledger.json»
 - 护栏：`pwsh scripts/check.ps1»
+- 端到端：`pwsh scripts/e2e.ps1`（真 HTTP + 内存库，16 个用例）

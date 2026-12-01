@@ -72,6 +72,7 @@ pwsh scripts/check.ps1            # 护栏
 ### 2.7 代码风格
 
 - 提交前 `mvn -q -DskipTests compile» + `pwsh scripts/check.ps1» 全绿。⚙
+- 改接口行为时再跑 `pwsh scripts/e2e.ps1`（16 个真 HTTP 用例，H2 内存库）。
 - 禁止 `System.out.println»，用 `slf4j»。⚙
 - 禁止通配 import（`import x.*»）。⚙
 - 注释写「为什么」，不写「是什么」。
