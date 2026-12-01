@@ -33,6 +33,8 @@ const router = createRouter({
           component: () => import('../views/AttendanceApprove.vue'),
         },
         { path: 'passwords', name: 'passwords', component: () => import('../views/PasswordList.vue') },
+        { path: 'exams/:id/take', name: 'exam-take', component: () => import('../views/ExamTake.vue') },
+        { path: 'exam-history', name: 'exam-history', component: () => import('../views/ExamHistory.vue') },
         // scaffold:routes
       ],
     },

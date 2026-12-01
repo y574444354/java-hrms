@@ -357,8 +357,8 @@
       ],
       "flags": [],
       "lines": 206,
-      "status": "missing",
-      "note": "依赖出题解析/作答/评分引擎，后端未移植"
+      "status": "have it",
+      "note": "作答页 /exams/:id/take"
     },
     {
       "page": "example_edit.html",
@@ -383,8 +383,8 @@
         "query"
       ],
       "lines": 113,
-      "status": "missing",
-      "note": "依赖出题解析/作答/评分引擎，后端未移植"
+      "status": "have it",
+      "note": "成绩页 /exam-history"
     },
     {
       "page": "example_manage.html",
@@ -519,8 +519,8 @@
         "query"
       ],
       "lines": 126,
-      "status": "missing",
-      "note": "依赖出题解析/作答/评分引擎，后端未移植"
+      "status": "have it",
+      "note": "成绩页 /exam-history"
     },
     {
       "page": "normal_notification_manage.html",

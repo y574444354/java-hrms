@@ -20,8 +20,9 @@
         <el-table-column prop="date" label="考试日期" width="130" />
         <el-table-column prop="describe" label="说明" min-width="200" show-overflow-tooltip />
         <el-table-column prop="limit" label="时长(分钟)" width="110" />
-        <el-table-column label="操作" width="150" fixed="right">
+        <el-table-column label="操作" width="230" fixed="right">
           <template #default="{ row }">
+            <el-button link type="primary" :disabled="!row.content" @click="take(row)">去作答</el-button>
             <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
             <el-button link type="danger" @click="remove(row)">删除</el-button>
           </template>
@@ -73,6 +74,7 @@
 
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { ApiError } from '../api/http'
@@ -85,7 +87,8 @@ import {
   type ExampleRow,
 } from '../api/example'
 
-const rows = ref<ExampleRow[]>([])
+const router = useRouter()
+const rows = ref<ExampleRow[]>([]);
 const total = ref(0)
 const page = ref(1)
 const limit = ref(10)
@@ -119,6 +122,10 @@ async function load() {
 function reload() {
   page.value = 1
   load()
+}
+
+function take(row: ExampleRow) {
+  router.push('/exams/' + row.id + '/take')
 }
 
 function openCreate() {

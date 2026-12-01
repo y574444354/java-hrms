@@ -112,17 +112,17 @@
     },
     {
       "id": "example-exam",
-      "name": "考试出题解析与作答页",
+      "name": "考试 xlsx 出题解析",
       "go": "service/example.go: ParseExampleContent / RenderExample",
       "status": "missing",
-      "note": "解析题目文本、渲染作答页，未移植"
+      "note": "作答页与判分已移植；xlsx 上传解析未移植，题目内容改为 JSON 粘贴"
     },
     {
       "id": "example-score",
       "name": "考试评分与成绩",
       "go": "service/example.go: CreateExampleScore",
-      "status": "missing",
-      "note": "自动评分逻辑未移植"
+      "status": "have it",
+      "note": "按 commit JSON 判分，得分 = 正确数/总数*100 向下取整"
     },
     {
       "id": "password",

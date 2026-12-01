@@ -190,4 +190,17 @@ values (3, 'normal', 'normal_staff_manage', '员工管理', 'query|update');
 merge into branch_company (id, branch_id, name, `desc`) key(id)
 values (1, 'C001', '广州总部', null);
 
+create table if not exists example_score (
+  id bigint auto_increment primary key,
+  example_id varchar(32) not null,
+  staff_id varchar(32) not null,
+  staff_name varchar(32),
+  name varchar(64),
+  date varchar(32),
+  content text not null,
+  commit text not null,
+  score bigint default 0,
+  deleted_at date
+);
+
 -- scaffold:end
