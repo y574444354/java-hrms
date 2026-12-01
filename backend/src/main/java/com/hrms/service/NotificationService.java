@@ -10,9 +10,7 @@ import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.hrms.dto.NotificationDTO;
 import com.hrms.dto.NotificationEditDTO;
 import com.hrms.entity.Notification;
-import com.hrms.common.SmsSender;
 import com.hrms.mapper.NotificationMapper;
-import com.hrms.mapper.StaffMapper;
 
 import org.springframework.stereotype.Service;
 
@@ -21,13 +19,11 @@ import org.springframework.stereotype.Service;
 public class NotificationService {
 
     private final NotificationMapper notificationMapper;
-    private final StaffMapper staffMapper;
-    private final SmsSender smsSender;
+    private final MessageService messageService;
 
-    public NotificationService(NotificationMapper notificationMapper, StaffMapper staffMapper, SmsSender smsSender) {
+    public NotificationService(NotificationMapper notificationMapper, MessageService messageService) {
         this.notificationMapper = notificationMapper;
-        this.staffMapper = staffMapper;
-        this.smsSender = smsSender;
+        this.messageService = messageService;
     }
 
     public void create(NotificationDTO dto) {
@@ -38,10 +34,9 @@ public class NotificationService {
         notification.setType(dto.getType());
         notification.setDate(parseDate(dto.getDate()));
         notificationMapper.insert(notification);
+        // 紧急通知：给每个员工发一条站内消息（替代短信）
         if ("紧急通知".equals(notification.getType())) {
-            for (Long phone : staffMapper.selectPhones()) {
-                smsSender.send("notice", String.valueOf(phone), notification.getNoticeTitle());
-            }
+            messageService.broadcast(notification.getNoticeTitle(), notification.getNoticeContent(), "notice");
         }
     }
 

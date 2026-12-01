@@ -203,4 +203,14 @@ create table if not exists example_score (
   deleted_at date
 );
 
+create table if not exists message (
+  id bigint auto_increment primary key,
+  staff_id varchar(32) not null,
+  title varchar(128) not null,
+  content text,
+  type varchar(32),
+  is_read int default 0,
+  created_at timestamp default current_timestamp
+);
+
 -- scaffold:end

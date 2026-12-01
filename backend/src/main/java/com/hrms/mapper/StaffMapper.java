@@ -51,6 +51,10 @@ public interface StaffMapper extends BaseMapper<Staff> {
                   @Param("name") String name,
                   @Param("depName") String depName);
 
+    /** 站内消息要按人发，取所有在职员工工号（与 go 版一致，包含 admin）。 */
+    @Select("select staff_id from staff where deleted_at is null")
+    java.util.List<String> selectStaffIds();
+
     /** 紧急通知要逐个员工发短信，这里只取手机号。 */
     @Select("select phone from staff where deleted_at is null and phone is not null")
     java.util.List<Long> selectPhones();

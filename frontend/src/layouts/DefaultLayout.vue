@@ -48,6 +48,10 @@
           <span>权限管理</span>
         </el-menu-item>
         <!-- scaffold:menus -->
+        <el-menu-item index="/messages">
+          <el-icon><Message /></el-icon>
+          <span>消息中心</span>
+        </el-menu-item>
         <el-menu-item index="/exam-history">
           <el-icon><Tickets /></el-icon>
           <span>考试成绩</span>
@@ -67,6 +71,11 @@
       <el-header class="header">
         <div />
         <div class="user">
+          <el-badge :value="unread" :hidden="unread === 0" class="bell">
+            <el-button link @click="router.push('/messages')">
+              <el-icon><Bell /></el-icon>
+            </el-button>
+          </el-badge>
           <span class="name">{{ session.user?.name }}</span>
           <el-tag size="small" type="info">{{ session.roleLabel }}</el-tag>
           <span class="branch">{{ session.user?.branchId }}</span>
@@ -81,10 +90,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Bell, Briefcase, Calendar, Document, Key, Lock, Medal, Money, OfficeBuilding, Tickets, Timer, User, UserFilled, Wallet } from '@element-plus/icons-vue'
+import { ElNotification } from 'element-plus'
+import { Bell, Briefcase, Calendar, Document, Key, Lock, Medal, Message, Money, OfficeBuilding, Tickets, Timer, User, UserFilled, Wallet } from '@element-plus/icons-vue'
 
+import { unreadCount } from '../api/message'
 import { useSession } from '../stores/session'
 
 const session = useSession()
@@ -92,6 +103,36 @@ const route = useRoute()
 const router = useRouter()
 
 const active = computed(() => route.path)
+
+const unread = ref(0)
+let pollTimer: number | undefined
+
+async function refreshUnread(notify: boolean) {
+  const staffId = session.user?.staffId
+  if (!staffId) {
+    return
+  }
+  try {
+    const next = Number((await unreadCount(staffId)).msg ?? 0)
+    if (notify && next > unread.value) {
+      ElNotification({ title: '新消息', message: '你有 ' + next + ' 条未读站内消息' })
+    }
+    unread.value = next
+  } catch {
+    // 角标失败不影响页面
+  }
+}
+
+onMounted(() => {
+  refreshUnread(false)
+  pollTimer = window.setInterval(() => refreshUnread(true), 60_000)
+})
+
+onUnmounted(() => {
+  if (pollTimer) {
+    window.clearInterval(pollTimer)
+  }
+})
 
 async function onLogout() {
   await session.logout()
@@ -136,6 +177,9 @@ async function onLogout() {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+.bell {
+  margin-right: 4px;
 }
 .name {
   font-weight: 600;

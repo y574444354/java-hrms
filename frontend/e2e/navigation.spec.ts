@@ -14,10 +14,11 @@ const routes = [
   ['/authorities', '新增权限'],
   ['/passwords', '查询'],
   ['/exam-history', '刷新'],
+  ['/messages', '刷新'],
   ['/attendance', '刷新'],
 ]
 
-test.describe('十四个路由都能打开', () => {
+test.describe('十五个路由都能打开', () => {
   for (const [path, anchor] of routes) {
     test(path, async ({ page }) => {
       const errors: string[] = []

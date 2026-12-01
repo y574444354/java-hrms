@@ -106,10 +106,10 @@
     },
     {
       "id": "notification-sms",
-      "name": "紧急通知短信",
+      "name": "紧急通知站内消息",
       "go": "service/notification.go: sendNoticeMsg",
-      "status": "differs on purpose",
-      "note": "走 SmsSender 日志桩（手机号脱敏），接真实通道时替换 Bean"
+      "status": "have it",
+      "note": "不发短信，改为给每个员工写一条 message（站内信）；未读数与已读在消息中心维护"
     },
     {
       "id": "example-exam",
