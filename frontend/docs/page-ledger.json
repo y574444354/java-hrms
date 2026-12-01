@@ -277,7 +277,8 @@
       ],
       "flags": [],
       "lines": 85,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗，不再单独路由"
     },
     {
       "page": "dep_edit.html",
@@ -288,7 +289,8 @@
       ],
       "flags": [],
       "lines": 91,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗，不再单独路由"
     },
     {
       "page": "dep_manage.html",
@@ -305,7 +307,7 @@
         "update"
       ],
       "lines": 244,
-      "status": "missing"
+      "status": "have it"
     },
     {
       "page": "example_add.html",
@@ -626,7 +628,8 @@
       ],
       "flags": [],
       "lines": 71,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗，不再单独路由"
     },
     {
       "page": "rank_edit.html",
@@ -637,7 +640,8 @@
       ],
       "flags": [],
       "lines": 83,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗，不再单独路由"
     },
     {
       "page": "rank_manage.html",
@@ -654,7 +658,7 @@
         "update"
       ],
       "lines": 191,
-      "status": "missing"
+      "status": "have it"
     },
     {
       "page": "recruitment_add.html",
@@ -872,5 +876,10 @@
       "lines": 258,
       "status": "missing"
     }
+  ],
+  "statuses": [
+    "have it",
+    "missing",
+    "merged"
   ]
 }

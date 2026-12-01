@@ -91,11 +91,10 @@ import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { ApiError } from '../api/http'
+import { listDepartments, listRanks } from '../api/org'
 import {
   createStaff,
   deleteStaff,
-  queryDepartments,
-  queryRanks,
   queryStaff,
   queryStaffByName,
   updateStaff,
@@ -226,7 +225,7 @@ async function remove(row: StaffRow) {
 
 onMounted(async () => {
   try {
-    const [dep, rank] = await Promise.all([queryDepartments(), queryRanks()])
+    const [dep, rank] = await Promise.all([listDepartments(), listRanks()])
     departments.value = (dep.msg ?? []) as DeptRow[]
     ranks.value = (rank.msg ?? []) as RankRow[]
   } catch {

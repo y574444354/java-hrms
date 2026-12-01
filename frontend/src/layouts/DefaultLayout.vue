@@ -7,6 +7,14 @@
           <el-icon><User /></el-icon>
           <span>员工管理</span>
         </el-menu-item>
+        <el-menu-item index="/departments">
+          <el-icon><OfficeBuilding /></el-icon>
+          <span>部门管理</span>
+        </el-menu-item>
+        <el-menu-item index="/ranks">
+          <el-icon><Medal /></el-icon>
+          <span>职级管理</span>
+        </el-menu-item>
         <el-menu-item index="/attendance">
           <el-icon><Calendar /></el-icon>
           <span>考勤审批</span>
@@ -34,7 +42,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Calendar, User } from '@element-plus/icons-vue'
+import { Calendar, Medal, OfficeBuilding, User } from '@element-plus/icons-vue'
 
 import { useSession } from '../stores/session'
 

@@ -17,6 +17,8 @@ const router = createRouter({
       redirect: '/staff',
       children: [
         { path: 'staff', name: 'staff', component: () => import('../views/StaffList.vue') },
+        { path: 'departments', name: 'departments', component: () => import('../views/DepartmentList.vue') },
+        { path: 'ranks', name: 'ranks', component: () => import('../views/RankList.vue') },
         {
           path: 'attendance',
           name: 'attendance',
