@@ -6,6 +6,12 @@ import { defineConfig, devices } from '@playwright/test'
  * 后端由 scripts/start-backend.mjs 负责打包并启动，前端用 Vite 开发服务器。
  * 推荐用 pwsh scripts/e2e-web.ps1 跑，它会先清端口再执行。
  */
+// 浏览器来源三选一：
+//   默认                         本机 Chrome
+//   PW_CHANNEL=bundled           Playwright 自带 chromium（先 npx playwright install chromium）
+//   PW_EXECUTABLE=<chrome.exe>   直接指定可执行文件（内网下不动自带 chromium 时用）
+const executable = process.env.PW_EXECUTABLE
+
 export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,
@@ -16,8 +22,9 @@ export default defineConfig({
     baseURL: 'http://localhost:5173',
     trace: 'retain-on-failure',
     // 用本机 Chrome，省掉下载 Playwright 自带 chromium（约 150MB）。
-    // 想用自带 chromium：删掉 channel，并执行 npx playwright install chromium。
-    channel: 'chrome',
+    ...(executable
+      ? { launchOptions: { executablePath: executable } }
+      : { channel: process.env.PW_CHANNEL === 'bundled' ? undefined : process.env.PW_CHANNEL || 'chrome' }),
   },
   projects: [
     { name: 'setup', testMatch: /auth\.setup\.ts/ },

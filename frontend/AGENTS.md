@@ -19,10 +19,24 @@ npm run typecheck  # vue-tsc
 
 ```bash
 pwsh scripts/e2e-web.ps1        # 清端口 → 打包后端 → 起 Vite → 跑 Playwright
-npx playwright test e2e/staff.spec.ts   # 单个用例
+npx playwright test smoke       # 只跑冒烟（菜单 / 弹窗 / 员工全链路 / 17 列 / 登出 / normal 菜单）
+npx playwright test e2e/staff.spec.ts   # 单个文件
 ```
 
 登录态由 `e2e/auth.setup.ts` 生成一次（`e2e/.auth/user.json`），其它用例复用，不重复登录。
+
+浏览器来源（默认用本机 Chrome，省 150MB 下载）：
+
+| 环境变量 | 作用 |
+| --- | --- |
+| `PW_CHANNEL=bundled` | 用 Playwright 自带 chromium（先 `npx playwright install chromium`） |
+| `PW_EXECUTABLE=<chrome.exe 路径>` | 直接指定可执行文件；内网下不动自带 chromium 时，可指向 `%LOCALAPPDATA%\ms-playwright\chromium-*\chrome-win64\chrome.exe` |
+
+写用例时三个常踩的坑（`smoke.spec.ts` 里都有现成写法）：
+
+- **Element Plus 下拉**：关掉的上拉会淡出 ~200ms，期间 `getByRole('option').first()` 命中的是旧浮层，点击一直等。要用输入框的 `aria-controls` 找到本次打开的 listbox
+- **`.el-dialog`**：详情弹窗和表单弹窗会同时在 DOM 里，一律取 `.el-dialog:visible` 的最后一个
+- **`el-upload`**：外层容器也带 `role=button`，`getByRole('button')` 会命中两个，直接找内层 `button`
 
 ## 菜单
 
