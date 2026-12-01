@@ -92,5 +92,6 @@ pwsh scripts/check.ps1            # 护栏
 
 ## 5. 与 go-hrms 的对齐
 
-- 功能进度记在 `docs/port-ledger.json»，状态只有 `have it» / `missing» / `differs on purpose»。
+- 功能进度记在 `docs/port-ledger.json`，状态只有 `have it` / `missing` / `differs on purpose`。
+- 有意与 go 版不同的地方，必须同时写进 `docs/port-differences.md`，否则算 bug。
 - 行为不一致时：**先看 go 版怎么做的**；确认 go 版是 bug 才允许保留差异，并在代码注释里写明理由。
