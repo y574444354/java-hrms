@@ -9,7 +9,8 @@
       "endpoints": [],
       "flags": [],
       "lines": 110,
-      "status": "missing"
+      "status": "have it",
+      "note": "未知路径渲染 NotFound 页"
     },
     {
       "page": "admin_manage.html",
@@ -46,8 +47,8 @@
       ],
       "flags": [],
       "lines": 122,
-      "status": "missing",
-      "note": "列表已展示内容；独立的详情页未做"
+      "status": "merged",
+      "note": "并入通知管理「详情」弹窗"
     },
     {
       "page": "admin_notification_edit.html",
@@ -712,8 +713,8 @@
       ],
       "flags": [],
       "lines": 132,
-      "status": "missing",
-      "note": "列表已展示主要字段；独立的详情页未做"
+      "status": "merged",
+      "note": "并入招聘管理「详情」弹窗"
     },
     {
       "page": "recruitment_edit.html",

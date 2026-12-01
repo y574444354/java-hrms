@@ -26,6 +26,7 @@
         <el-table-column prop="notice_content" label="内容" min-width="220" show-overflow-tooltip />
         <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
+            <el-button link type="primary" @click="openDetail(row)">详情</el-button>
             <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
             <el-button link type="danger" @click="remove(row)">删除</el-button>
           </template>
@@ -43,6 +44,16 @@
         @size-change="reload"
       />
     </el-card>
+
+    <el-dialog v-model="detailVisible" :title="detail?.notice_title" width="600px">
+      <el-descriptions :column="1" border>
+        <el-descriptions-item label="类型">{{ detail?.type }}</el-descriptions-item>
+        <el-descriptions-item label="日期">{{ detail?.date }}</el-descriptions-item>
+        <el-descriptions-item label="内容">
+          <div class="detail-content">{{ detail?.notice_content }}</div>
+        </el-descriptions-item>
+      </el-descriptions>
+    </el-dialog>
 
     <el-dialog v-model="dialogVisible" :title="editing ? '编辑通知' : '新增通知'" width="600px">
       <el-form :model="form" label-width="90px">
@@ -91,6 +102,8 @@ const limit = ref(10)
 const keyword = ref('')
 const loading = ref(false)
 
+const detailVisible = ref(false)
+const detail = ref<NotificationRow | null>(null)
 const dialogVisible = ref(false)
 const editing = ref(false)
 const saving = ref(false)
@@ -129,6 +142,11 @@ function openCreate() {
   editing.value = false
   Object.assign(form, emptyForm())
   dialogVisible.value = true
+}
+
+function openDetail(row: NotificationRow) {
+  detail.value = row
+  detailVisible.value = true
 }
 
 function openEdit(row: NotificationRow) {

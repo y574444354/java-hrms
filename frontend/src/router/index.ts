@@ -38,7 +38,7 @@ const router = createRouter({
         // scaffold:routes
       ],
     },
-    { path: '/:pathMatch(.*)*', redirect: '/staff' },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../views/NotFound.vue') },
   ],
 })
 

@@ -25,6 +25,7 @@
         <el-table-column prop="email" label="投递邮箱" min-width="180" />
         <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
+            <el-button link type="primary" @click="openDetail(row)">详情</el-button>
             <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
             <el-button link type="danger" @click="remove(row)">删除</el-button>
           </template>
@@ -42,6 +43,18 @@
         @size-change="reload"
       />
     </el-card>
+
+    <el-dialog v-model="detailVisible" :title="detail?.job_name" width="640px">
+      <el-descriptions :column="2" border>
+        <el-descriptions-item label="类型">{{ detail?.job_type }}</el-descriptions-item>
+        <el-descriptions-item label="地点">{{ detail?.base_location }}</el-descriptions-item>
+        <el-descriptions-item label="薪资">{{ detail?.base_salary }}</el-descriptions-item>
+        <el-descriptions-item label="学历">{{ detail?.edu_level }}</el-descriptions-item>
+        <el-descriptions-item label="经验">{{ detail?.experience }}</el-descriptions-item>
+        <el-descriptions-item label="邮箱">{{ detail?.email }}</el-descriptions-item>
+      </el-descriptions>
+      <div class="detail-desc">{{ detail?.describe }}</div>
+    </el-dialog>
 
     <el-dialog v-model="dialogVisible" :title="editing ? '编辑职位' : '发布职位'" width="640px">
       <el-form :model="form" label-width="90px">
@@ -99,6 +112,8 @@ const limit = ref(10)
 const keyword = ref('')
 const loading = ref(false)
 
+const detailVisible = ref(false)
+const detail = ref<RecruitmentRow | null>(null)
 const dialogVisible = ref(false)
 const editing = ref(false)
 const saving = ref(false)
@@ -142,6 +157,11 @@ function openCreate() {
   editing.value = false
   Object.assign(form, emptyForm())
   dialogVisible.value = true
+}
+
+function openDetail(row: RecruitmentRow) {
+  detail.value = row
+  detailVisible.value = true
 }
 
 function openEdit(row: RecruitmentRow) {

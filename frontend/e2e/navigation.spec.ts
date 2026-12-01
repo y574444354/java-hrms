@@ -29,3 +29,8 @@ test.describe('十四个路由都能打开', () => {
     })
   }
 })
+
+test('未知路径显示 404 页', async ({ page }) => {
+  await page.goto('/no-such-page')
+  await expect(page.getByText('这个页面不存在')).toBeVisible()
+})

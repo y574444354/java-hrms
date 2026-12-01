@@ -25,3 +25,14 @@ body {
   color: #909399;
   font-size: 13px;
 }
+
+/* 详情弹窗正文 */
+.detail-desc,
+.detail-content {
+  white-space: pre-wrap;
+  color: #606266;
+}
+
+.detail-desc {
+  margin-top: 12px;
+}
