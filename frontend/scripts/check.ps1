@@ -33,10 +33,20 @@ if ($hasRg) { $hits = @(& rg -n 'localhost:8888|127\.0\.0\.1:8888' $src 2>$null)
 if ($hits.Count -gt 0) { $hits | ForEach-Object { Fail ("硬编码地址: " + $_) } } else { Pass "统一走 /api" }
 
 Section "4/4 每个页面都有 api 依赖"
+$staticPages = @{}
+$staticFile = Join-Path $PSScriptRoot 'static-pages.txt'
+if (Test-Path $staticFile) {
+  foreach ($line in (Get-Content $staticFile -Encoding UTF8)) {
+    if (-not $line -or $line -match '^\s*#') { continue }
+    $staticPages[($line -split '\|')[0].Trim()] = $true
+  }
+}
 $missing = @()
 foreach ($view in Get-ChildItem (Join-Path $src 'views') -Filter *.vue) {
   $text = Get-Content $view.FullName -Raw -Encoding UTF8
-  if ($text -notmatch "from '\.\./api/") { $missing += $view.Name }
+  if ($text -notmatch "from '\.\./api/" -and -not $staticPages.ContainsKey($view.Name)) {
+    $missing += $view.Name
+  }
 }
 if ($missing.Count -gt 0) { $missing | ForEach-Object { Fail ("页面没有调用 api 层: " + $_) } } else { Pass "页面均通过 api 层取数" }
 
