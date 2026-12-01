@@ -30,6 +30,8 @@ cd backend && pwsh scripts/mutation.ps1   # 变异测试（M6）
 
 ## 文档地图
 
+- `docs/verification.md` —— 迁移验证体系（观察面、M1–M6、已知差异）
+
 - `backend/docs/port-ledger.json` —— 后端 13 个模块的对齐台账
 - `backend/docs/views-audit.md` —— go 版 64 个页面的接口/权限审计
 - `frontend/docs/page-ledger.json` —— 64 个页面的移植进度（当前 3 个）

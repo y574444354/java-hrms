@@ -43,6 +43,10 @@ cd frontend && npm run new:page -- <Name> <id> <菜单名>
 
 两条命令生成可编译的前后端竖切片，不手抄。
 
+## 验证体系
+
+完整的验证方法与现状见 [docs/verification.md](docs/verification.md)。
+
 ## 规则
 
 - 全局约定：`AGENTS.md`
