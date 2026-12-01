@@ -51,6 +51,10 @@ public interface StaffMapper extends BaseMapper<Staff> {
                   @Param("name") String name,
                   @Param("depName") String depName);
 
+    /** 紧急通知要逐个员工发短信，这里只取手机号。 */
+    @Select("select phone from staff where deleted_at is null and phone is not null")
+    java.util.List<Long> selectPhones();
+
     /** 按工号取姓名，用于领导姓名回填；查不到返回 null。 */
     @Select("select staff_name from staff where staff_id = #{staffId} and deleted_at is null limit 1")
     String selectNameById(@Param("staffId") String staffId);

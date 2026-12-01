@@ -10,7 +10,9 @@ import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.hrms.dto.NotificationDTO;
 import com.hrms.dto.NotificationEditDTO;
 import com.hrms.entity.Notification;
+import com.hrms.common.SmsSender;
 import com.hrms.mapper.NotificationMapper;
+import com.hrms.mapper.StaffMapper;
 
 import org.springframework.stereotype.Service;
 
@@ -19,9 +21,13 @@ import org.springframework.stereotype.Service;
 public class NotificationService {
 
     private final NotificationMapper notificationMapper;
+    private final StaffMapper staffMapper;
+    private final SmsSender smsSender;
 
-    public NotificationService(NotificationMapper notificationMapper) {
+    public NotificationService(NotificationMapper notificationMapper, StaffMapper staffMapper, SmsSender smsSender) {
         this.notificationMapper = notificationMapper;
+        this.staffMapper = staffMapper;
+        this.smsSender = smsSender;
     }
 
     public void create(NotificationDTO dto) {
@@ -32,7 +38,11 @@ public class NotificationService {
         notification.setType(dto.getType());
         notification.setDate(parseDate(dto.getDate()));
         notificationMapper.insert(notification);
-        // go 版在这里对「紧急通知」逐个员工发短信；短信通道未移植，见 port-ledger
+        if ("紧急通知".equals(notification.getType())) {
+            for (Long phone : staffMapper.selectPhones()) {
+                smsSender.send("notice", String.valueOf(phone), notification.getNoticeTitle());
+            }
+        }
     }
 
     public void update(NotificationEditDTO dto) {

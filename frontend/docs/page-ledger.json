@@ -842,8 +842,8 @@
       ],
       "flags": [],
       "lines": 118,
-      "status": "missing",
-      "note": "后端无对应接口（go 版的创建/编辑已注释），暂不实现"
+      "status": "differs on purpose",
+      "note": "不提供手工增改发放记录；改套账后重新审批会重算（go 版这两个接口本就注释掉了）"
     },
     {
       "page": "salary_record_detail_edit.html",
@@ -854,8 +854,8 @@
       ],
       "flags": [],
       "lines": 129,
-      "status": "missing",
-      "note": "后端无对应接口（go 版的创建/编辑已注释），暂不实现"
+      "status": "differs on purpose",
+      "note": "不提供手工增改发放记录；改套账后重新审批会重算（go 版这两个接口本就注释掉了）"
     },
     {
       "page": "staff_add.html",

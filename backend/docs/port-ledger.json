@@ -108,14 +108,15 @@
       "id": "notification-sms",
       "name": "紧急通知短信",
       "go": "service/notification.go: sendNoticeMsg",
-      "status": "missing"
+      "status": "differs on purpose",
+      "note": "走 SmsSender 日志桩（手机号脱敏），接真实通道时替换 Bean"
     },
     {
       "id": "example-exam",
-      "name": "考试 xlsx 出题解析",
+      "name": "考试出题解析（xlsx）",
       "go": "service/example.go: ParseExampleContent / RenderExample",
-      "status": "missing",
-      "note": "作答页与判分已移植；xlsx 上传解析未移植，题目内容改为 JSON 粘贴"
+      "status": "have it",
+      "note": "上传 xlsx 解析题干/选项/答案；作答与判分见 example-score"
     },
     {
       "id": "example-score",

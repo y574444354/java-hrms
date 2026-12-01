@@ -1,9 +1,21 @@
 package com.hrms.e2e;
 
+import java.io.ByteArrayOutputStream;
 import java.util.HashMap;
 import java.util.Map;
 
 import com.fasterxml.jackson.databind.JsonNode;
+
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
@@ -16,6 +28,55 @@ class ExamE2ETest extends BaseE2E {
             "{\"num\":1,\"title\":\"1+1=?\",\"items\":[\"1\",\"2\",\"3\"],\"ans\":\"2\"}," +
             "{\"num\":2,\"title\":\"2+2=?\",\"items\":[\"3\",\"4\"],\"ans\":\"4\"}" +
             "]";
+
+    @Test
+    @DisplayName("上传 xlsx 能解析出题目")
+    void parseExcel() throws Exception {
+        byte[] xlsx = buildWorkbook();
+
+        MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
+        form.add("example_excel", new ByteArrayResource(xlsx) {
+            @Override
+            public String getFilename() {
+                return "questions.xlsx";
+            }
+        });
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+        ResponseEntity<String> response = rest.postForEntity("/example/parse_example_content",
+                new HttpEntity<>(form, headers), String.class);
+        JsonNode node = parse(response);
+        assertStatus(OK, node);
+        Assertions.assertEquals(2, node.path("msg").size());
+        Assertions.assertEquals("1+1=?", node.path("msg").get(0).path("title").asText());
+    }
+
+    private byte[] buildWorkbook() throws Exception {
+        try (XSSFWorkbook workbook = new XSSFWorkbook(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            Sheet sheet = workbook.createSheet("questions");
+            Row header = sheet.createRow(0);
+            header.createCell(0).setCellValue("题干");
+            header.createCell(1).setCellValue("选项A");
+            header.createCell(2).setCellValue("选项B");
+            header.createCell(3).setCellValue("答案");
+
+            Row first = sheet.createRow(1);
+            first.createCell(0).setCellValue("1+1=?");
+            first.createCell(1).setCellValue("1");
+            first.createCell(2).setCellValue("2");
+            first.createCell(3).setCellValue("2");
+
+            Row second = sheet.createRow(2);
+            second.createCell(0).setCellValue("2+2=?");
+            second.createCell(1).setCellValue("3");
+            second.createCell(2).setCellValue("4");
+            second.createCell(3).setCellValue("4");
+
+            workbook.write(out);
+            return out.toByteArray();
+        }
+    }
 
     @Test
     @DisplayName("作答两题对一题得 50 分，成绩可按工号查到")

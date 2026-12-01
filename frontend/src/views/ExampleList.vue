@@ -56,6 +56,12 @@
           <el-input v-model="form.describe" />
         </el-form-item>
         <el-form-item label="题目内容">
+          <div class="upload-row">
+            <el-upload :auto-upload="false" :show-file-list="false" accept=".xlsx" :on-change="onFile">
+              <el-button>上传 xlsx 题库</el-button>
+            </el-upload>
+            <span v-if="parsedCount > 0" class="hint">已解析 {{ parsedCount }} 题</span>
+          </div>
           <el-input
             v-model="form.content"
             type="textarea"
@@ -82,6 +88,7 @@ import {
   createExample,
   deleteExample,
   listExamples,
+  parseExampleFile,
   searchExamples,
   updateExample,
   type ExampleRow,
@@ -98,6 +105,7 @@ const loading = ref(false)
 const dialogVisible = ref(false)
 const editing = ref(false)
 const saving = ref(false)
+const parsedCount = ref(0)
 const form = reactive<Partial<ExampleRow>>({})
 
 function emptyForm(): Partial<ExampleRow> {
@@ -128,14 +136,31 @@ function take(row: ExampleRow) {
   router.push('/exams/' + row.id + '/take')
 }
 
+async function onFile(file: { raw?: File }) {
+  if (!file.raw) {
+    return
+  }
+  try {
+    const result = await parseExampleFile(file.raw)
+    const items = result.msg ?? []
+    form.content = JSON.stringify(items, null, 2)
+    parsedCount.value = items.length
+    ElMessage.success('已解析 ' + items.length + ' 题')
+  } catch (e) {
+    ElMessage.error(e instanceof ApiError ? e.message : '解析失败')
+  }
+}
+
 function openCreate() {
   editing.value = false
+  parsedCount.value = 0
   Object.assign(form, emptyForm())
   dialogVisible.value = true
 }
 
 function openEdit(row: ExampleRow) {
   editing.value = true
+  parsedCount.value = 0
   Object.assign(form, emptyForm(), row)
   dialogVisible.value = true
 }
