@@ -22,6 +22,8 @@ const router = createRouter({
         { path: 'notifications', name: 'notifications', component: () => import('../views/NotificationList.vue') },
         { path: 'recruitments', name: 'recruitments', component: () => import('../views/RecruitmentList.vue') },
         { path: 'candidates', name: 'candidates', component: () => import('../views/CandidateList.vue') },
+        { path: 'salaries', name: 'salaries', component: () => import('../views/SalaryList.vue') },
+        { path: 'salary-records', name: 'salary-records', component: () => import('../views/SalaryRecordList.vue') },
         {
           path: 'attendance',
           name: 'attendance',

@@ -552,7 +552,7 @@
         "update"
       ],
       "lines": 284,
-      "status": "missing"
+      "status": "have it"
     },
     {
       "page": "normal_salary_history_manage.html",
@@ -569,7 +569,7 @@
         "update"
       ],
       "lines": 295,
-      "status": "missing"
+      "status": "have it"
     },
     {
       "page": "normal_staff_edit.html",
@@ -730,7 +730,8 @@
       ],
       "flags": [],
       "lines": 136,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗"
     },
     {
       "page": "salary_detail_edit.html",
@@ -741,7 +742,8 @@
       ],
       "flags": [],
       "lines": 142,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗"
     },
     {
       "page": "salary_detail_manage.html",
@@ -758,7 +760,7 @@
         "update"
       ],
       "lines": 270,
-      "status": "missing"
+      "status": "have it"
     },
     {
       "page": "salary_giving_detail.html",
@@ -769,7 +771,8 @@
       ],
       "flags": [],
       "lines": 190,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入管理页的弹窗"
     },
     {
       "page": "salary_giving_manage.html",
@@ -787,7 +790,7 @@
         "update"
       ],
       "lines": 331,
-      "status": "missing"
+      "status": "have it"
     },
     {
       "page": "salary_history_manage.html",
@@ -804,7 +807,7 @@
         "update"
       ],
       "lines": 281,
-      "status": "missing"
+      "status": "have it"
     },
     {
       "page": "salary_record_detail_add.html",
@@ -815,7 +818,8 @@
       ],
       "flags": [],
       "lines": 118,
-      "status": "missing"
+      "status": "missing",
+      "note": "后端无对应接口（go 版的创建/编辑已注释），暂不实现"
     },
     {
       "page": "salary_record_detail_edit.html",
@@ -826,7 +830,8 @@
       ],
       "flags": [],
       "lines": 129,
-      "status": "missing"
+      "status": "missing",
+      "note": "后端无对应接口（go 版的创建/编辑已注释），暂不实现"
     },
     {
       "page": "staff_add.html",

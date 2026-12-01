@@ -27,6 +27,14 @@
           <el-icon><UserFilled /></el-icon>
           <span>候选人管理</span>
         </el-menu-item>
+        <el-menu-item index="/salaries">
+          <el-icon><Money /></el-icon>
+          <span>薪资管理</span>
+        </el-menu-item>
+        <el-menu-item index="/salary-records">
+          <el-icon><Wallet /></el-icon>
+          <span>薪资发放</span>
+        </el-menu-item>
         <el-menu-item index="/attendance">
           <el-icon><Calendar /></el-icon>
           <span>考勤审批</span>
@@ -54,7 +62,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Bell, Briefcase, Calendar, Medal, OfficeBuilding, User, UserFilled } from '@element-plus/icons-vue'
+import { Bell, Briefcase, Calendar, Medal, Money, OfficeBuilding, User, UserFilled, Wallet } from '@element-plus/icons-vue'
 
 import { useSession } from '../stores/session'
 
