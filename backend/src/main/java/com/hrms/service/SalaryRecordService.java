@@ -14,9 +14,11 @@ import org.springframework.stereotype.Service;
 public class SalaryRecordService {
 
     private final SalaryRecordMapper salaryRecordMapper;
+    private final MessageService messageService;
 
-    public SalaryRecordService(SalaryRecordMapper salaryRecordMapper) {
+    public SalaryRecordService(SalaryRecordMapper salaryRecordMapper, MessageService messageService) {
         this.salaryRecordMapper = salaryRecordMapper;
+        this.messageService = messageService;
     }
 
     /** /salary_record/query/{staff_id}：全部发放记录。 */
@@ -34,11 +36,16 @@ public class SalaryRecordService {
         return salaryRecordMapper.countPaidById(id) != 0;
     }
 
-    /** 发放：is_pay=2。短信通知未移植。 */
+    /** 发放：is_pay=2，并给该员工发一条站内消息（替代 go 版短信）。 */
     public void pay(Long id) {
         salaryRecordMapper.update(null, new UpdateWrapper<SalaryRecord>()
                 .set("is_pay", 2)
                 .eq("id", id));
+        SalaryRecord record = salaryRecordMapper.selectById(id);
+        if (record != null) {
+            messageService.send(record.getStaffId(), "薪资已发放",
+                    record.getSalaryDate() + " 的薪资已发放，实发 " + record.getTotal() + " 元", "salary");
+        }
     }
 
     private PageResult<SalaryRecord> page(String staffId, boolean paidOnly, Integer page, Integer limit) {

@@ -47,7 +47,7 @@
       "name": "薪资",
       "go": "handler/salary.go",
       "status": "have it",
-      "note": "套账增删改查（同员工唯一）+ 发放记录查询/发放；短信未移植"
+      "note": "套账增删改查（同员工唯一）+ 发放记录查询/发放；发放会给员工发站内消息"
     },
     {
       "id": "recruitment",

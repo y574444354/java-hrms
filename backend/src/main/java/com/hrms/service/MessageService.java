@@ -40,6 +40,18 @@ public class MessageService {
         return staffIds.size();
     }
 
+    /** 给单个员工发一条。 */
+    public void send(String staffId, String title, String content, String type) {
+        Message message = new Message();
+        message.setStaffId(staffId);
+        message.setTitle(title);
+        message.setContent(content);
+        message.setType(type);
+        message.setIsRead(0);
+        message.setCreatedAt(LocalDateTime.now());
+        messageMapper.insert(message);
+    }
+
     public PageResult<Message> query(String staffId, boolean unreadOnly, Integer page, Integer limit) {
         List<Message> rows = messageMapper.page(staffId, unreadOnly, PageQuery.offset(page, limit), PageQuery.limit(page, limit));
         return PageResult.emptyAs2000(rows, messageMapper.total(staffId, unreadOnly));
