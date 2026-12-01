@@ -64,6 +64,30 @@
             <el-option v-for="r in ranks" :key="r.rank_id" :label="r.rank_name" :value="r.rank_id" />
           </el-select>
         </el-form-item>
+        <el-form-item label="上级工号">
+          <el-input v-model="form.leader_staff_id" placeholder="可留空" />
+        </el-form-item>
+        <el-form-item label="性别">
+          <el-radio-group v-model="form.sex_str">
+            <el-radio value="男">男</el-radio>
+            <el-radio value="女">女</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="民族" required>
+          <el-input v-model="form.nation" />
+        </el-form-item>
+        <el-form-item label="毕业院校" required>
+          <el-input v-model="form.school" />
+        </el-form-item>
+        <el-form-item label="专业" required>
+          <el-input v-model="form.major" />
+        </el-form-item>
+        <el-form-item label="学历" required>
+          <el-input v-model="form.edu_level" />
+        </el-form-item>
+        <el-form-item label="银行卡号" required>
+          <el-input v-model="form.card_num" />
+        </el-form-item>
         <el-form-item label="基本工资">
           <el-input-number v-model="form.base_salary" :min="0" :step="1000" />
         </el-form-item>
@@ -150,11 +174,11 @@ function emptyForm() {
     entry_date_str: new Date().toISOString().slice(0, 10),
     sex_str: '男',
     nation: '汉',
-    school: '未填写',
-    major: '未填写',
+    school: '',
+    major: '',
     edu_level: '本科',
-    card_num: '6222000000000000',
-    leader_staff_id: 'admin',
+    card_num: '',
+    leader_staff_id: '',
   }
 }
 
@@ -196,8 +220,12 @@ function openEdit(row: StaffRow) {
 }
 
 async function submit() {
-  if (!form.staff_name || !form.identity_num || !form.dep_id || !form.rank_id) {
-    ElMessage.warning('姓名、身份证、部门、职级为必填')
+  if (!form.staff_name || !form.identity_num || !form.dep_id || !form.rank_id || !form.email) {
+    ElMessage.warning('姓名、身份证、部门、职级、邮箱为必填')
+    return
+  }
+  if (!form.nation || !form.school || !form.major || !form.edu_level || !form.card_num) {
+    ElMessage.warning('民族、院校、专业、学历、银行卡号为必填')
     return
   }
   saving.value = true

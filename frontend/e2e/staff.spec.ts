@@ -16,6 +16,9 @@ test('新增员工后能搜到', async ({ page }) => {
   await field(dialog, '姓名').locator('input').fill(name)
   await field(dialog, '身份证').locator('input').fill(identity)
   await field(dialog, '邮箱').locator('input').fill('e2e' + Date.now() + '@example.com')
+  await field(dialog, '毕业院校').locator('input').fill('示例大学')
+  await field(dialog, '专业').locator('input').fill('软件工程')
+  await field(dialog, '银行卡号').locator('input').fill('6222000000000000')
 
   // Element Plus 的下拉要点击外层 wrapper，命中内部 input 会被浮层挡住
   await field(dialog, '部门').locator('.el-select__wrapper').click()

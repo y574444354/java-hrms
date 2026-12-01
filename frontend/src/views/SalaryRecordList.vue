@@ -15,10 +15,29 @@
         <el-table-column prop="staff_id" label="工号" width="100" />
         <el-table-column prop="salary_date" label="月份" width="100" />
         <el-table-column prop="base" label="基本工资" width="100" />
-        <el-table-column prop="overtime" label="加班" width="90" />
+        <el-table-column prop="subsidy" label="住房补贴" width="100" />
         <el-table-column prop="bonus" label="绩效" width="90" />
-        <el-table-column prop="tax" label="个税" width="100" />
-        <el-table-column prop="total" label="实发" width="110" />
+        <el-table-column prop="commission" label="提成" width="90" />
+        <el-table-column prop="other" label="其他" width="90" />
+        <el-table-column prop="overtime" label="加班" width="90" />
+        <el-table-column label="养老保险" width="100">
+          <template #default="{ row }">{{ money(row.pension_insurance) }}</template>
+        </el-table-column>
+        <el-table-column label="失业保险" width="100">
+          <template #default="{ row }">{{ money(row.unemployment_insurance) }}</template>
+        </el-table-column>
+        <el-table-column label="医疗保险" width="100">
+          <template #default="{ row }">{{ money(row.medical_insurance) }}</template>
+        </el-table-column>
+        <el-table-column label="公积金" width="100">
+          <template #default="{ row }">{{ money(row.housing_fund) }}</template>
+        </el-table-column>
+        <el-table-column label="个税" width="100">
+          <template #default="{ row }">{{ money(row.tax) }}</template>
+        </el-table-column>
+        <el-table-column label="税后实发" width="110">
+          <template #default="{ row }">{{ money(row.total) }}</template>
+        </el-table-column>
         <el-table-column label="状态" width="100">
           <template #default="{ row }">
             <el-tag :type="row.is_pay === 2 ? 'success' : 'warning'" size="small">
@@ -62,6 +81,11 @@ const limit = ref(10)
 const route = useRoute()
 const scope = ref<'all' | 'paid'>(route.query.scope === 'paid' ? 'paid' : 'all')
 const loading = ref(false)
+
+/** 金额统一保留两位，避免 862.0000000001 这种尾巴 */
+function money(value: number | undefined) {
+  return Number(value ?? 0).toFixed(2)
+}
 
 async function load() {
   loading.value = true
