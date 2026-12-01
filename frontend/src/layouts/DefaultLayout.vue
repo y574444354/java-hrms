@@ -15,6 +15,14 @@
           <el-icon><Medal /></el-icon>
           <span>职级管理</span>
         </el-menu-item>
+        <el-menu-item index="/notifications">
+          <el-icon><Bell /></el-icon>
+          <span>通知管理</span>
+        </el-menu-item>
+        <el-menu-item index="/recruitments">
+          <el-icon><Briefcase /></el-icon>
+          <span>招聘管理</span>
+        </el-menu-item>
         <el-menu-item index="/attendance">
           <el-icon><Calendar /></el-icon>
           <span>考勤审批</span>
@@ -42,7 +50,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Calendar, Medal, OfficeBuilding, User } from '@element-plus/icons-vue'
+import { Bell, Briefcase, Calendar, Medal, OfficeBuilding, User } from '@element-plus/icons-vue'
 
 import { useSession } from '../stores/session'
 
