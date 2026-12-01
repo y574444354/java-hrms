@@ -24,7 +24,7 @@ public class SalaryRecordController {
     public ApiResult<Object> query(@PathVariable(value = "staffId", required = false) String staffId,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
-        SalaryRecordService.Page result = salaryRecordService.query(staffId, page, limit);
+        var result = salaryRecordService.query(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 
@@ -32,7 +32,7 @@ public class SalaryRecordController {
     public ApiResult<Object> history(@PathVariable("staffId") String staffId,
                                      @RequestParam(value = "page", required = false) Integer page,
                                      @RequestParam(value = "limit", required = false) Integer limit) {
-        SalaryRecordService.Page result = salaryRecordService.history(staffId, page, limit);
+        var result = salaryRecordService.history(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 

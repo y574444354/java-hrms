@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
+import com.hrms.common.PageResult;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.hrms.dto.ExampleCreateDTO;
 import com.hrms.dto.ExampleEditDTO;
@@ -20,9 +21,6 @@ public class ExampleService {
 
     public ExampleService(ExampleMapper exampleMapper) {
         this.exampleMapper = exampleMapper;
-    }
-
-    public record Page(int code, long total, List<Example> rows) {
     }
 
     public void create(ExampleCreateDTO dto) {
@@ -51,7 +49,7 @@ public class ExampleService {
                 .eq("example_id", exampleId));
     }
 
-    public Page query(String name, Integer page, Integer limit) {
+    public PageResult<Example> query(String name, Integer page, Integer limit) {
         String filter = ("all".equals(name) || name == null || name.isBlank()) ? null : name;
         Integer offset = null;
         Integer size = null;
@@ -60,6 +58,6 @@ public class ExampleService {
             size = limit;
         }
         List<Example> rows = exampleMapper.page(filter, offset, size);
-        return new Page(2000, exampleMapper.total(filter), rows);
+        return PageResult.emptyAs2000(rows, exampleMapper.total(filter));
     }
 }

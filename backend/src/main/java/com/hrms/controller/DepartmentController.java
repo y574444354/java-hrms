@@ -49,7 +49,7 @@ public class DepartmentController {
     public ApiResult<Object> query(@PathVariable(value = "depId", required = false) String depId,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
-        DepartmentService.Page result = departmentService.query(depId, page, limit);
+        var result = departmentService.query(depId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 }

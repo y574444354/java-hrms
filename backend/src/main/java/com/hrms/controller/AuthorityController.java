@@ -43,7 +43,7 @@ public class AuthorityController {
     public ApiResult<Object> queryByUserType(@PathVariable("userType") String userType,
                                              @RequestParam(value = "page", required = false) Integer page,
                                              @RequestParam(value = "limit", required = false) Integer limit) {
-        AuthorityService.Page result = authorityService.listByUserType(userType, page, limit);
+        var result = authorityService.listByUserType(userType, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 

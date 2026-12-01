@@ -49,7 +49,7 @@ public class RankController {
     public ApiResult<Object> query(@PathVariable(value = "rankId", required = false) String rankId,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
-        RankService.Page result = rankService.query(rankId, page, limit);
+        var result = rankService.query(rankId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 }

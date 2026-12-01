@@ -15,6 +15,15 @@ npm run build      # 产物在 dist/
 npm run typecheck  # vue-tsc
 ```
 
+## 前端 e2e
+
+```bash
+pwsh scripts/e2e-web.ps1        # 清端口 → 打包后端 → 起 Vite → 跑 Playwright
+npx playwright test e2e/staff.spec.ts   # 单个用例
+```
+
+登录态由 `e2e/auth.setup.ts` 生成一次（`e2e/.auth/user.json`），其它用例复用，不重复登录。
+
 ## 规则
 
 - **只用 `src/api/*` 里的封装**，不要在组件里直接写 axios 或拼 URL。

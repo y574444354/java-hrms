@@ -49,7 +49,7 @@ public class AttendanceController {
     public ApiResult<Object> query(@PathVariable(value = "staffId", required = false) String staffId,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
-        AttendanceService.Page result = attendanceService.query(staffId, page, limit);
+        var result = attendanceService.query(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 
@@ -58,7 +58,7 @@ public class AttendanceController {
     public ApiResult<Object> history(@PathVariable("staffId") String staffId,
                                      @RequestParam(value = "page", required = false) Integer page,
                                      @RequestParam(value = "limit", required = false) Integer limit) {
-        AttendanceService.Page result = attendanceService.history(staffId, page, limit);
+        var result = attendanceService.history(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 
@@ -66,7 +66,7 @@ public class AttendanceController {
     public ApiResult<Object> historyByName(@PathVariable("staffName") String staffName,
                                            @RequestParam(value = "page", required = false) Integer page,
                                            @RequestParam(value = "limit", required = false) Integer limit) {
-        AttendanceService.Page result = attendanceService.historyByName(staffName, page, limit);
+        var result = attendanceService.historyByName(staffName, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 
@@ -77,7 +77,7 @@ public class AttendanceController {
 
     @GetMapping("/approve/query/{leaderStaffId}")
     public ApiResult<Object> pendingForLeader(@PathVariable("leaderStaffId") String leaderStaffId) {
-        AttendanceService.Page result = attendanceService.pendingForLeader(leaderStaffId);
+        var result = attendanceService.pendingForLeader(leaderStaffId);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 

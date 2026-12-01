@@ -2,6 +2,7 @@ package com.hrms.service;
 
 import java.util.List;
 
+import com.hrms.common.PageResult;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.hrms.dto.AddAuthorityDetailDTO;
 import com.hrms.dto.GetAuthorityDetailDTO;
@@ -25,10 +26,6 @@ public class AuthorityService {
         this.accountMapper = accountMapper;
     }
 
-    /** 列表结果：与 go 版一致，空列表也返回 2000。 */
-    public record Page(int code, long total, List<AuthorityDetail> rows) {
-    }
-
     public void add(AddAuthorityDetailDTO dto) {
         AuthorityDetail detail = new AuthorityDetail();
         detail.setUserType(dto.getUserType());
@@ -50,7 +47,7 @@ public class AuthorityService {
         return content == null ? "" : content;
     }
 
-    public Page listByUserType(String userType, Integer page, Integer limit) {
+    public PageResult<AuthorityDetail> listByUserType(String userType, Integer page, Integer limit) {
         Integer offset = null;
         Integer size = null;
         if (page != null && limit != null) {
@@ -58,7 +55,7 @@ public class AuthorityService {
             size = limit;
         }
         List<AuthorityDetail> rows = detailMapper.page(userType, offset, size);
-        return new Page(2000, detailMapper.total(userType), rows);
+        return PageResult.emptyAs2000(rows, detailMapper.total(userType));
     }
 
     /** 把员工设为系统管理员（user_type=sys）。 */

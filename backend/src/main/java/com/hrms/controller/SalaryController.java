@@ -49,7 +49,7 @@ public class SalaryController {
     public ApiResult<Object> query(@PathVariable(value = "staffId", required = false) String staffId,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
-        SalaryService.Page result = salaryService.query(staffId, page, limit);
+        var result = salaryService.query(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 }

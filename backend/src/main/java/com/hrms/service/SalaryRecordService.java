@@ -2,6 +2,7 @@ package com.hrms.service;
 
 import java.util.List;
 
+import com.hrms.common.PageResult;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.hrms.entity.SalaryRecord;
 import com.hrms.mapper.SalaryRecordMapper;
@@ -18,16 +19,13 @@ public class SalaryRecordService {
         this.salaryRecordMapper = salaryRecordMapper;
     }
 
-    public record Page(int code, long total, List<SalaryRecord> rows) {
-    }
-
     /** /salary_record/query/{staff_id}：全部发放记录。 */
-    public Page query(String staffId, Integer page, Integer limit) {
+    public PageResult<SalaryRecord> query(String staffId, Integer page, Integer limit) {
         return page(staffId, false, page, limit);
     }
 
     /** /salary_record/query_history/{staff_id}：只查已发放（is_pay=2）。 */
-    public Page history(String staffId, Integer page, Integer limit) {
+    public PageResult<SalaryRecord> history(String staffId, Integer page, Integer limit) {
         return page(staffId, true, page, limit);
     }
 
@@ -43,7 +41,7 @@ public class SalaryRecordService {
                 .eq("id", id));
     }
 
-    private Page page(String staffId, boolean paidOnly, Integer page, Integer limit) {
+    private PageResult<SalaryRecord> page(String staffId, boolean paidOnly, Integer page, Integer limit) {
         String filter = ("all".equals(staffId) || staffId == null || staffId.isBlank()) ? null : staffId;
         Integer offset = null;
         Integer size = null;
@@ -52,6 +50,6 @@ public class SalaryRecordService {
             size = limit;
         }
         List<SalaryRecord> rows = salaryRecordMapper.page(filter, paidOnly, offset, size);
-        return new Page(2000, salaryRecordMapper.total(filter, paidOnly), rows);
+        return PageResult.emptyAs2000(rows, salaryRecordMapper.total(filter, paidOnly));
     }
 }

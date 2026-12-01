@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.hrms.common.PageResult;
 import com.hrms.common.DuplicateException;
 import com.hrms.dto.RankCreateDTO;
 import com.hrms.dto.RankEditDTO;
@@ -21,10 +22,6 @@ public class RankService {
 
     public RankService(RankMapper rankMapper) {
         this.rankMapper = rankMapper;
-    }
-
-    /** 列表结果：空结果按 go 版约定给 2001。 */
-    public record Page(int code, long total, List<Rank> rows) {
     }
 
     public Rank create(RankCreateDTO dto) {
@@ -60,7 +57,7 @@ public class RankService {
     }
 
     /** /rank/query 与 /rank/query/{rank_id}：all 走列表，其它按 ID 精确查。 */
-    public Page query(String rankId, Integer page, Integer limit) {
+    public PageResult<Rank> query(String rankId, Integer page, Integer limit) {
         if ("all".equals(rankId)) {
             Integer offset = null;
             Integer size = null;
@@ -69,10 +66,10 @@ public class RankService {
                 size = limit;
             }
             List<Rank> rows = rankMapper.page(null, offset, size);
-            return new Page(rows.isEmpty() ? 2001 : 2000, rankMapper.total(null), rows);
+            return PageResult.emptyAs2001(rows, rankMapper.total(null));
         }
         List<Rank> rows = rankMapper.page(rankId == null ? "" : rankId, null, null);
-        return new Page(rows.isEmpty() ? 2001 : 2000, rows.size(), rows);
+        return PageResult.emptyAs2001(rows, rows.size());
     }
 
     private boolean containsChinese(String str) {

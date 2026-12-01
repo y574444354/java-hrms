@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
+import com.hrms.common.PageResult;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.hrms.dto.RecruitmentCreateDTO;
 import com.hrms.dto.RecruitmentEditDTO;
@@ -20,9 +21,6 @@ public class RecruitmentService {
 
     public RecruitmentService(RecruitmentMapper recruitmentMapper) {
         this.recruitmentMapper = recruitmentMapper;
-    }
-
-    public record Page(int code, long total, List<Recruitment> rows) {
     }
 
     public void create(RecruitmentCreateDTO dto) {
@@ -58,7 +56,7 @@ public class RecruitmentService {
                 .eq("recruitment_id", recruitmentId));
     }
 
-    public Page query(String jobName, Integer page, Integer limit) {
+    public PageResult<Recruitment> query(String jobName, Integer page, Integer limit) {
         String filter = ("all".equals(jobName) || jobName == null || jobName.isBlank()) ? null : jobName;
         Integer offset = null;
         Integer size = null;
@@ -67,6 +65,6 @@ public class RecruitmentService {
             size = limit;
         }
         List<Recruitment> rows = recruitmentMapper.page(filter, offset, size);
-        return new Page(2000, recruitmentMapper.total(filter), rows);
+        return PageResult.emptyAs2000(rows, recruitmentMapper.total(filter));
     }
 }

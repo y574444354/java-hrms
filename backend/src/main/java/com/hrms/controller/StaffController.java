@@ -51,7 +51,7 @@ public class StaffController {
     public ApiResult<Object> query(@PathVariable(value = "staffId", required = false) String staffId,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
-        StaffService.StaffPage result = staffService.query(staffId, page, limit);
+        var result = staffService.query(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 
@@ -59,7 +59,7 @@ public class StaffController {
     public ApiResult<Object> queryByName(@PathVariable("staffName") String staffName,
                                          @RequestParam(value = "page", required = false) Integer page,
                                          @RequestParam(value = "limit", required = false) Integer limit) {
-        StaffService.StaffPage result = staffService.queryByName(staffName, page, limit);
+        var result = staffService.queryByName(staffName, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 
@@ -67,13 +67,13 @@ public class StaffController {
     public ApiResult<Object> queryByDep(@PathVariable("depName") String depName,
                                         @RequestParam(value = "page", required = false) Integer page,
                                         @RequestParam(value = "limit", required = false) Integer limit) {
-        StaffService.StaffPage result = staffService.queryByDep(depName, page, limit);
+        var result = staffService.queryByDep(depName, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 
     @GetMapping("/query_by_staff_id/{staffId}")
     public ApiResult<Object> queryByStaffId(@PathVariable("staffId") String staffId) {
-        StaffService.StaffPage result = staffService.queryByStaffId(staffId);
+        var result = staffService.queryByStaffId(staffId);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 }

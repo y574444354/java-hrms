@@ -49,7 +49,7 @@ public class ExampleController {
     public ApiResult<Object> query(@PathVariable(value = "name", required = false) String name,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
-        ExampleService.Page result = exampleService.query(name, page, limit);
+        var result = exampleService.query(name, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 }

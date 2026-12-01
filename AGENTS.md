@@ -23,6 +23,7 @@
 cd backend  && pwsh scripts/check.ps1     # 每次提交前，秒级
 cd backend  && pwsh scripts/e2e.ps1       # 改接口行为时
 cd frontend && npm run build              # 改前端时
+pwsh scripts/e2e-web.ps1                  # 前端 e2e（真浏览器 + 真后端）
 ```
 
 ## 文档地图

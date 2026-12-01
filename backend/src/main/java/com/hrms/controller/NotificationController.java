@@ -49,7 +49,7 @@ public class NotificationController {
     public ApiResult<Object> query(@PathVariable(value = "noticeTitle", required = false) String noticeTitle,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
-        NotificationService.Page result = notificationService.query(noticeTitle, page, limit);
+        var result = notificationService.query(noticeTitle, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 }

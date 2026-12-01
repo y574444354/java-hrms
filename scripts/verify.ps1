@@ -1,7 +1,7 @@
 ﻿# 仓库总验证：后端编译级护栏 + 前端类型/边界护栏（-E2E 时加跑后端 e2e）
 # 用法: pwsh scripts/verify.ps1 [-E2E]
 
-param([switch]$E2E)
+param([switch]$E2E, [switch]$Web)
 
 $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
@@ -25,8 +25,14 @@ if ($E2E) {
   Pop-Location
 }
 
+$webCode = 0
+if ($Web) {
+  & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'scripts/e2e-web.ps1')
+  $webCode = $LASTEXITCODE
+}
+
 Write-Host ""
-if ($backend -eq 0 -and $frontend -eq 0 -and $e2eCode -eq 0) {
+if ($backend -eq 0 -and $frontend -eq 0 -and $e2eCode -eq 0 -and $webCode -eq 0) {
   Write-Host "全部通过。" -ForegroundColor Green
   exit 0
 }

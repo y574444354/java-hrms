@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.hrms.common.PageResult;
 import com.hrms.common.BizException;
 import com.hrms.common.QueryFailException;
 import com.hrms.dto.CandidateCreateDTO;
@@ -22,9 +23,6 @@ public class CandidateService {
 
     public CandidateService(CandidateMapper candidateMapper) {
         this.candidateMapper = candidateMapper;
-    }
-
-    public record Page(int code, long total, List<Candidate> rows) {
     }
 
     public void create(CandidateCreateDTO dto) {
@@ -62,12 +60,12 @@ public class CandidateService {
                 .eq("candidate_id", candidateId));
     }
 
-    public Page queryByName(String name, Integer page, Integer limit) {
+    public PageResult<Candidate> queryByName(String name, Integer page, Integer limit) {
         String filter = ("all".equals(name) || name == null || name.isBlank()) ? null : name;
         return page(filter, null, page, limit);
     }
 
-    public Page queryByStaffId(String staffId, Integer page, Integer limit) {
+    public PageResult<Candidate> queryByStaffId(String staffId, Integer page, Integer limit) {
         String filter = ("all".equals(staffId) || staffId == null || staffId.isBlank()) ? null : staffId;
         return page(null, filter, page, limit);
     }
@@ -97,7 +95,7 @@ public class CandidateService {
                 .eq("status", CandidateStatus.INTERVIEWING.code()));
     }
 
-    private Page page(String name, String staffId, Integer page, Integer limit) {
+    private PageResult<Candidate> page(String name, String staffId, Integer page, Integer limit) {
         Integer offset = null;
         Integer size = null;
         if (page != null && limit != null) {
@@ -105,6 +103,6 @@ public class CandidateService {
             size = limit;
         }
         List<Candidate> rows = candidateMapper.page(name, staffId, offset, size);
-        return new Page(2000, candidateMapper.total(name, staffId), rows);
+        return PageResult.emptyAs2000(rows, candidateMapper.total(name, staffId));
     }
 }

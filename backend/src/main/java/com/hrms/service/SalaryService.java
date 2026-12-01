@@ -6,6 +6,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.hrms.common.PageResult;
 import com.hrms.common.DuplicateException;
 import com.hrms.dto.SalaryCreateDTO;
 import com.hrms.dto.SalaryEditDTO;
@@ -22,9 +23,6 @@ public class SalaryService {
 
     public SalaryService(SalaryMapper salaryMapper) {
         this.salaryMapper = salaryMapper;
-    }
-
-    public record Page(int code, long total, List<Salary> rows) {
     }
 
     public void create(SalaryCreateDTO dto) {
@@ -67,7 +65,7 @@ public class SalaryService {
                 .eq("salary_id", salaryId));
     }
 
-    public Page query(String staffId, Integer page, Integer limit) {
+    public PageResult<Salary> query(String staffId, Integer page, Integer limit) {
         String filter = ("all".equals(staffId) || staffId == null || staffId.isBlank()) ? null : staffId;
         Integer offset = null;
         Integer size = null;
@@ -76,6 +74,6 @@ public class SalaryService {
             size = limit;
         }
         List<Salary> rows = salaryMapper.page(filter, offset, size);
-        return new Page(2000, salaryMapper.total(filter), rows);
+        return PageResult.emptyAs2000(rows, salaryMapper.total(filter));
     }
 }

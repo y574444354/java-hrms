@@ -5,6 +5,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
+import com.hrms.common.PageResult;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.hrms.dto.NotificationDTO;
 import com.hrms.dto.NotificationEditDTO;
@@ -21,10 +22,6 @@ public class NotificationService {
 
     public NotificationService(NotificationMapper notificationMapper) {
         this.notificationMapper = notificationMapper;
-    }
-
-    /** 列表结果；与 go 版一致，空列表仍返回 2000。 */
-    public record Page(int code, long total, List<Notification> rows) {
     }
 
     public void create(NotificationDTO dto) {
@@ -54,7 +51,7 @@ public class NotificationService {
     }
 
     /** /notification/query 与 /notification/query/{notice_title}；all 表示不过滤。 */
-    public Page query(String noticeTitle, Integer page, Integer limit) {
+    public PageResult<Notification> query(String noticeTitle, Integer page, Integer limit) {
         String filter = ("all".equals(noticeTitle) || noticeTitle == null || noticeTitle.isBlank())
                 ? null : noticeTitle;
         Integer offset = null;
@@ -64,7 +61,7 @@ public class NotificationService {
             size = limit;
         }
         List<Notification> rows = notificationMapper.page(filter, offset, size);
-        return new Page(2000, notificationMapper.total(filter), rows);
+        return PageResult.emptyAs2000(rows, notificationMapper.total(filter));
     }
 
     private LocalDate parseDate(String text) {

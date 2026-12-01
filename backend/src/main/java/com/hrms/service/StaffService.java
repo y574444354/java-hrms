@@ -8,6 +8,7 @@ import java.util.List;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.hrms.common.PageResult;
 import com.hrms.common.BizException;
 import com.hrms.dto.StaffCreateDTO;
 import com.hrms.dto.StaffEditDTO;
@@ -36,10 +37,6 @@ public class StaffService {
     public StaffService(StaffMapper staffMapper, AccountMapper accountMapper) {
         this.staffMapper = staffMapper;
         this.accountMapper = accountMapper;
-    }
-
-    /** 一页结果：code 为 2000，查不到时按 go 版约定给 2001。 */
-    public record StaffPage(int code, long total, List<StaffVO> rows) {
     }
 
     /** 新增员工：同时建登录账号（密码 = 身份证后六位，角色 normal）。 */
@@ -92,17 +89,17 @@ public class StaffService {
     }
 
     /** /staff/query 与 /staff/query/{staff_id}：all 走列表，其它按工号精确查。 */
-    public StaffPage query(String staffId, Integer page, Integer limit) {
+    public PageResult<StaffVO> query(String staffId, Integer page, Integer limit) {
         if ("all".equals(staffId)) {
             return page(null, true, null, null, page, limit);
         }
         // 与 go 版一致：没传 staff_id 时按空串查，结果为空 → 2001
         List<StaffVO> rows = staffMapper.selectVOs(staffId == null ? "" : staffId, false, null, null, null, null);
-        return new StaffPage(rows.isEmpty() ? 2001 : 2000, rows.size(), rows);
+        return PageResult.emptyAs2001(rows, rows.size());
     }
 
     /** /staff/query_by_name/{staff_name}：all 走列表，其它姓名模糊查。 */
-    public StaffPage queryByName(String staffName, Integer page, Integer limit) {
+    public PageResult<StaffVO> queryByName(String staffName, Integer page, Integer limit) {
         if ("all".equals(staffName)) {
             return page(null, true, null, null, page, limit);
         }
@@ -110,14 +107,14 @@ public class StaffService {
     }
 
     /** /staff/query_by_dep/{dep_name}：按部门名模糊查。 */
-    public StaffPage queryByDep(String depName, Integer page, Integer limit) {
+    public PageResult<StaffVO> queryByDep(String depName, Integer page, Integer limit) {
         return page(null, false, null, depName, page, limit);
     }
 
     /** /staff/query_by_staff_id/{staff_id}：精确查，不排除 root/admin。 */
-    public StaffPage queryByStaffId(String staffId) {
+    public PageResult<StaffVO> queryByStaffId(String staffId) {
         List<StaffVO> rows = staffMapper.selectVOs(staffId, false, null, null, null, null);
-        return new StaffPage(rows.isEmpty() ? 2001 : 2000, rows.size(), rows);
+        return PageResult.emptyAs2001(rows, rows.size());
     }
 
     /** 删除员工及其登录账号。 */
@@ -128,7 +125,7 @@ public class StaffService {
         accountMapper.delete(new QueryWrapper<Account>().eq("staff_id", staffId));
     }
 
-    private StaffPage page(String staffId, boolean excludeReserved, String name, String depName,
+    private PageResult<StaffVO> page(String staffId, boolean excludeReserved, String name, String depName,
                           Integer page, Integer limit) {
         Integer offset = null;
         Integer size = null;
@@ -138,7 +135,7 @@ public class StaffService {
         }
         List<StaffVO> rows = staffMapper.selectVOs(staffId, excludeReserved, name, depName, offset, size);
         long total = staffMapper.countVOs(staffId, excludeReserved, name, depName);
-        return new StaffPage(rows.isEmpty() ? 2001 : 2000, total, rows);
+        return PageResult.emptyAs2001(rows, total);
     }
 
     private void applyCreate(Staff staff, StaffCreateDTO dto) {

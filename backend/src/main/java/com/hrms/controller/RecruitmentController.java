@@ -49,7 +49,7 @@ public class RecruitmentController {
     public ApiResult<Object> query(@PathVariable(value = "jobName", required = false) String jobName,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
-        RecruitmentService.Page result = recruitmentService.query(jobName, page, limit);
+        var result = recruitmentService.query(jobName, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 }

@@ -142,6 +142,8 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.hrms.common.PageQuery;
+import com.hrms.common.PageResult;
 import com.hrms.dto.@@NAME@@CreateDTO;
 import com.hrms.dto.@@NAME@@EditDTO;
 import com.hrms.entity.@@NAME@@;
@@ -157,10 +159,6 @@ public class @@NAME@@Service {
 
     public @@NAME@@Service(@@NAME@@Mapper mapper) {
         this.mapper = mapper;
-    }
-
-    /** 列表结果；空列表也返回 2000。 */
-    public record Page(int code, long total, List<@@NAME@@> rows) {
     }
 
     public void create(@@NAME@@CreateDTO dto) {
@@ -182,16 +180,10 @@ public class @@NAME@@Service {
                 .eq("@@SNAKE@@", businessId));
     }
 
-    public Page query(String keyword, Integer page, Integer limit) {
-        String filter = (keyword == null || keyword.isBlank() || "all".equals(keyword)) ? null : keyword;
-        Integer offset = null;
-        Integer size = null;
-        if (page != null && limit != null) {
-            offset = (page - 1) * limit;
-            size = limit;
-        }
-        List<@@NAME@@> rows = mapper.page(filter, offset, size);
-        return new Page(2000, mapper.total(filter), rows);
+    public PageResult<@@NAME@@> query(String keyword, Integer page, Integer limit) {
+        String filter = PageQuery.keyword(keyword);
+        List<@@NAME@@> rows = mapper.page(filter, PageQuery.offset(page, limit), PageQuery.limit(page, limit));
+        return PageResult.emptyAs2000(rows, mapper.total(filter));
     }
 }
 '@
@@ -248,7 +240,7 @@ public class @@NAME@@Controller {
     public ApiResult<Object> query(@PathVariable(value = "keyword", required = false) String keyword,
                                    @RequestParam(value = "page", required = false) Integer page,
                                    @RequestParam(value = "limit", required = false) Integer limit) {
-        @@NAME@@Service.Page result = service.query(keyword, page, limit);
+        var result = service.query(keyword, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 }

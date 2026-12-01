@@ -6,6 +6,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.hrms.common.PageResult;
 import com.hrms.common.BizException;
 import com.hrms.common.DuplicateException;
 import com.hrms.common.QueryFailException;
@@ -40,9 +41,6 @@ public class AttendanceService {
         this.salaryRecordMapper = salaryRecordMapper;
     }
 
-    public record Page(int code, long total, List<AttendanceRecord> rows) {
-    }
-
     public void create(AttendanceCreateDTO dto) {
         AttendanceRecord record = new AttendanceRecord();
         record.setAttendanceId("attendance_" + ThreadLocalRandom.current().nextInt(1, Integer.MAX_VALUE));
@@ -74,19 +72,19 @@ public class AttendanceService {
     }
 
     /** /attendance_record/query：按工号查（all 表示全部）。 */
-    public Page query(String staffId, Integer page, Integer limit) {
+    public PageResult<AttendanceRecord> query(String staffId, Integer page, Integer limit) {
         String filter = ("all".equals(staffId) || staffId == null || staffId.isBlank()) ? null : staffId;
         return page(filter, null, null, false, page, limit);
     }
 
     /** /attendance_record/query_history：按工号查历史（all 表示全部）。 */
-    public Page history(String staffId, Integer page, Integer limit) {
+    public PageResult<AttendanceRecord> history(String staffId, Integer page, Integer limit) {
         String filter = ("all".equals(staffId) || staffId == null || staffId.isBlank()) ? null : staffId;
         return page(filter, null, null, false, page, limit);
     }
 
     /** /attendance_record/query_history_by_name：按姓名精确查。 */
-    public Page historyByName(String staffName, Integer page, Integer limit) {
+    public PageResult<AttendanceRecord> historyByName(String staffName, Integer page, Integer limit) {
         return page(null, staffName, null, false, page, limit);
     }
 
@@ -96,9 +94,9 @@ public class AttendanceService {
     }
 
     /** 某负责人下属待审批的考勤。 */
-    public Page pendingForLeader(String leaderStaffId) {
+    public PageResult<AttendanceRecord> pendingForLeader(String leaderStaffId) {
         List<AttendanceRecord> rows = attendanceMapper.page(null, null, leaderStaffId, true, null, null);
-        return new Page(2000, rows.size(), rows);
+        return PageResult.emptyAs2000(rows, rows.size());
     }
 
     /**
@@ -227,7 +225,7 @@ public class AttendanceService {
         return taxable * 0.45 - 15160;
     }
 
-    private Page page(String staffId, String staffName, String leaderId, boolean pendingOnly,
+    private PageResult<AttendanceRecord> page(String staffId, String staffName, String leaderId, boolean pendingOnly,
                       Integer page, Integer limit) {
         Integer offset = null;
         Integer size = null;
@@ -236,6 +234,6 @@ public class AttendanceService {
             size = limit;
         }
         List<AttendanceRecord> rows = attendanceMapper.page(staffId, staffName, leaderId, pendingOnly, offset, size);
-        return new Page(2000, attendanceMapper.total(staffId, staffName, leaderId, pendingOnly), rows);
+        return PageResult.emptyAs2000(rows, attendanceMapper.total(staffId, staffName, leaderId, pendingOnly));
     }
 }

@@ -49,7 +49,7 @@ public class CandidateController {
     public ApiResult<Object> queryByName(@PathVariable("name") String name,
                                          @RequestParam(value = "page", required = false) Integer page,
                                          @RequestParam(value = "limit", required = false) Integer limit) {
-        CandidateService.Page result = candidateService.queryByName(name, page, limit);
+        var result = candidateService.queryByName(name, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 
@@ -57,7 +57,7 @@ public class CandidateController {
     public ApiResult<Object> queryByStaffId(@PathVariable("staffId") String staffId,
                                             @RequestParam(value = "page", required = false) Integer page,
                                             @RequestParam(value = "limit", required = false) Integer limit) {
-        CandidateService.Page result = candidateService.queryByStaffId(staffId, page, limit);
+        var result = candidateService.queryByStaffId(staffId, page, limit);
         return ApiResult.of(result.code(), result.total(), result.rows());
     }
 
