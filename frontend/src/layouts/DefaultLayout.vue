@@ -43,6 +43,10 @@
           <el-icon><Document /></el-icon>
           <span>考试管理</span>
         </el-menu-item>
+        <el-menu-item index="/authorities">
+          <el-icon><Lock /></el-icon>
+          <span>权限管理</span>
+        </el-menu-item>
         <el-menu-item index="/attendance">
           <el-icon><Calendar /></el-icon>
           <span>考勤审批</span>
@@ -70,7 +74,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Bell, Briefcase, Calendar, Document, Medal, Money, OfficeBuilding, Timer, User, UserFilled, Wallet } from '@element-plus/icons-vue'
+import { Bell, Briefcase, Calendar, Document, Lock, Medal, Money, OfficeBuilding, Timer, User, UserFilled, Wallet } from '@element-plus/icons-vue'
 
 import { useSession } from '../stores/session'
 

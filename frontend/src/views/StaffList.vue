@@ -24,9 +24,11 @@
         <el-table-column prop="phone" label="手机" width="130" />
         <el-table-column prop="email" label="邮箱" min-width="180" />
         <el-table-column prop="user_type_name" label="角色" width="110" />
-        <el-table-column label="操作" width="150" fixed="right">
+        <el-table-column label="操作" width="260" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button link type="warning" @click="switchRole(row, true)">设为管理员</el-button>
+            <el-button link type="info" @click="switchRole(row, false)">设为员工</el-button>
             <el-button link type="danger" @click="remove(row)">删除</el-button>
           </template>
         </el-table-column>
@@ -90,6 +92,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
+import { setAdmin, setNormal } from '../api/authority'
 import { ApiError } from '../api/http'
 import { listDepartments, listRanks } from '../api/org'
 import {
@@ -205,6 +208,20 @@ async function submit() {
     ElMessage.error(e instanceof ApiError ? e.message : '保存失败')
   } finally {
     saving.value = false
+  }
+}
+
+async function switchRole(row: StaffRow, toAdmin: boolean) {
+  try {
+    if (toAdmin) {
+      await setAdmin(row.staff_id)
+    } else {
+      await setNormal(row.staff_id)
+    }
+    ElMessage.success('角色已更新')
+    load()
+  } catch (e) {
+    ElMessage.error(e instanceof ApiError ? e.message : '角色更新失败')
   }
 }
 

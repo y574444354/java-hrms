@@ -22,7 +22,8 @@
       ],
       "flags": [],
       "lines": 246,
-      "status": "missing"
+      "status": "merged",
+      "note": "管理员/员工切换并入员工管理行操作"
     },
     {
       "page": "admin_notification_add.html",
@@ -185,7 +186,8 @@
       ],
       "flags": [],
       "lines": 84,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入权限管理弹窗（动作以多选呈现）"
     },
     {
       "page": "authority_detail_manage.html",
@@ -196,7 +198,8 @@
       ],
       "flags": [],
       "lines": 113,
-      "status": "missing"
+      "status": "merged",
+      "note": "并入权限管理页"
     },
     {
       "page": "authority_manage.html",
@@ -207,7 +210,8 @@
       ],
       "flags": [],
       "lines": 93,
-      "status": "missing"
+      "status": "have it",
+      "note": "角色切换 + 权限明细列表"
     },
     {
       "page": "candidate_add.html",
