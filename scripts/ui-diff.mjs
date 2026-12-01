@@ -78,6 +78,8 @@ md.push('')
 md.push('> 由 scripts/ui-diff.mjs 从两边模板/组件抽取，勿手改。')
 md.push('> 列 = 表格列；按钮 = 工具栏与行内操作；字段 = 新增/编辑弹窗字段。')
 md.push('')
+md.push('作者：鄢桥志')
+md.push('')
 for (const r of rows) {
   md.push('## ' + r.name)
   md.push('')
