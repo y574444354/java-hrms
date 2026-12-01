@@ -30,6 +30,7 @@ cd backend && pwsh scripts/mutation.ps1   # 变异测试（M6）
 
 ## 文档地图
 
+- `docs/ui-comparison.md` —— 与 go 版的界面差异（列/按钮/弹窗字段，脚本生成）
 - `docs/verification.md` —— 迁移验证体系（观察面、M1–M6、已知差异）
 
 - `backend/docs/port-ledger.json` —— 后端 13 个模块的对齐台账
