@@ -1,43 +1,34 @@
 <template>
   <el-container class="layout">
-    <el-aside width="220px" class="aside">
-      <div class="brand">HRMS</div>
-      <el-menu :default-active="active" :default-openeds="openeds" router>
-        <template v-for="group in menus" :key="group.title">
-          <el-sub-menu v-if="group.children" :index="group.title" class="group-title">
-            <template #title>
-              <el-icon><Menu /></el-icon>
-              <span>{{ group.title }}</span>
-            </template>
-            <template v-for="item in group.children" :key="item.title">
-              <el-sub-menu v-if="item.children" :index="group.title + '-' + item.title" class="module-title">
-                <template #title><span>{{ item.title }}</span></template>
-                <el-menu-item v-for="leaf in item.children" :key="leaf.title" :index="leaf.path">
-                  <span>{{ leaf.title }}</span>
-                </el-menu-item>
-              </el-sub-menu>
-              <el-menu-item v-else :index="item.path" class="module-item">
-                <span>{{ item.title }}</span>
-              </el-menu-item>
-            </template>
-          </el-sub-menu>
-          <el-menu-item v-else :index="group.path">
-            <span>{{ group.title }}</span>
-          </el-menu-item>
-        </template>
-      </el-menu>
+    <!-- 宽屏：固定侧栏；窄屏：收进抽屉，顶栏出 ☰ 按钮 -->
+    <el-aside v-if="!narrow" width="220px" class="aside">
+      <SideMenu />
     </el-aside>
+    <el-drawer
+      v-else
+      v-model="drawer"
+      direction="ltr"
+      size="220px"
+      :with-header="false"
+      class="aside-drawer"
+    >
+      <SideMenu @select="drawer = false" />
+    </el-drawer>
 
     <el-container>
       <el-header class="header">
-        <div />
+        <div class="header-left">
+          <el-button v-if="narrow" link class="menu-toggle" aria-label="打开菜单" @click="drawer = true">
+            <el-icon><Menu /></el-icon>
+          </el-button>
+        </div>
         <div class="user">
           <el-badge :value="unread" :hidden="unread === 0" class="bell">
             <el-button link @click="router.push('/messages')">
               <el-icon><Bell /></el-icon>
             </el-button>
           </el-badge>
-          <el-tag v-if="session.roleLabel !== session.user?.name" size="small" type="info">
+          <el-tag v-if="session.roleLabel !== session.user?.name" size="small" type="info" class="role">
             {{ session.roleLabel }}
           </el-tag>
           <span class="branch">{{ session.user?.branchId }}</span>
@@ -81,24 +72,27 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { onMounted, onUnmounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage, ElNotification } from 'element-plus'
 import { Bell, CaretBottom, Menu } from '@element-plus/icons-vue'
 
 import { unreadCount } from '../api/message'
 import { resetPassword } from '../api/password'
-import { menuFor } from '../menu'
 import { useSession } from '../stores/session'
+import SideMenu from './SideMenu.vue'
 
 const session = useSession()
-const route = useRoute()
 const router = useRouter()
 
-const active = computed(() => route.path)
-// 菜单由角色决定，结构与 go 版 init_{role}.json 对齐
-const menus = computed(() => menuFor(session.user?.role))
-const openeds = computed(() => menus.value.map((m) => m.title))
+// 992px 以下侧栏收进抽屉，表格不再被挤成一条
+const NARROW = 992
+const narrow = ref(typeof window !== 'undefined' ? window.innerWidth < NARROW : false)
+const drawer = ref(false)
+function onResize() {
+  narrow.value = window.innerWidth < NARROW
+  if (!narrow.value) drawer.value = false
+}
 
 const unread = ref(0)
 let pollTimer: number | undefined
@@ -120,11 +114,13 @@ async function refreshUnread(notify: boolean) {
 }
 
 onMounted(() => {
+  window.addEventListener('resize', onResize)
   refreshUnread(false)
   pollTimer = window.setInterval(() => refreshUnread(true), 60_000)
 })
 
 onUnmounted(() => {
+  window.removeEventListener('resize', onResize)
   if (pollTimer) {
     window.clearInterval(pollTimer)
   }
@@ -184,81 +180,26 @@ async function onLogout() {
   background: #34495e;
   border-right: 1px solid #2c3e50;
 }
-.brand {
-  height: 56px;
-  line-height: 56px;
-  text-align: center;
-  color: #ffffff;
-  font-weight: 700;
-  letter-spacing: 2px;
-  background: #2c3e50;
-}
-.aside :deep(.el-menu) {
-  background: transparent;
-  border-right: none;
-}
-/* ===== 一级：分组标题（常用功能），最深一档做区段头 ===== */
-.aside :deep(.group-title > .el-sub-menu__title) {
-  background-color: #2c3e50;
-  color: #ffffff;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  height: 46px;
-  line-height: 46px;
-}
-/* ===== 二级：模块行，侧栏底色 ===== */
-.aside :deep(.module-item),
-.aside :deep(.module-title > .el-sub-menu__title) {
-  color: #d6e0ea;
-  background-color: transparent;
-  height: 46px;
-  line-height: 46px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-}
-.aside :deep(.module-item:hover),
-.aside :deep(.module-title > .el-sub-menu__title:hover) {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-/* 展开中的模块标题压暗一档，和下面的子项连成一组 */
-.aside :deep(.module-title.is-opened > .el-sub-menu__title) {
-  background-color: #2b3a48;
-  color: #ffffff;
-}
-/* ===== 三级：子页面，明显更深的底 + 缩进 + 小一号字 ===== */
-.aside :deep(.module-title .el-menu) {
-  background-color: #263544;
-}
-.aside :deep(.module-title .el-menu-item) {
-  color: #a9bacd;
-  background-color: transparent;
-  font-size: 13px;
-  height: 40px;
-  line-height: 40px;
-  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.06);
-}
-.aside :deep(.module-title .el-menu-item:hover) {
-  background-color: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-}
-/* 选中：蓝底白字 + 左侧亮条，父级子级都适用 */
-.aside :deep(.el-menu-item.is-active) {
-  color: #ffffff;
-  background-color: #409eff;
-  font-weight: 600;
-  box-shadow: inset 3px 0 0 #a9d3ff;
-}
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   background: #fff;
   border-bottom: 1px solid #e4e7ed;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+}
+.menu-toggle {
+  font-size: 20px;
 }
 .user {
   display: flex;
   align-items: center;
   gap: 10px;
+  white-space: nowrap;
 }
 .bell {
   margin-right: 4px;
@@ -269,9 +210,25 @@ async function onLogout() {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
 }
 .branch {
   color: #909399;
   font-size: 12px;
+}
+/* 手机宽度：只留姓名，分公司和角色标签收起来 */
+@media (max-width: 600px) {
+  .branch,
+  .role {
+    display: none;
+  }
+}
+</style>
+
+<style>
+/* 抽屉本体不带内边距，和侧栏一个底色 */
+.aside-drawer .el-drawer__body {
+  padding: 0;
+  background: #34495e;
 }
 </style>

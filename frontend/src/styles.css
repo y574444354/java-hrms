@@ -36,3 +36,52 @@ body {
 .detail-desc {
   margin-top: 12px;
 }
+
+/* 窄屏（< 992px，和 DefaultLayout 的抽屉断点一致）
+   侧栏收进抽屉后，内容区还要自己会折行；表格的固定操作列会盖住整张表，窄屏取消固定 */
+@media (max-width: 991px) {
+  .el-main {
+    padding: 12px;
+  }
+  .el-card__body {
+    padding: 14px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .toolbar .search {
+    width: 100%;
+  }
+  .toolbar .total {
+    width: 100%;
+    margin-left: 0;
+  }
+  .pager {
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  /* Element 的 sticky 规则本身带 !important 且选择器更长，这里要比它更长才盖得住 */
+  .el-table .el-table__body-wrapper tr td.el-table-fixed-column--right,
+  .el-table .el-table__body-wrapper tr td.el-table-fixed-column--left,
+  .el-table .el-table__header-wrapper tr th.el-table-fixed-column--right,
+  .el-table .el-table__header-wrapper tr th.el-table-fixed-column--left,
+  .el-table .el-table__footer-wrapper tr td.el-table-fixed-column--right,
+  .el-table .el-table__footer-wrapper tr td.el-table-fixed-column--left {
+    position: static !important;
+    right: auto;
+    left: auto;
+    z-index: auto;
+  }
+  .el-table .el-table-fixed-column--right.is-first-column::before,
+  .el-table .el-table-fixed-column--left.is-last-column::before {
+    display: none;
+  }
+  .el-dialog {
+    --el-dialog-width: auto !important;
+    margin: 8px 12px !important;
+  }
+  .el-dialog__body {
+    padding: 12px;
+  }
+}

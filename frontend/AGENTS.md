@@ -19,7 +19,8 @@ npm run typecheck  # vue-tsc
 
 ```bash
 pwsh scripts/e2e-web.ps1        # 清端口 → 打包后端 → 起 Vite → 跑 Playwright
-npx playwright test smoke       # 只跑冒烟（菜单 / 弹窗 / 员工全链路 / 17 列 / 登出 / normal 菜单）
+npx playwright test smoke       # 冒烟：菜单 / 弹窗 / 员工全链路 / 17 列 / 登出 / normal 菜单 / 无 JS 报错
+npx playwright test flows       # 写流程：导入 / 通知 / 薪酬链 / 招聘 / 候选人 / 真改密 / supersys / 响应式
 npx playwright test e2e/staff.spec.ts   # 单个文件
 ```
 
@@ -37,6 +38,19 @@ npx playwright test e2e/staff.spec.ts   # 单个文件
 - **Element Plus 下拉**：关掉的上拉会淡出 ~200ms，期间 `getByRole('option').first()` 命中的是旧浮层，点击一直等。要用输入框的 `aria-controls` 找到本次打开的 listbox
 - **`.el-dialog`**：详情弹窗和表单弹窗会同时在 DOM 里，一律取 `.el-dialog:visible` 的最后一个
 - **`el-upload`**：外层容器也带 `role=button`，`getByRole('button')` 会命中两个，直接找内层 `button`
+- **已登录时去 `/login`** 会被守卫弹回 `/staff`，换账号前先 `logout()`（`helpers.ts` 的 `login` 已经处理）
+- **写流程的数据**：审批页只显示「我是他上级」的考勤、套账一人一份——用 `createStaffViaApi` 造一个上级为 admin 的临时员工，跑完删掉
+- 公共定位器 / 登录登出 / 建员工都在 `e2e/helpers.ts`，别在用例里再写一套
+
+## 响应式
+
+断点 **992px**，三处必须一起改，不然窄屏会挤成一团：
+
+| 位置 | 规则 |
+| --- | --- |
+| `DefaultLayout.vue` | `< 992px` 侧栏收进 `el-drawer`，顶栏出 ☰；侧栏内容在 `SideMenu.vue`，固定侧栏和抽屉共用 |
+| `DefaultLayout.vue` | `< 600px` 顶栏只留姓名，分公司和角色标签隐藏 |
+| `styles.css` | `< 992px`：`.toolbar` 折行、搜索框满宽、分页居中折行、弹窗宽度 `auto`；表格的固定操作列取消固定（Element 的 `position: sticky` 带 `!important`，选择器要比它长才盖得住） |
 
 ## 菜单
 
