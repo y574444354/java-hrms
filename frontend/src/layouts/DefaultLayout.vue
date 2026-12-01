@@ -37,8 +37,9 @@
               <el-icon><Bell /></el-icon>
             </el-button>
           </el-badge>
-          <span class="name">{{ session.user?.name }}</span>
-          <el-tag size="small" type="info">{{ session.roleLabel }}</el-tag>
+          <el-tag v-if="session.roleLabel !== session.user?.name" size="small" type="info">
+            {{ session.roleLabel }}
+          </el-tag>
           <span class="branch">{{ session.user?.branchId }}</span>
           <el-dropdown @command="onUserCommand">
             <span class="user-name">
@@ -180,26 +181,43 @@ async function onLogout() {
   height: 100%;
 }
 .aside {
-  background: #1f2d3d;
+  background: #f7f8fa;
+  border-right: 1px solid #e4e7ed;
 }
 .brand {
   height: 56px;
   line-height: 56px;
   text-align: center;
-  color: #fff;
-  font-weight: 600;
+  color: #1f2d3d;
+  font-weight: 700;
   letter-spacing: 2px;
+  border-bottom: 1px solid #e4e7ed;
 }
 .aside :deep(.el-menu) {
   background: transparent;
   border-right: none;
 }
-.aside :deep(.el-menu-item) {
-  color: #c0c4cc;
+/* 一级、二级标题都要上色，漏掉 el-sub-menu__title 会出现深底深字 */
+.aside :deep(.el-menu-item),
+.aside :deep(.el-sub-menu__title) {
+  color: #4a5568;
+  height: 46px;
+  line-height: 46px;
+}
+.aside :deep(.el-menu-item:hover),
+.aside :deep(.el-sub-menu__title:hover) {
+  background: #eef2f7;
+  color: #1f2d3d;
 }
 .aside :deep(.el-menu-item.is-active) {
-  color: #fff;
-  background: #2b3a4a;
+  color: #2563eb;
+  background: #e8f0fe;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+/* 二级菜单整体再浅一档，层次看得出来 */
+.aside :deep(.el-sub-menu .el-menu) {
+  background: #fbfcfe;
 }
 .header {
   display: flex;
@@ -222,9 +240,6 @@ async function onLogout() {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-}
-.name {
-  font-weight: 600;
 }
 .branch {
   color: #909399;
