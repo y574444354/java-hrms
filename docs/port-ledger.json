@@ -69,7 +69,8 @@
       "id": "notification",
       "name": "通知",
       "go": "handler/notification.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "增删改查；按标题模糊查、按 date 倒序；空列表仍返回 2000"
     },
     {
       "id": "authority",
@@ -82,7 +83,8 @@
       "id": "company",
       "name": "分公司",
       "go": "handler/company.go",
-      "status": "missing"
+      "status": "have it",
+      "note": "只读列表，走默认库（等价 go 版 resource.DefaultDb）"
     },
     {
       "id": "ping",
@@ -94,6 +96,12 @@
       "id": "views-render",
       "name": "服务端页面渲染",
       "go": "handler/account.go: RenderAuthority / views/*.html",
+      "status": "missing"
+    },
+    {
+      "id": "notification-sms",
+      "name": "紧急通知短信",
+      "go": "service/notification.go: sendNoticeMsg",
       "status": "missing"
     }
   ]

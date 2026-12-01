@@ -16,6 +16,23 @@ create table if not exists authority_detail (
   authority_content varchar(255) not null
 );
 
+create table if not exists notification (
+  id bigint auto_increment primary key,
+  notice_id varchar(32) not null,
+  notice_title varchar(64) not null,
+  notice_content text not null,
+  type varchar(32) not null,
+  date date not null,
+  deleted_at date
+);
+
+create table if not exists branch_company (
+  id bigint primary key,
+  branch_id varchar(32) not null,
+  name varchar(32) not null,
+  `desc` varchar(255)
+);
+
 create table if not exists department (
   id bigint auto_increment primary key,
   dep_id varchar(32) not null,
@@ -79,3 +96,6 @@ values (2, 'sys', 'admin_staff_manage', '员工管理', 'create|delete|update|qu
 
 merge into authority_detail (id, user_type, model, name, authority_content) key(id)
 values (3, 'normal', 'normal_staff_manage', '员工管理', 'query|update');
+
+merge into branch_company (id, branch_id, name, `desc`) key(id)
+values (1, 'C001', '广州总部', null);

@@ -1,6 +1,7 @@
 package com.hrms.config;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import com.zaxxer.hikari.HikariDataSource;
@@ -12,17 +13,18 @@ import org.springframework.context.annotation.Primary;
 import javax.sql.DataSource;
 
 /**
- * 构建动态数据源：每个分公司一个 Hikari 连接池，按租户 ID 注册。
+ * 构建多分公司数据源。
  *
- * <p>启动时不连接数据库（Hikari 懒初始化），因此没有 MySQL 也能把应用跑起来。
+ * <p>每个分公司一个 Hikari 连接池；{@link DynamicDataSource} 按当前租户路由，
+ * {@link TenantDataSources} 另外保留默认库供跨分公司查询使用。
+ * 启动时不连接数据库（Hikari 懒初始化），没有 MySQL 也能起服务。
  */
 @Configuration
 public class DataSourceConfig {
 
     @Bean
-    @Primary
-    public DataSource dataSource(HrmsProperties properties) {
-        Map<Object, Object> targets = new HashMap<>();
+    public TenantDataSources tenantDataSources(HrmsProperties properties) {
+        Map<String, DataSource> targets = new LinkedHashMap<>();
         for (HrmsProperties.Tenant tenant : properties.getTenants()) {
             HikariDataSource ds = new HikariDataSource();
             ds.setPoolName("hrms-" + tenant.getId());
@@ -35,9 +37,16 @@ public class DataSourceConfig {
         if (targets.isEmpty()) {
             throw new IllegalStateException("hrms.tenants 为空：至少配置一个分公司数据库");
         }
+        String defaultKey = "hrms_" + properties.getTenants().get(0).getId();
+        return new TenantDataSources(targets, defaultKey);
+    }
+
+    @Bean
+    @Primary
+    public DataSource dataSource(TenantDataSources sources) {
         DynamicDataSource routing = new DynamicDataSource();
-        routing.setTargetDataSources(targets);
-        routing.setDefaultTargetDataSource(targets.values().iterator().next());
+        routing.setTargetDataSources(new HashMap<>(sources.all()));
+        routing.setDefaultTargetDataSource(sources.defaultDataSource());
         routing.afterPropertiesSet();
         return routing;
     }
