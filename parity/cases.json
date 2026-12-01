@@ -820,6 +820,251 @@
         }
       ],
       "compare": "query"
+    },
+    {
+      "id": "attendance_edit_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "staff",
+          "method": "POST",
+          "path": "/staff/create",
+          "body": {
+            "staff_name": "差分员工{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "110101199{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 12000,
+            "card_num": "622200{{run}}",
+            "rank_id": "R001",
+            "dep_id": "D001",
+            "email": "s{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01"
+          }
+        },
+        {
+          "name": "att",
+          "method": "POST",
+          "path": "/attendance_record/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分员工",
+            "date": "2026-08",
+            "work_days": 20,
+            "leave_days": 1,
+            "overtime_days": 0
+          }
+        },
+        {
+          "name": "list",
+          "method": "GET",
+          "path": "/attendance_record/query/{{vars.staff.msg.staff_id}}"
+        },
+        {
+          "name": "edit",
+          "method": "POST",
+          "path": "/attendance_record/edit",
+          "body": {
+            "id": "{{vars.list.msg.0.ID}}",
+            "Id": "{{vars.list.msg.0.ID}}",
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分员工",
+            "date": "2026-08",
+            "work_days": 18,
+            "leave_days": 3,
+            "overtime_days": 1
+          }
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/attendance_record/query/{{vars.staff.msg.staff_id}}"
+        }
+      ],
+      "compare": "query",
+      "expectDiff": {
+        "reason": "go 版考勤编辑走 Transfer(&dto,&record) 后 ID 丢失，Where(id=?) 更新 0 行却返回 2000，实际不生效；本版按 id 正常更新（见 port-differences）"
+      }
+    },
+    {
+      "id": "attendance_delete_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "staff",
+          "method": "POST",
+          "path": "/staff/create",
+          "body": {
+            "staff_name": "差分员工{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "110101199{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 12000,
+            "card_num": "622200{{run}}",
+            "rank_id": "R001",
+            "dep_id": "D001",
+            "email": "s{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01"
+          }
+        },
+        {
+          "name": "att",
+          "method": "POST",
+          "path": "/attendance_record/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分员工",
+            "date": "2026-07",
+            "work_days": 20,
+            "leave_days": 1,
+            "overtime_days": 0
+          }
+        },
+        {
+          "name": "list",
+          "method": "GET",
+          "path": "/attendance_record/query/{{vars.staff.msg.staff_id}}"
+        },
+        {
+          "name": "del",
+          "method": "DELETE",
+          "path": "/attendance_record/delete/{{vars.list.msg.0.attendance_id}}"
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/attendance_record/query/{{vars.staff.msg.staff_id}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "notification_delete_then_query",
+      "auth": true,
+      "steps": [
+        {
+          "name": "create",
+          "method": "POST",
+          "path": "/notification/create",
+          "body": {
+            "notice_title": "删除通知{{run}}",
+            "notice_content": "x",
+            "type": "普通通知",
+            "date": "2026-12-01"
+          }
+        },
+        {
+          "name": "list",
+          "method": "GET",
+          "path": "/notification/query/{{run}}"
+        },
+        {
+          "name": "del",
+          "method": "DELETE",
+          "path": "/notification/delete/{{vars.list.msg.0.notice_id}}"
+        },
+        {
+          "name": "query",
+          "method": "GET",
+          "path": "/notification/query/{{run}}"
+        }
+      ],
+      "compare": "query"
+    },
+    {
+      "id": "salary_pay_then_is_pay",
+      "auth": true,
+      "steps": [
+        {
+          "name": "staff",
+          "method": "POST",
+          "path": "/staff/create",
+          "body": {
+            "staff_name": "差分员工{{run}}",
+            "leader_staff_id": "",
+            "birthday_str": "1995-05-20",
+            "identity_num": "110101199{{run}}",
+            "sex_str": "男",
+            "nation": "汉",
+            "school": "示例大学",
+            "major": "软件工程",
+            "edu_level": "本科",
+            "base_salary": 12000,
+            "card_num": "622200{{run}}",
+            "rank_id": "R001",
+            "dep_id": "D001",
+            "email": "s{{run}}@example.com",
+            "phone": 13900000000,
+            "entry_date_str": "2024-07-01"
+          }
+        },
+        {
+          "name": "salary",
+          "method": "POST",
+          "path": "/salary/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分员工",
+            "base": 10000,
+            "subsidy": 0,
+            "bonus": 0,
+            "commission": 0,
+            "other": 0,
+            "fund": 2
+          }
+        },
+        {
+          "name": "att",
+          "method": "POST",
+          "path": "/attendance_record/create",
+          "body": {
+            "staff_id": "{{vars.staff.msg.staff_id}}",
+            "staff_name": "差分员工",
+            "date": "2026-06",
+            "work_days": 22,
+            "leave_days": 0,
+            "overtime_days": 0
+          }
+        },
+        {
+          "name": "list",
+          "method": "GET",
+          "path": "/attendance_record/query/{{vars.staff.msg.staff_id}}"
+        },
+        {
+          "name": "approve",
+          "method": "GET",
+          "path": "/attendance_record/approve_accept/{{vars.list.msg.0.attendance_id}}"
+        },
+        {
+          "name": "records",
+          "method": "GET",
+          "path": "/salary_record/query/{{vars.staff.msg.staff_id}}"
+        },
+        {
+          "name": "pay",
+          "method": "GET",
+          "path": "/salary_record/pay_salary_record_by_id/{{vars.records.msg.0.ID}}"
+        },
+        {
+          "name": "check",
+          "method": "GET",
+          "path": "/salary_record/get_salary_record_is_pay_by_id/{{vars.records.msg.0.ID}}"
+        }
+      ],
+      "compare": "check"
     }
   ]
 }

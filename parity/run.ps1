@@ -41,6 +41,10 @@ if ($goUp -and $javaUp) {
     Push-Location $root
     & node parity/run.mjs
     $code = $LASTEXITCODE
+    Write-Host ''
+    Write-Host '--- 不变量（M5）---' -ForegroundColor Cyan
+    & node parity/invariants.mjs
+    if ($LASTEXITCODE -ne 0) { $code = 1 }
     Pop-Location
 }
 

@@ -7,8 +7,8 @@
 | `POST /account/login` | Y | - | Y |
 | `POST /account/quit` | - | - | - |
 | `POST /attendance_record/create` | Y | - | Y |
-| `POST /attendance_record/edit` | - | - | - |
-| `DELETE /attendance_record/delete/{attendanceId}` | - | - | - |
+| `POST /attendance_record/edit` | - | - | Y |
+| `DELETE /attendance_record/delete/{attendanceId}` | - | - | Y |
 | `GET /attendance_record/query_history/{staffId}` | - | - | - |
 | `GET /attendance_record/query_history_by_name/{staffName}` | - | - | - |
 | `GET /attendance_record/get_attend_record_is_pay/{staffId}/{date}` | - | - | - |
@@ -46,7 +46,7 @@
 | `POST /message/read_all/{staffId}` | Y | - | - |
 | `POST /notification/create` | Y | Y | Y |
 | `POST /notification/edit` | Y | - | Y |
-| `DELETE /notification/delete/{noticeId}` | Y | - | - |
+| `DELETE /notification/delete/{noticeId}` | Y | - | Y |
 | `POST /password/edit` | Y | - | - |
 | `GET /ping` | - | - | - |
 | `POST /rank/create` | Y | - | Y |
@@ -59,8 +59,8 @@
 | `POST /salary/edit` | - | - | - |
 | `DELETE /salary/delete/{salaryId}` | - | - | - |
 | `GET /salary_record/query_history/{staffId}` | - | - | - |
-| `GET /salary_record/get_salary_record_is_pay_by_id/{id}` | Y | - | - |
-| `GET /salary_record/pay_salary_record_by_id/{id}` | Y | - | - |
+| `GET /salary_record/get_salary_record_is_pay_by_id/{id}` | Y | - | Y |
+| `GET /salary_record/pay_salary_record_by_id/{id}` | Y | - | Y |
 | `POST /staff/create` | Y | Y | Y |
 | `POST /staff/edit` | Y | - | Y |
 | `DELETE /staff/del/{staffId}` | Y | - | Y |
@@ -73,4 +73,4 @@
 - 端点总数：63
 - 有后端 e2e：39
 - 有前端 e2e：3
-- 有差分用例：20
+- 有差分用例：25

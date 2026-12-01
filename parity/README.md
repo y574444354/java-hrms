@@ -8,6 +8,12 @@
 ## 跑
 
 ```bash
+pwsh parity/run.ps1    # 差分 + 不变量，一起跑
+```
+
+## 跑（单独）
+
+```bash
 pwsh parity/run.ps1                 # 起两端 → 跑全部用例 → 生成 parity/report.md
 $env:PARITY_ONLY='staff_create_then_query'; $env:PARITY_DEBUG='1'; node parity/run.mjs
 ```
@@ -16,9 +22,11 @@ $env:PARITY_ONLY='staff_create_then_query'; $env:PARITY_DEBUG='1'; node parity/r
 
 ## 当前状态
 
-21 个用例：19 个一致、2 个已知差异（重复审批、按标题查的 total）、0 失败。
+25 个用例：22 个一致、3 个已知差异（重复审批、按标题查的 total、考勤编辑在 go 侧失效）、0 失败。
 
-覆盖：登录三条分支、无 cookie 401、部门/职级/员工/通知/候选人的增改删查、薪资重复创建、考勤审批通过算薪、审批拒绝、重复审批、按标题分页。
+覆盖：登录三条分支、无 cookie 401、部门/职级/员工/通知/候选人的增改删查、考勤增改删、薪资重复创建与发放、审批通过算薪 / 拒绝 / 重复审批、按标题分页。
+
+另含 **M5 不变量**（`invariants.mjs`）：两端各跑一遍「建员工 → 建套账 → 上报 → 审批 → 查薪资记录」，验证薪资恒等式、非负性、未发放状态、分页约束；Java 另验站内信未读单调。
 
 ## 观察面与豁免（必须先声明，否则无法判定）
 
