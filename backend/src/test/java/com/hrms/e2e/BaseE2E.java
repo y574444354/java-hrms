@@ -33,15 +33,15 @@ public abstract class BaseE2E {
     @Autowired
     protected ObjectMapper json;
 
+    private String adminCookie;
+
     /** 业务码为 2000 视为成功。 */
     protected static final int OK = 2000;
 
     protected JsonNode call(HttpMethod method, String path, Object body, String cookie) {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
-        if (cookie != null) {
-            headers.add(HttpHeaders.COOKIE, "user_cookie=" + cookie);
-        }
+        headers.add(HttpHeaders.COOKIE, "user_cookie=" + (cookie != null ? cookie : adminCookie()));
         HttpEntity<Object> entity = new HttpEntity<>(body, headers);
         ResponseEntity<String> response = rest.exchange(path, method, entity, String.class);
         return parse(response);
@@ -80,6 +80,14 @@ public abstract class BaseE2E {
     protected void assertStatus(int expected, JsonNode body) {
         Assertions.assertEquals(expected, body.path("status").asInt(),
                 () -> "响应: " + body);
+    }
+
+    /** 默认用 admin 的会话：未登录访问业务接口现在会 401。 */
+    protected String adminCookie() {
+        if (adminCookie == null) {
+            adminCookie = loginAsAdmin();
+        }
+        return adminCookie;
     }
 
     /** 登录并返回 user_cookie 的值。 */

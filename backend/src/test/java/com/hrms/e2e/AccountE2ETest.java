@@ -46,6 +46,24 @@ class AccountE2ETest extends BaseE2E {
     }
 
     @Test
+    @DisplayName("没有 cookie 访问业务接口返回 HTTP 401")
+    void unauthorizedWithoutCookie() {
+        ResponseEntity<String> response = rest.exchange("/staff/query/all", HttpMethod.GET,
+                new HttpEntity<>(new HttpHeaders()), String.class);
+        org.junit.jupiter.api.Assertions.assertEquals(401, response.getStatusCode().value());
+        org.junit.jupiter.api.Assertions.assertTrue(response.getBody().contains("Unauthorized"));
+    }
+
+    @Test
+    @DisplayName("公司列表不需要登录（走默认库）")
+    void companyListIsPublic() {
+        ResponseEntity<String> response = rest.exchange("/company/query", HttpMethod.GET,
+                new HttpEntity<>(new HttpHeaders()), String.class);
+        org.junit.jupiter.api.Assertions.assertEquals(200, response.getStatusCode().value());
+        assertStatus(OK, parse(response));
+    }
+
+    @Test
     @DisplayName("请求体不合法返回 5001")
     void loginWithBrokenJson() {
         HttpHeaders headers = new HttpHeaders();

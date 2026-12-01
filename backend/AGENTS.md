@@ -51,6 +51,8 @@ pwsh scripts/check.ps1            # 护栏
 - `DynamicDataSource» 按 `hrms_<分公司ID>» 路由；库名只在这两处拼。
 - **禁止**自己 `new» 数据源、自己拼库名、自己读 cookie。
 - 事务里也要用当前线程的数据源，不要跨租户复用连接。
+- **未登录一律 401**：没有 `user_cookie` 或分公司不存在时，除 `/account/login`、`/account/quit`、`/ping`、`/company/query` 外全部返回 HTTP 401。
+  不要写成「解析失败也放行」——那会落到默认库，等于未登录能读数据（这个坑已经踩过一次）。
 
 ### 2.4 DTO 与命名 ⚙
 

@@ -43,6 +43,7 @@ class ExamE2ETest extends BaseE2E {
         });
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+        headers.add(HttpHeaders.COOKIE, "user_cookie=" + adminCookie());
 
         ResponseEntity<String> response = rest.postForEntity("/example/parse_example_content",
                 new HttpEntity<>(form, headers), String.class);
