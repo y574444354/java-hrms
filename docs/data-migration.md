@@ -92,6 +92,7 @@ node scripts/verify-migration.mjs
 | 4 | **Go 时间串**：`2025-12-10 16:49:07.9239788 +0800 CST`，MySQL 的 datetime 不认 | 迁移脚本裁成 `YYYY-MM-DD HH:MM:SS`；`0001-01-01`（零值）转 NULL |
 | 5 | **金额有浮点尾巴**：`salary_record.total` 在 sqlite 里是 double | 入 `decimal(10,2)` 时逐行四舍五入，合计 421915.46 → 421915.40（差 6 分，属于去掉浮点噪声） |
 | 6 | `department` / `rank` 重复 ID 对应的名称可能不同 | 取值用 `min()`，结果稳定；不擅自改历史 ID（改了会和 go 的引用对不上） |
+| 7 | **131 名在职员工的 `dep_id` / `rank_id` 指向已删除或不存在的部门/职级**（root/admin 是 `-1`，早期测试员工是 `dep001`/`rank001`） | 原样保留；页面部门/职级列为空，和 go 的 lookups 行为一致（gorm 软删除过滤） |
 
 ## 6. 迁移后要注意
 
@@ -99,3 +100,18 @@ node scripts/verify-migration.mjs
 - `authority` 的密码哈希是 go 直接搬过来的 MD5，不用重置密码
 - 迁移不处理「同一个 ID 建了两条」这类脏数据，需要的话另开一次数据清洗
 - 下次再迁：重跑 `migrate-from-go.mjs` + `verify-migration.mjs` 即可，两个脚本都是幂等的
+
+## 7. 本地没有 MySQL 时怎么用迁移后的数据
+
+`verify-migration.mjs` 会把数据灌进 `.tmp/migration/hrms_C001.mv.db`（H2 文件库），
+直接用这个库起后端就能看到迁移后的数据：
+
+```bash
+cd backend
+java -jar target/java-hrms-0.1.0.jar --spring.profiles.active=local \
+  --hrms.tenants[0].id=C001 \
+  "--hrms.tenants[0].url=jdbc:h2:file:../.tmp/migration/hrms_C001;MODE=MySQL;DATABASE_TO_LOWER=TRUE" \
+  --hrms.tenants[0].username=sa --hrms.tenants[0].password=
+```
+
+起来后员工列表是 170 条（195 - 23 软删 - root/admin），和 go 版看到的一致。
