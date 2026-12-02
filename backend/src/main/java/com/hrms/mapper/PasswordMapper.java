@@ -14,7 +14,7 @@ public interface PasswordMapper {
 
     @Select("<script>select " + COLS + " from authority a "
             + "left join staff s on s.staff_id = a.staff_id and s.deleted_at is null "
-            + "where a.staff_id not in ('root','admin') "
+            + "where a.staff_id not in ('root','admin') and a.deleted_at is null "
             + "<if test='staffId != null'> and a.staff_id = #{staffId} </if>"
             + "order by a.id"
             + "<if test='limit != null'> limit #{limit} offset #{offset} </if></script>")
@@ -23,7 +23,7 @@ public interface PasswordMapper {
                            @Param("limit") Integer limit);
 
     @Select("<script>select count(*) from authority a "
-            + "where a.staff_id not in ('root','admin') "
+            + "where a.staff_id not in ('root','admin') and a.deleted_at is null "
             + "<if test='staffId != null'> and a.staff_id = #{staffId} </if></script>")
     long total(@Param("staffId") String staffId);
 }

@@ -43,9 +43,11 @@ public class AccountService {
         TenantContext.set(dto.getBranchId());
 
         String md5 = DigestUtils.md5DigestAsHex(dto.getUserPassword().getBytes(StandardCharsets.UTF_8));
+        // 软删的账号不能登录（gorm 的软删会自动过滤，这里要自己写）
         Account account = accountMapper.selectOne(new QueryWrapper<Account>()
                 .eq("staff_id", dto.getStaffId())
                 .eq("user_password", md5)
+                .isNull("deleted_at")
                 .last("limit 1"));
         if (account == null) {
             throw new LoginFailException("check fail");

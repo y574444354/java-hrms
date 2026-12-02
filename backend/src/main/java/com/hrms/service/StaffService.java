@@ -171,11 +171,21 @@ public class StaffService {
     }
 
     /** 删除员工及其登录账号。 */
+    /**
+     * 删除员工：软删本人和本人的账号（与 go 版 gorm 软删一致，不物理删）。
+     *
+     * <p>之前是按 staff_id 物理删账号：e2e 新建的员工随机到了和李丽一样的工号 H14466，
+     * 删 e2e 员工时把李丽的账号一起删了——工号 5 位数字只有 9 万个空间，撞号不是小概率。
+     */
     public void delete(String staffId) {
         staffMapper.update(null, new UpdateWrapper<Staff>()
                 .set("deleted_at", LocalDate.now())
-                .eq("staff_id", staffId));
-        accountMapper.delete(new QueryWrapper<Account>().eq("staff_id", staffId));
+                .eq("staff_id", staffId)
+                .isNull("deleted_at"));
+        accountMapper.update(null, new UpdateWrapper<Account>()
+                .set("deleted_at", LocalDate.now())
+                .eq("staff_id", staffId)
+                .isNull("deleted_at"));
     }
 
     private PageResult<StaffVO> page(String staffId, boolean excludeReserved, String name, String depName,
@@ -233,9 +243,15 @@ public class StaffService {
         return 0L;
     }
 
-    /** 与 go 版 service.RandomStaffId 一致：H + 5 位数字。 */
+    /** 与 go 版 service.RandomStaffId 一致：H + 5 位数字，但撞到已有工号要重抽（9 万个空间，撞过一次）。 */
     private String randomStaffId() {
-        return "H" + (10000 + RANDOM.nextInt(90000));
+        for (int attempt = 0; attempt < 50; attempt++) {
+            String candidate = "H" + (10000 + RANDOM.nextInt(90000));
+            if (staffMapper.selectCount(new QueryWrapper<Staff>().eq("staff_id", candidate)) == 0) {
+                return candidate;
+            }
+        }
+        throw new BizException("工号空间耗尽");
     }
 
     private String lastSix(String identityNum) {
